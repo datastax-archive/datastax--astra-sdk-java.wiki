@@ -1,4 +1,4 @@
-[Getting Stared](#)
+[Getting Started](#home)
 - Introduction
 - Installation
 - Get ready in 5 Min
