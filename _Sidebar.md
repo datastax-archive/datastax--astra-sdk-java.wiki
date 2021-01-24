@@ -1,7 +1,7 @@
 [Getting Started](https://github.com/clun/astra-sdk-java/wiki)
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [5 Min getting started](#5-min-getting-started)
+- [Introduction](https://github.com/clun/astra-sdk-java/wiki#introduction)
+- [Installation](https://github.com/clun/astra-sdk-java/wiki#installation)
+- [5 Min getting started](https://github.com/clun/astra-sdk-java/wiki#5-min-getting-started)
 
 [Astra Document API](https://github.com/clun/astra-sdk-java/wiki/Astra-Document-API)
 - [Initialisation](Astra-Document-API#initialisation)
