@@ -1,5 +1,5 @@
 [Getting Started](#home)
-- [Introduction](wiki#introduction)
+- [Introduction](https://github.com/clun/astra-sdk-java/wiki#introduction)
 - Installation
 - Get ready in 5 Min
 
