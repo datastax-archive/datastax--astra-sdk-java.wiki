@@ -7,7 +7,16 @@ The SDK makes it easy to call Astra services using idiomatic Java APIs. On top o
 Single Class for interface `AstraClient` as a builder
 A class for each API exposed by Astra.
 
-Astra use the open source data gateway [Stargate](stargate.io) to expose REST, Document and GraphQL APIs, design is done to work with both
+[Astra](https://docs.astra.datastax.com/docs/connecting-to-database
+) use the open source data gateway [Stargate](stargate.io) to expose REST, Document and GraphQL APIs, design is done to work with both
+
+**How do you want to connect?**
+| Options  | Description
+|---|---|
+|I don't want to create a schema. Just let me get started.|	Use schemaless JSON Documents with the [Document API](/Astra-Document-API)|
+|I want to start using my database now with APIs.|	Use the [REST API]() or [GraphQL API]() to begin interacting with your database.|
+|I have an application and want to use the DataStax drivers.	| Use the [CQL API](#) leveraging DataStax drivers to manage database connections for your application.|
+|I want to operate Astra, work with my instances.| Use the [Devops API](#) |
 
 ## Installation
 
