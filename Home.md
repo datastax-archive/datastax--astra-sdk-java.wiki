@@ -22,24 +22,22 @@ JDK 11.0.9+
 ```
 Where `astra-sdk-java.version`
 
-## Starting in 5 min
+## 5 min Getting started
 
 ```java
-AstraClient.builder()
-           .astraDatabaseId(dbId)          // required Rest,Doc,GraphQL,Cql when working with ASTRA
-           .astraDatabaseRegion(dbRegion)  // required Rest,Doc,GraphQL,Cql when working with ASTRA
-           //.baseURL(baseUrl)             // required Rest,Doc,GraphQL,Cql when working with STARGATE
-           .username(dbUser)               // required Rest,Doc,GraphQL,Cql
-           .password(dbPasswd)             // required Rest,Doc,GraphQL,Cql
-
-           .clientId(clientId)             // required for devops API (only available for Astra)
-           .clientName(clientName)         // required for devops API (only available for Astra)
-           .clientSecret(clientSecret)     // required for devops API (only available for Astra)
-
-           .applicationConfigFile(conf)    // Used for Cql API (Optional)
-.applicationConfigFile(conf)    // Used for Cql API (Optional)
-           .build();
-
-
+AstraClient astraClient = AstraClient
+ .builder()
+ .astraDatabaseId(dbId)          // required Rest,Doc,GraphQL,Cql when working with ASTRA
+ .astraDatabaseRegion(dbRegion)  // required Rest,Doc,GraphQL,Cql when working with ASTRA
+ .baseURL(baseUrl)             // required Rest,Doc,GraphQL,Cql when working with STARGATE
+ .username(dbUser)               // required Rest,Doc,GraphQL,Cql
+ .password(dbPasswd)             // required Rest,Doc,GraphQL,Cql
+ .clientId(clientId)             // required for devops API (only available for Astra)
+ .clientName(clientName)         // required for devops API (only available for Astra)
+ .clientSecret(clientSecret)     // required for devops API (only available for Astra)
+ .applicationConfigFile(conf)    // Used for Cql API (Optional)
+ .addContactPoint(conf)          // Used for Cql API when NOT using Astra
+ .secureConnectBundle(conf)      // Used for Cql API when using Astra (can be downlowd with devops API)
+ .build();
 ```
 
