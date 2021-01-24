@@ -1,5 +1,5 @@
 [Getting Started](#home)
-- Introduction
+- [Introduction](wiki#introduction)
 - Installation
 - Get ready in 5 Min
 
