@@ -14,6 +14,7 @@ Astra use the open source data gateway [Stargate](stargate.io) to expose REST, D
 **Prerequisites:**
 
 The SDK has been build with the HttpClient provided in JDK. A
+
 You need `JDK 11.0.9+` and a dependency management too as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/)
 
 **Declare the maven dependency in your `pom.xml`**
@@ -22,10 +23,9 @@ You need `JDK 11.0.9+` and a dependency management too as [Maven](https://maven.
 <dependency>
   <groupId>com.datastax.astra</groupId>
   <artifactId>astra-sdk-java</artifactId>
-  <version>${astra-sdk-java.version}</version>
+  <version>${2021.1}</version>
 </dependency>
 ```
-Where `astra-sdk-java.version` is the version of the library you use.
 
 **Declare the Gradle dependency in your `build.gradle`**
 
@@ -39,51 +39,63 @@ That's it the SDK is a single library all included.
 
 ## 5 min Getting started
 
-To start using the library you can either use `AstraClient` with the builder or only initiate the client you need.  With Astra client not all parameters are needed, it will depends on which API you want to use. Parameters are initialised with environment variables if they exist list is provided in the long [Initializing Astra Client](#Initializing-Astra-Client) but here we want to go fast.
+To start using the library you can either use `AstraClient` with the builder (recommended) or instanciate sub clients you need. 
 
-We will with entity [Person](https://github.com/clun/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java)
+With `AstraClient` not all parameters are needed, it depends on which API you want to use. Values are initialised with environment variables  if exist [full list here](#) but in this tutorial we will be explicit. 
+
+To find the values in the Astra user interface you can refer to [Where are variables values](#). Final word, we will with entity [Person](https://github.com/clun/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java) in our sample.
 
 ```java
 // Enable every api (REST, Doc, Cql, Devops)
 AstraClient astraClient = AstraClient
  .builder()
- .astraDatabaseId(dbId)          // required Rest,Doc,GraphQL,Cql when working with ASTRA
- .astraDatabaseRegion(dbRegion)  // required Rest,Doc,GraphQL,Cql when working with ASTRA
- .username(dbUser)               // required Rest,Doc,GraphQL,Cql
- .password(dbPasswd)             // required Rest,Doc,GraphQL,Cql
- .clientId(clientId)             // required for devops API (only available for Astra)
- .clientName(clientName)         // required for devops API (only available for Astra)
- .clientSecret(clientSecret)     // required for devops API (only available for Astra)
+ .astraDatabaseId("1111111-1111-1111-1111-111111111111") // Use in Rest,Doc,Devops,Cql APIs
+ .astraDatabaseRegion("europe-west1")                     // Use in Rest,Doc,Devops,Cql APIs
+ .username("astraUser")                                   // Use in Rest,Doc,Cql APIs
+ .password("astraPassword")                               // Use in Rest,Doc,Cql APIs
+ .clientId("2222222-2222-2222-2222-22222222222")          // Use in Devops only API
+ .clientName("cedric.lunven@datastax.com")                // Use in Devops only API
+ .clientSecret("3333333-3333-3333-3333-333333333333")     // Use in Devops only API
  .build();
 
-// Using the DOCUMENT API
+// DOCUMENT API
 ApiDocumentClient apiDocClient = astraClient.apiDocument();
 
-// Let's Create a namespace if needed 
+// DOC1. Create Namespace
 if (!apiDocClient.namespace("five_min_namespace").exist()) {
   // apiDocClient.namespace("five_min_namespace").create();
   // We use the devops API with higher privileges
-  astraClient.apiDevops().createNamespace(dbId, "five_min_namespace");
+  astraClient.apiDevops()
+             .createNamespace("1111111-1111-1111-1111-111111111111", "five_min_namespace");
 }
 
-// Create a collection in the Namespace
+// DOC2. Create a collection
 if (!apiDocClient.namespace("five_min_namespace").collection("person").exist()) {
    apiDocClient.namespace("five_min_namespace")
                .collection("person")
                .create();
 }
 
-// Insert a new Person and let system generate id
+// DOC3. Create a document Insert a Person and system generates id
 String johnId = apiDocClient.namespace("five_min_namespace")
                .collection("person")
                .save(new Person("John", "Doe", 20, new Address("Paris", 75000)));
 
-// Insert a new Person and enforce document identifier
+// DOC4. Upsert a document by providing id
 apiDocClient.namespace("five_min_namespace")
             .collection("person")
-            .document("my-special-id")
-            .save(new Person("John", "Doe", 20, new Address("Paris", 75000)));
+            .document("saradoe")
+            .save(new Person("Sara", "Doe", 20, new Address("Paris", 75000)));
 
+// DOC5. Find all (notice that everything is paged)
+ResultListPage<Person> results = apiDocClient
+    .namespace("five_min_namespace")
+    .collection("person")
+    .findAll(Person.class);
+
+// DOC6. Search: Find with a where Clause
+ResultListPage<Person> results = collectionPerson.search(QueryDocument.builder()
+                .where("lastname").isEqualsTo("Doe").build(), Person.class);
 ```
 
 ## Initializing Astra Client
