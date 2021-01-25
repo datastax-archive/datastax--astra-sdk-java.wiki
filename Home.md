@@ -128,19 +128,31 @@ ApiCqlClient      apiCql      = astraClient.apiCql();
 
 ### Astra Client Settings
 
-**astraDatabaseId**: It is the default identifier of a database hosted in Astra
+**📘 astraDatabaseId**: It is the default identifier of a database hosted in Astra.
 
 - Used only when working with Astra
 - Mandatory to work with Doc, Rest or GraphQL APIS.
--Environment Variable for initial value `ASTRA_DB_ID`
-- Sample value `1111111-1111-1111-1111-111111111111`
-- Sample Initialization
+- Environment Variable lookup for initial value ASTRA_DB_ID
+- Sample Use
 ```java
 AstraClient astraClient = AstraClient
  .builder()
  .astraDatabaseId("1111111-1111-1111-1111-111111111111");
 ```
+---
+**📘 astraDatabaseRegion**: It is the default identifier of a database hosted in Astra
 
+- Used only when working with Astra
+- Mandatory to work with Doc, Rest or GraphQL APIS.
+- Environment Variable lookup for initial value ASTRA_DB_REGION
+- Sample Use
+```java
+AstraClient astraClient = AstraClient
+ .builder()
+ .astraDatabaseRegion("europe-west-1");
+```
+
+---
 
 ### Configure client `AstraClient` with Environment variables
 
