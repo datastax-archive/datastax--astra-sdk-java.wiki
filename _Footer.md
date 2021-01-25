@@ -1,1 +1,1 @@
-[Document API](#Document-API) | [Rest API](#Rest-API) | [Devops API](#Devops-API) | [CQL API](#Cql-Api-Drivers) | [GraphQL API](#GraphQL-Api)
+[Document API](https://github.com/clun/astra-sdk-java/wiki/Document-API) | [Rest API](https://github.com/clun/astra-sdk-java/wiki/Rest-API) | [Devops API](https://github.com/clun/astra-sdk-java/wiki/Devops-API) | [CQL API](https://github.com/clun/astra-sdk-java/wiki/Cql-Api-Drivers) | [GraphQL API](https://github.com/clun/astra-sdk-java/wiki/GraphQL-Api)
