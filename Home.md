@@ -48,6 +48,8 @@ Values are initialised with environment variables (if exist) [full list here](#)
 
 Final word, we use object [Person](https://github.com/clun/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java) as our entity
 
+**🖥️ Talk is cheap, show me the code:**
+
 ```java
 
 // -------------------------------------------------------------
@@ -65,21 +67,17 @@ String clientSecret = "3333333-3333-3333-3333-333333333333";
 // Init AstraClient
 // -------------------------------------------------------------
 AstraClient astraClient = AstraClient.builder()
- // Enabling doc,rest Apis
  .astraDatabaseId(dbId).astraDatabaseRegion(dbRegion)
  .username(username).password(password)
- // Enabling devops API
  .clientId(clientId).clientName(clientName).clientSecret(clientSecret)
  .build();
 
 // -------------------------------------------------------------
-// Small Dataset 
+// Working with the Document API (namespace/collection/document)
 // -------------------------------------------------------------
+ApiDocumentClient apiDocClient = astraClient.apiDocument();
 String workingNamespace = "five_min_namespace";
 String workingCollection = "person";
-
-// DOCUMENT API
-ApiDocumentClient apiDocClient = astraClient.apiDocument();
 
 // DOC1. Create Namespace
 if (!apiDocClient.namespace(workingNamespace).exist()) {
@@ -89,7 +87,6 @@ if (!apiDocClient.namespace(workingNamespace).exist()) {
 }
 
 // DOC2. Create a collection
-
 if (!apiDocClient.namespace(workingNamespace)
                  .collection(workingCollection)
                  .exist()) {
@@ -123,17 +120,24 @@ ResultListPage<Person> results = personCollect
 ResultListPage<Person> results = personCollect.search(QueryDocument.builder()
                 .where("lastname").isEqualsTo("Doe").build(), Person.class);
 
-// Devops API
-ApiDevopsClient apiDevops   = astraClient.apiDevops();
-apiDevops.databases();
-Optional<AstraDatabaseInfos > dbInfos = 
-  apiDevops.findDatabaseById(dbId);
+// -------------------------------------------------------------
+// Working with the Devops API
+// -------------------------------------------------------------
 
-// Rest API
+ApiDevopsClient apiDevops = astraClient.apiDevops();
+Stream<AstraDatabaseInfos> dbs = apiDevops.databases();
+Optional<AstraDatabaseInfos > dbInfo = apiDevops.findDatabaseById(dbId);
+
+// -------------------------------------------------------------
+// Working with the Rest API (keyspace/table/record)
+// -------------------------------------------------------------
 ApiRestClient apiRest = astraClient.apiRest();
 
-// Cql API (Drivers)
+// -------------------------------------------------------------
+// Working with the Cql API (CqlSession)
+// -------------------------------------------------------------
 ApiCqlClient apiCql = astraClient.apiCql();
+
 ```
 
 ## Initializing Astra Client
