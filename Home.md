@@ -49,7 +49,10 @@ Values are initialised with environment variables (if exist) [full list here](#)
 Final word, we use object [Person](https://github.com/clun/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java) as our entity
 
 ```java
+
+// -------------------------------------------------------------
 // Get values from config
+// -------------------------------------------------------------
 String dbId         = "1111111-1111-1111-1111-111111111111";
 String dbRegion     = "europe-west1";
 String username     = "astraUser"
@@ -58,6 +61,9 @@ String clientId     = "2222222-2222-2222-2222-22222222222";
 String clientName   = "cedric.lunven@datastax.com";
 String clientSecret = "3333333-3333-3333-3333-333333333333";
 
+// -------------------------------------------------------------
+// Init AstraClient
+// -------------------------------------------------------------
 AstraClient astraClient = AstraClient.builder()
  // Enabling doc,rest Apis
  .astraDatabaseId(dbId).astraDatabaseRegion(dbRegion)
@@ -66,9 +72,11 @@ AstraClient astraClient = AstraClient.builder()
  .clientId(clientId).clientName(clientName).clientSecret(clientSecret)
  .build();
 
+// -------------------------------------------------------------
+// Small Dataset 
+// -------------------------------------------------------------
 String workingNamespace = "five_min_namespace";
 String workingCollection = "person";
-
 
 // DOCUMENT API
 ApiDocumentClient apiDocClient = astraClient.apiDocument();
@@ -81,12 +89,23 @@ if (!apiDocClient.namespace(workingNamespace).exist()) {
 }
 
 // DOC2. Create a collection
+
+if (!apiDocClient.namespace(workingNamespace)
+                 .collection(workingCollection)
+                 .exist()) {
+   apiDocClient.namespace(workingNamespace)
+               .collection(workingCollection)
+               .create();
+}
+
+/* 
+ * Note that I can avoid keep repeating 
+ * apiDocClient.namespace(workingNamespace)
+ *             .collection(workingCollection)
+ */
 CollectionClient personCollect = 
    apiDocClient.namespace(workingNamespace)
                .collection(workingCollection);
-if (!personCollect.exist()) {
-   personCollect.create();
-}
 
 // DOC3. Create a document Insert a Person and system generates id
 String johnId = personCollect
