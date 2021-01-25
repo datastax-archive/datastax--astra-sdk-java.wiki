@@ -124,7 +124,7 @@ ApiCqlClient      apiCql      = astraClient.apiCql();
 *Parameters required in Stargate for each API*
 ![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/stargate-apis.png?raw=true)
 
-### Parameter settings
+### Settings
 
 Philosophy of the SDK is either  to use `AstraClient`and fill the parameters you need to work with the API you need or instanciate the sub client you need.
 
@@ -273,12 +273,13 @@ AstraClient.builder().driverConfigFile("/tmp/application.conf");
 AstraClient.builder().secureConnectBundle("/tmp/mybundle.zip");
 ```
 
-What's NEXT?
-* [How to use Document API ?](#)
-* [How to use Rest API ?](#)
-* [How to use Devops API ?](#)
-* [How to use Cql API ?](#)
-* [How to use GraphQL API ?](#)
+### What's NEXT?
+
+* [How to use Document API](https://github.com/clun/astra-sdk-java/wiki/Document-API)
+* [How to use Rest API ?](https://github.com/clun/astra-sdk-java/wiki/Rest-API)
+* [How to use Devops API ?](https://github.com/clun/astra-sdk-java/wiki/Devops-API)
+* [How to use Cql API ?](https://github.com/clun/astra-sdk-java/wiki/Cql-Api_drivers)
+* [How to use GraphQL API ?](https://github.com/clun/astra-sdk-java/wiki/GraphQL-API)
 
 
 
