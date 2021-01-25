@@ -108,6 +108,7 @@ apiDocClient.namespace("ns1").collection("col1").upgrade();
 
 **ℹ️ Tips**
 
+
 You can simply the code by assigning `apiDocClient.namespace("ns1").collection("col1")` to a variable;
 ```java
 NamespaceClient nsClient   = apiDocClient.namespace("ns1");
@@ -118,3 +119,33 @@ colClient.exist();
 
 ## Working with Documents
 
+**✅ Find sub documents**
+```java
+// Retrieve a Scalar field
+Optional<String> firstName = apiDocClient.namespace("ns1")
+  .collection("col1")
+  .document("person1")
+  .findSubDocument("firstname", String.class);
+
+// Retrieve a list        
+System.out.println("Countries= "+ apiDocClient.namespace("ns1")
+  .collection("col1")
+  .document("person1")
+  .findSubDocument("countries", List.class)
+  .get());
+
+// Retrieve an Object
+System.out.println("Address/City = "+ apiDocClient.namespace("ns1")
+  .collection("col1")
+  .document("person1")
+  .findSubDocument("address", Address.class)
+  .get());
+        
+// Retrieve a scalar with depth=2
+System.out.println("Address/City = "+ apiDocClient.namespace("ns1")
+  .collection("person")
+  .document("person1")
+  .findSubDocument("address/zipcode", Integer.class)
+  .get());
+
+```
