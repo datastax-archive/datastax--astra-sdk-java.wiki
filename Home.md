@@ -49,66 +49,72 @@ Values are initialised with environment variables (if exist) [full list here](#)
 Final word, we use object [Person](https://github.com/clun/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java) as our entity
 
 ```java
-AstraClient astraClient = AstraClient
- .builder()
- .astraDatabaseId("1111111-1111-1111-1111-111111111111") // Use in Rest,Doc,Devops,Cql APIs
- .astraDatabaseRegion("europe-west1")                     // Use in Rest,Doc,Devops,Cql APIs
- .username("astraUser")                                   // Use in Rest,Doc,Cql APIs
- .password("astraPassword")                               // Use in Rest,Doc,Cql APIs
- .clientId("2222222-2222-2222-2222-22222222222")          // Use in Devops only API
- .clientName("cedric.lunven@datastax.com")                // Use in Devops only API
- .clientSecret("3333333-3333-3333-3333-333333333333")     // Use in Devops only API
+// Get values from config
+String dbId         = "1111111-1111-1111-1111-111111111111";
+String dbRegion     = "europe-west1";
+String username     = "astraUser"
+String password     = "astraPassword1";
+String clientId     = "2222222-2222-2222-2222-22222222222";
+String clientName   = "cedric.lunven@datastax.com";
+String clientSecret = "3333333-3333-3333-3333-333333333333";
+
+AstraClient astraClient = AstraClient.builder()
+ // Enabling doc,rest Apis
+ .astraDatabaseId(dbId).astraDatabaseRegion(dbRegion)
+ .username(username).password(password)
+ // Enabling devops API
+ .clientId(clientId).clientName(clientName).clientSecret(clientSecret)
  .build();
+
+String workingNamespace = "five_min_namespace";
+String workingCollection = "person";
+
 
 // DOCUMENT API
 ApiDocumentClient apiDocClient = astraClient.apiDocument();
 
 // DOC1. Create Namespace
-if (!apiDocClient.namespace("five_min_namespace").exist()) {
-  // apiDocClient.namespace("five_min_namespace").create();
+if (!apiDocClient.namespace(workingNamespace).exist()) {
+  // apiDocClient.namespace(workingNamespace).create();
   // We use the devops API with higher privileges
-  astraClient.apiDevops()
-             .createNamespace("1111111-1111-1111-1111-111111111111", "five_min_namespace");
+  astraClient.apiDevops().createNamespace(dbId, workingNamespace);
 }
 
 // DOC2. Create a collection
-if (!apiDocClient.namespace("five_min_namespace").collection("person").exist()) {
-   apiDocClient.namespace("five_min_namespace")
-               .collection("person")
-               .create();
+CollectionClient personCollect = 
+   apiDocClient.namespace(workingNamespace)
+               .collection(workingCollection);
+if (!personCollect.exist()) {
+   personCollect.create();
 }
 
 // DOC3. Create a document Insert a Person and system generates id
-String johnId = apiDocClient.namespace("five_min_namespace")
-               .collection("person")
+String johnId = personCollect
                .save(new Person("John", "Doe", 20, new Address("Paris", 75000)));
 
 // DOC4. Upsert a document by providing id
-apiDocClient.namespace("five_min_namespace")
-            .collection("person")
-            .document("saradoe")
-            .save(new Person("Sara", "Doe", 20, new Address("Paris", 75000)));
+personCollect.document("saradoe")
+             .save(new Person("Sara", "Doe", 20, new Address("Paris", 75000)));
 
 // DOC5. Find all (notice that everything is paged)
-ResultListPage<Person> results = apiDocClient
-    .namespace("five_min_namespace")
-    .collection("person")
+ResultListPage<Person> results = personCollect
     .findAll(Person.class);
 
 // DOC6. Search: Find with a where Clause
-ResultListPage<Person> results = collectionPerson.search(QueryDocument.builder()
+ResultListPage<Person> results = personCollect.search(QueryDocument.builder()
                 .where("lastname").isEqualsTo("Doe").build(), Person.class);
 
 // Devops API
-ApiDevopsClient   apiDevops   = astraClient.apiDevops();
+ApiDevopsClient apiDevops   = astraClient.apiDevops();
 apiDevops.databases();
-Optional<AstraDatabaseInfos > dbInfos = apiDevops.findDatabaseById("1111111-1111-1111-1111-111111111111");
+Optional<AstraDatabaseInfos > dbInfos = 
+  apiDevops.findDatabaseById(dbId);
 
 // Rest API
-ApiRestClient     apiRest     = astraClient.apiRest();
+ApiRestClient apiRest = astraClient.apiRest();
 
 // Cql API (Drivers)
-ApiCqlClient      apiCql      = astraClient.apiCql();
+ApiCqlClient apiCql = astraClient.apiCql();
 ```
 
 ## Initializing Astra Client
@@ -207,7 +213,7 @@ AstraClient.builder().username("astraUser");
 - Environment Variable lookup for initial value `STARGATE_PASSWORD` then, if not found, `ASTRA_DB_PASSWORD`
 - Sample Use
 ```java
-AstraClient.builder().username("astraUser");
+AstraClient.builder().password("astraPassword1");
 ```
 
 ---
