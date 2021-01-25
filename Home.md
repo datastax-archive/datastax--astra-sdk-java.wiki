@@ -42,14 +42,13 @@ dependencies {
 
 ## 5 min Getting started
 
-You can class `AstraClient` to access any API (document, rest, cql, graphql, devops) using its builder. Not all parameters are needed, it depends on which API you want to use and if connection is created agains Astra or Stargate.
+You can use the class `AstraClient` to access any API *(document, rest, cql, graphql, devops)* . Not all parameters are needed, it depends on which API you want to use and if connection is created agains Astra or Stargate. With an important number of parameters a builder is provided.
 
 Values are initialised with environment variables (if exist) [full list here](#) but you can define parameters programmatically as we do in the code snippet. Constants provided comply with expected format but are faked values. To locate values in the Astra user interface you can refer to this [explanation](#). 
 
 Final word, we use object [Person](https://github.com/clun/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java) as our entity
 
 ```java
-// Enable every api (REST, Doc, Cql, Devops)
 AstraClient astraClient = AstraClient
  .builder()
  .astraDatabaseId("1111111-1111-1111-1111-111111111111") // Use in Rest,Doc,Devops,Cql APIs
@@ -99,18 +98,49 @@ ResultListPage<Person> results = apiDocClient
 // DOC6. Search: Find with a where Clause
 ResultListPage<Person> results = collectionPerson.search(QueryDocument.builder()
                 .where("lastname").isEqualsTo("Doe").build(), Person.class);
+
+// Devops API
+ApiDevopsClient   apiDevops   = astraClient.apiDevops();
+apiDevops.databases();
+Optional<AstraDatabaseInfos > dbInfos = apiDevops.findDatabaseById("1111111-1111-1111-1111-111111111111");
+
+// Rest API
+ApiRestClient     apiRest     = astraClient.apiRest();
+
+// Cql API (Drivers)
+ApiCqlClient      apiCql      = astraClient.apiCql();
 ```
 
 ## Initializing Astra Client
 
+### Understanding API settings
+
 [Astra](https://docs.astra.datastax.com/docs/connecting-to-database
-) use the open source data gateway [Stargate](stargate.io) to expose REST, Document and GraphQL APIs, design is done to work with both.
+) use the open source data gateway [Stargate](stargate.io) to expose REST, Document and GraphQL APIs, design is done to work with both. Depending on which API we want to use and if we use Astra or Stargate required parameters are not the same. 
+
+*Parameters required per API for Astra*
 
 ![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-apis.png?raw/true)
 
+*Parameters required per API for Stargate*
+
 ![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/stargate-apis.png?raw/true)
 
-where are the values in Astr UI
+### Astra Client Settings
+
+**astraDatabaseId**: It is the default identifier of a database hosted in Astra
+
+- Used only when working with Astra
+- Mandatory to work with Doc, Rest or GraphQL APIS.
+-Environment Variable for initial value `ASTRA_DB_ID`
+- Sample value `1111111-1111-1111-1111-111111111111`
+- Sample Initialization
+```java
+AstraClient astraClient = AstraClient
+ .builder()
+ .astraDatabaseId("1111111-1111-1111-1111-111111111111");
+```
+
 
 ### Configure client `AstraClient` with Environment variables
 
