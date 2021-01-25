@@ -4,13 +4,13 @@
 - [Getting started](https://github.com/clun/astra-sdk-java/wiki#5-min-getting-started)
 - [AstraClient configuration](https://github.com/clun/astra-sdk-java/wiki#initializing-astra-client)
 
-** 📄 [Document API](https://github.com/clun/astra-sdk-java/wiki/Document-API)**
+**📄 [Document API](https://github.com/clun/astra-sdk-java/wiki/Document-API)**
 - [Initialisation](https://github.com/clun/astra-sdk-java/wiki/Document-API#client-initialisation)
 - [Using Namespaces](https://github.com/clun/astra-sdk-java/wiki/Document-API#working-with-namespaces)
 - [Using Collections](https://github.com/clun/astra-sdk-java/wiki/Document-API#working-with-collections)
 - [Using Documents](https://github.com/clun/astra-sdk-java/wiki/Document-API#working-with-documents)
 
-** `{}` [Rest API](https://github.com/clun/astra-sdk-java/wiki/Rest-API)**
+**`{}` [Rest API](https://github.com/clun/astra-sdk-java/wiki/Rest-API)**
 - [Initialisation](#)
 - [Schema creations](#)
 - [CRUD Operations](#)
@@ -18,21 +18,21 @@
 - [Paging](#)
 - [Partial update](#)
 
-**[Devops API](https://github.com/clun/astra-sdk-java/wiki/Devops-API)**
+**🛠️ [Devops API](https://github.com/clun/astra-sdk-java/wiki/Devops-API)**
 - [Initialisation](#)
 - [Working with instances](#)
 - [Management Operations](#)
 
-**[CQL API - Drivers](https://github.com/clun/astra-sdk-java/wiki/Cql-Api-Drivers)**
+**🛢️[CQL API - Drivers](https://github.com/clun/astra-sdk-java/wiki/Cql-Api-Drivers)**
 - [Install](#)
 - [Initialisation](#)
 - [Connection](#)
 - [CqlSession](#)
 
-**[GraphQL API](#)**
+**🌸[GraphQL API](#)**
 - *Coming soon*
 
-**[Spring Boot Starter](#)**
+**🌿[Spring Boot Starter](#)**
 - *Coming soon*
 
 
