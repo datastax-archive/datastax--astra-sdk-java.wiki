@@ -1,42 +1,41 @@
 [Getting Started](https://github.com/clun/astra-sdk-java/wiki)
 - [Introduction](https://github.com/clun/astra-sdk-java/wiki#introduction)
-- [Installation](https://github.com/clun/astra-sdk-java/wiki#installation)
+- [Installation](https://github.com/clun/astra-sdk-java/wiki#install-sdk)
 - [5 Min getting started](https://github.com/clun/astra-sdk-java/wiki#5-min-getting-started)
 
-[Astra Document API](https://github.com/clun/astra-sdk-java/wiki/Astra-Document-API)
+[Document API](https://github.com/clun/astra-sdk-java/wiki/Document-API)
 - [Initialisation](Astra-Document-API#initialisation)
-- Schema creations
-- CRUD Operations
-- Search
-- Paging
-- Partial update
+- [Schema creations](#)
+- [CRUD Operations](#)
+- [Search](#)
+- [Paging](#)
+- [Partial update](#)
 
-[Astra Rest API](#)
-- Initialisation
-- Schema creations
-- CRUD Operations
-- Search
-- Paging
-- Partial update
+[Rest API](https://github.com/clun/astra-sdk-java/wiki/Rest-API)
+- [Initialisation](#)
+- [Schema creations](#)
+- [CRUD Operations](#)
+- [Search](#)
+- [Paging](#)
+- [Partial update](#)
 
-[Astra Devops API](#)
-- Initialisation
-- Working with instances
-- Management Operations
-- Feedback
+[Devops API](https://github.com/clun/astra-sdk-java/wiki/Devops-API)
+- [Initialisation](#)
+- [Working with instances](#)
+- [Management Operations](#)
+- [Feedback](#)
 
-[Astra CQL API](#)
-- Install
-- Initialisation
-- Working with instances
-- Management Operations
+[CQL API (Drivers)]https://github.com/clun/astra-sdk-java/wiki/Cql-Api-(Drivers)
+- [Install](#)
+- [Initialisation](#)
+- [Working with instances](#)
+- [Management Operations](#)
 
-[Astra GraphQL API *(soon)*](#)
+[GraphQL API](#)
+- *Coming soon*
 
 [Spring Boot Starter](#)
-- Installation
-- Initialization
-- Working with Spring DATA Cassandra
+- *Coming soon*
 
 [Provide Feedback](#)
 
