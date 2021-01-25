@@ -16,15 +16,13 @@ The SDK makes it easy to call Astra services using idiomatic Java APIs. On top o
 
 For any choice you will see that you only need to setup the class `AstraClient` with a builder and you are good to go.
 
-## Installation
+## Install SDK
 
-**Prerequisites:**
+The SDK has been build with the HttpClient provided in JDK. A You need `JDK 11.0.9+` and a dependency management too as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/)
 
-The SDK has been build with the HttpClient provided in JDK. A
+It is a single library providing support for the 5 API(s) listed above.
 
-You need `JDK 11.0.9+` and a dependency management too as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/)
-
-**Declare the maven dependency in your `pom.xml`**
+**Maven dependency in `pom.xml`**
 
 ```xml
 <dependency>
@@ -34,7 +32,7 @@ You need `JDK 11.0.9+` and a dependency management too as [Maven](https://maven.
 </dependency>
 ```
 
-**Declare the Gradle dependency in your `build.gradle`**
+**Gradle dependency in `build.gradle`**
 
 ```yaml
 dependencies {
@@ -42,15 +40,13 @@ dependencies {
 }
 ```
 
-That's it the SDK is a single library all included. 
-
 ## 5 min Getting started
 
-To start using the library you can either use `AstraClient` with the builder (recommended) or instanciate sub clients you need. 
+You can class `AstraClient` to access any API (document, rest, cql, graphql, devops) using its builder. Not all parameters are needed, it depends on which API you want to use and if connection is created agains Astra or Stargate.
 
-With `AstraClient` not all parameters are needed, it depends on which API you want to use. Values are initialised with environment variables  if exist [full list here](#) but in this tutorial we will be explicit. 
+Values are initialised with environment variables (if exist) [full list here](#) but you can define parameters programmatically as we do in the code snippet. Constants provided comply with expected format but are faked values. To locate values in the Astra user interface you can refer to this [explanation](#). 
 
-To find the values in the Astra user interface you can refer to [Where are variables values](#). Final word, we will with entity [Person](https://github.com/clun/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java) in our sample.
+Final word, we use object [Person](https://github.com/clun/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java) as our entity
 
 ```java
 // Enable every api (REST, Doc, Cql, Devops)
@@ -114,6 +110,7 @@ ResultListPage<Person> results = collectionPerson.search(QueryDocument.builder()
 
 ![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/stargate-apis.png?raw/true)
 
+where are the values in Astr UI
 
 ### Configure client `AstraClient` with Environment variables
 
