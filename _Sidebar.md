@@ -23,22 +23,17 @@
 - [Initialisation](#)
 - [Working with instances](#)
 - [Management Operations](#)
-- [Feedback](#)
 
-[CQL API (Drivers)]https://github.com/clun/astra-sdk-java/wiki/Cql-Api-(Drivers)
+[CQL API - Drivers]https://github.com/clun/astra-sdk-java/wiki/Cql-Api-(Drivers)
 - [Install](#)
 - [Initialisation](#)
-- [Working with instances](#)
-- [Management Operations](#)
+- [Connection](#)
+- [CqlSession](#)
 
 [GraphQL API](#)
 - *Coming soon*
 
 [Spring Boot Starter](#)
 - *Coming soon*
-
-[Provide Feedback](#)
-
-
 
 
