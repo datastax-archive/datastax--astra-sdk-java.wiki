@@ -11,15 +11,15 @@ The class to work with document API is `ApiDocumentClient`. You can create it in
 **📘 With AstraClient**
 ```java
 ApiDocumentClient apiDocClientAstra1 = AstraClient.builder()
- .astraDatabaseId(dbId).astraDatabaseRegion(dbRegion)
- .username(dbUser)
- .password(dbPasswd)
+ .astraDatabaseId("dbId").astraDatabaseRegion("dbRegion")
+ .username("dbUser")
+ .password("dbPasswd")
  .build().apiDocument();
 
 ApiDocumentClient apiDocClientStargate1 = AstraClient.builder()
- .baseUrl(url)
- .username(dbUser)
- .password(dbPasswd)
+ .baseUrl("url")
+ .username("dbUser")
+ .password("dbPasswd")
  .build().apiDocument();
 ```
 
@@ -45,8 +45,7 @@ Stream<Namespace> namespaces = apiDocClient.namespaces();
 
 **✅ Find namespace by its id**
 ```java
-Stream<Namespace> namespaces = apiDocClient.namespaces();
-```
+Optional<Namespace> ns1 = apiDocClient..namespace("ns1").find();
 
 **✅ Check namespace exists**
 ```java
@@ -80,4 +79,35 @@ nsClient.find();
 ```
 
 ## Working with Collections
+
+**✅ Lists available Collection in namespace **
+```java
+Stream<String> colNames = apiDocClient.namespace("ns1").collectionNames();
+```
+
+**✅ Check if collection exists**
+```java
+boolean colExist = apiDocClient..namespace("ns1").collection("col1").exist();
+```
+
+**✅ Create an empty collection **
+```java
+apiDocClient.namespace("ns1").collection("col1").create();
+```
+
+**✅ Delete a collection **
+```java
+apiDocClient.namespace("ns1").collection("col1").delete();
+```
+
+
+**ℹ️ Tips**
+
+You can simply the code by assigning `apiDocClient.namespace("ns1").collection("col1")` to a variable;
+```java
+NamespaceClient nsClient   = apiDocClient.namespace("ns1");
+CollectionClient colClient = nsClient.collection("col1");
+colClient.exist();
+//...
+```
 
