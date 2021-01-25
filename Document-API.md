@@ -46,6 +46,7 @@ Stream<Namespace> namespaces = apiDocClient.namespaces();
 **✅ Find namespace by its id**
 ```java
 Optional<Namespace> ns1 = apiDocClient..namespace("ns1").find();
+```
 
 **✅ Check namespace exists**
 ```java
@@ -100,6 +101,10 @@ apiDocClient.namespace("ns1").collection("col1").create();
 apiDocClient.namespace("ns1").collection("col1").delete();
 ```
 
+**✅ Rename a collection **
+```java
+apiDocClient.namespace("ns1").collection("col1").rename("col2);
+```
 
 **ℹ️ Tips**
 
@@ -111,3 +116,4 @@ colClient.exist();
 //...
 ```
 
+## Working with Documents
