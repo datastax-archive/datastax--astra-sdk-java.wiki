@@ -91,20 +91,19 @@ Stream<String> colNames = apiDocClient.namespace("ns1").collectionNames();
 boolean colExist = apiDocClient.namespace("ns1").collection("col1").exist();
 ```
 
-**✅ Create an empty collection ** [Api documentation](https://docs.astra.datastax.com/reference#post_api-rest-v2-namespaces-namespace-id-collections)
+**✅ Create an empty collection** [Api documentation](https://docs.astra.datastax.com/reference#post_api-rest-v2-namespaces-namespace-id-collections)
 ```java
 apiDocClient.namespace("ns1").collection("col1").create();
 ```
 
-**✅ Delete a collection ** [Api documentation](https://docs.astra.datastax.com/reference#delete_api-rest-v2-schemas-namespaces-namespace-id-collections-collection-id-1)
+**✅ Delete a collection** [Api documentation](https://docs.astra.datastax.com/reference#delete_api-rest-v2-schemas-namespaces-namespace-id-collections-collection-id-1)
 ```java
 apiDocClient.namespace("ns1").collection("col1").delete();
 ```
 
-**✅ Rename a collection ** [Api documentation](https://docs.astra.datastax.com/reference#put_api-rest-v2-schemas-namespaces-namespace-id-collections-collection-id-1)
-
+**✅ Upgrade a collection**
 ```java
-apiDocClient.namespace("ns1").collection("col1").rename("col2);
+apiDocClient.namespace("ns1").collection("col1").upgrade();
 ```
 
 **ℹ️ Tips**
