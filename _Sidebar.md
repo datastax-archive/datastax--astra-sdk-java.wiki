@@ -1,4 +1,4 @@
-**[Getting Started](https://github.com/clun/astra-sdk-java/wiki)**
+**[🏠 Home](https://github.com/clun/astra-sdk-java/wiki)**
 - [Introduction](https://github.com/clun/astra-sdk-java/wiki#introduction)
 - [Installation](https://github.com/clun/astra-sdk-java/wiki#install-sdk)
 - [5 Min getting started](https://github.com/clun/astra-sdk-java/wiki#5-min-getting-started)
