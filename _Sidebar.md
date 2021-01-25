@@ -5,12 +5,10 @@
 - [AstraClient configuration](https://github.com/clun/astra-sdk-java/wiki#initializing-astra-client)
 
 **[Document API](https://github.com/clun/astra-sdk-java/wiki/Document-API)**
-- [Initialisation](Astra-Document-API#initialisation)
-- [Schema creations](#)
-- [CRUD Operations](#)
-- [Search](#)
-- [Paging](#)
-- [Partial update](#)
+- [Initialisation](https://github.com/clun/astra-sdk-java/wiki/Document-API#client-initialisation)
+- [Using Namespaces](https://github.com/clun/astra-sdk-java/wiki/Document-API#working-with-namespaces
+- [Using Collections](https://github.com/clun/astra-sdk-java/wiki/Document-API#working-with-collections)
+- [Using Documents](https://github.com/clun/astra-sdk-java/wiki/Document-API#working-with-documents)
 
 **[Rest API](https://github.com/clun/astra-sdk-java/wiki/Rest-API)**
 - [Initialisation](#)
