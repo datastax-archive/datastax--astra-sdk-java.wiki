@@ -119,33 +119,91 @@ colClient.exist();
 
 ## Working with Documents
 
-**✅ Find sub documents**
+
+**✅ Get a document by id** [Api documentation](https://docs.astra.datastax.com/reference#get_api-rest-v2-namespaces-namespace-id-collections-collection-id-document-id-1)
+```java
+Optional<Person> p = apiDocClient
+ .namespace("ns1")
+ .collection("col1")
+ .document("doc1")
+ .find(Person.class);
+
+boolean docExist = apiDocClient
+   .namespace("ns1")
+   .collection("col1")
+   .document("doc1")
+   .exist();
+```
+
+**✅ Create a new document with no id** [Api documentation](https://docs.astra.datastax.com/reference#post_api-rest-v2-namespaces-namespace-id-collections-collection-id-1)
+
+```java
+Person john = new Person("John", "Doe", 20, new Address("Paris", 75000));
+String docId =  apiDocClient
+ .namespace("ns1")
+ .collection("col1")
+.save(john, Person.class);
+```
+
+**✅ Upsert a document enforcing no id** [Api documentation](https://docs.astra.datastax.com/reference#post_api-rest-v2-namespaces-namespace-id-collections-collection-id-1)
+
+```java
+Person john = new Person("John", "Doe", 20, new Address("Paris", 75000));
+String docId = apiDocClient
+ .namespace("ns1")
+ .collection("col1")
+ .document("myId")
+ .save(john, Person.class);
+```
+
+**✅ Delete a Document**
+
+**✅ Find all Documents**
+
+**✅ Find document with where clause**
+
+**✅ Find part of a documents**
 ```java
 // Retrieve a Scalar field
 Optional<String> firstName = apiDocClient.namespace("ns1")
   .collection("col1")
-  .document("person1")
+  .document("myId")
   .findSubDocument("firstname", String.class);
 
 // Retrieve a list        
 System.out.println("Countries= "+ apiDocClient.namespace("ns1")
   .collection("col1")
-  .document("person1")
+  .document("myId")
   .findSubDocument("countries", List.class)
   .get());
 
 // Retrieve an Object
 System.out.println("Address/City = "+ apiDocClient.namespace("ns1")
   .collection("col1")
-  .document("person1")
+  .document("myId")
   .findSubDocument("address", Address.class)
   .get());
         
 // Retrieve a scalar with depth=2
 System.out.println("Address/City = "+ apiDocClient.namespace("ns1")
-  .collection("person")
-  .document("person1")
+  .collection("col1")
+  .document("myId")
   .findSubDocument("address/zipcode", Integer.class)
   .get());
+```
 
+**✅ Update part of a documents**
+```
+ apiDocClient.namespace("ns1")
+        .collection("col1")
+        .document("myId")
+        .updateSubDocument("address", new Address("city2", 8000));
+```
+
+**✅ Delete part of a documents**
+```
+ apiDocClient.namespace("ns1")
+        .collection("col1")
+        .document("myId")
+        .deleteSubDocument("address");
 ```
