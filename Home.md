@@ -188,7 +188,8 @@ AstraClient.builder().baseUrl("http://localhost:8082/api");
 ```
 
 ```diff
-!If you provide `baseUrl` but also `astraDatabaseId` and `astraDatabaseId` the client will use `baseUrl`.
+!If you provide `baseUrl` but also `astraDatabaseId` and 
+!`astraDatabaseId` the client will use `baseUrl`.
 ```
 ---
 **📘 username**: It is the... username
@@ -219,10 +220,12 @@ AstraClient.builder().username("astraUser");
 AstraClient.builder().clientId("1111111-1111-1111-11111111111");
 ```
 - Property found on the Security Account page, use the ellipsis to copy the JSON.
-![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-securityaccount-1?raw=true)
 
-![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-securityaccount-2?raw=true)
+*Go to Security Account page using the drop down*
+![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-securityaccount-1.png?raw=true)
 
+*Scroll and pick your credentials with the ellipsis*
+![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-securityaccount-2.png?raw=true)
 
 ---
 **📘 clientName**: is part of a service Account and stands as client email.
