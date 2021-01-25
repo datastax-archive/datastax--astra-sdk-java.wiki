@@ -113,46 +113,83 @@ ApiCqlClient      apiCql      = astraClient.apiCql();
 
 ## Initializing Astra Client
 
-### Understanding API settings
+### Overview
 
 [Astra](https://docs.astra.datastax.com/docs/connecting-to-database
 ) use the open source data gateway [Stargate](stargate.io) to expose REST, Document and GraphQL APIs, design is done to work with both. Depending on which API we want to use and if we use Astra or Stargate required parameters are not the same. 
 
-*Parameters required per API for Astra*
+*Parameters required in Astra for each API*
 
 ![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-apis.png?raw/true)
 
-*Parameters required per API for Stargate*
+*Parameters required in Stargate for each API*
 
 ![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/stargate-apis.png?raw/true)
 
-### Astra Client Settings
+### Parameter settings
+
+Philosophy of the SDK is either  to use `AstraClient`and fill the parameters you need to work with the API you need or instanciate the sub client you need.
+
+![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astraclient.png?raw/true)
+
+*Illustration to use either `AstraClient` facade or subclients.*
+```java
+// Use AstraClient
+AstraClient astraClient = AstraClient.builder()
+                .astraDatabaseId(dbId)
+                .astraDatabaseRegion(dbRegion)
+                .username(dbUser)
+                .password(dbPasswd)
+                .build();
+ApiDocumentClient apiDocument = astraClient.apiDocument();
+
+// Create subclient direct
+ApiDocumentClient apiDocClient = new ApiDocumentClient(dbId, dbRegion, dbUser, dbPasswd);
+```
 
 **📘 astraDatabaseId**: It is the default identifier of a database hosted in Astra.
 
 - Used only when working with Astra
 - Mandatory to work with Doc, Rest or GraphQL APIS.
-- Environment Variable lookup for initial value ASTRA_DB_ID
+- Environment Variable lookup for initial value `ASTRA_DB_ID`
 - Sample Use
 ```java
 AstraClient astraClient = AstraClient
  .builder()
  .astraDatabaseId("1111111-1111-1111-1111-111111111111");
 ```
+- Property found on the summary page
+![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-summary.png?raw/true)
+
 ---
 **📘 astraDatabaseRegion**: It is the default identifier of a database hosted in Astra
 
 - Used only when working with Astra
 - Mandatory to work with Doc, Rest or GraphQL APIS.
-- Environment Variable lookup for initial value ASTRA_DB_REGION
+- Environment Variable lookup for initial value `ASTRA_DB_REGION`
 - Sample Use
 ```java
 AstraClient astraClient = AstraClient
  .builder()
  .astraDatabaseRegion("europe-west-1");
 ```
+- Property found on the summary page
+![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-summary.png?raw/true)
 
 ---
+**📘 baseUrl**: It is the endpoint for Apis when working with Stargate
+
+- Used only when working with **Stargate**
+- Mandatory to work with Doc, Rest or GraphQL APIS.
+- Environment Variable lookup for initial value `STARGATE_BASE_URL`
+- Sample Use
+```java
+AstraClient astraClient = AstraClient
+ .builder()
+ .baseUrl("htt[://localhost:8082/api");
+```
+
+
 
 ### Configure client `AstraClient` with Environment variables
 
