@@ -39,11 +39,13 @@ You can use [this class](https://github.com/clun/astra-sdk-java/blob/main/astra-
 ## Working with namespaces
 
 **✅ Lists available Namespaces**
+[reference documentation](https://docs.astra.datastax.com/reference#get_api-rest-v2-schemas-namespaces-1)
 ```java
 Stream<Namespace> namespaces = apiDocClient.namespaces();
 ```
 
 **✅ Find namespace by its id**
+[reference documentation](https://docs.astra.datastax.com/reference#get_api-rest-v2-schemas-namespaces-namespace-id-1)
 ```java
 Optional<Namespace> ns1 = apiDocClient..namespace("ns1").find();
 ```
@@ -54,6 +56,7 @@ apiDocClient.namespace("ns1").exist();
 ```
 
 **✅ Create a new namespace**
+[reference documentation](https://docs.astra.datastax.com/reference#post_api-rest-v2-schemas-namespaces-1)
 ```java
 DataCenter dc1 = new DataCenter("dc-1", 1);
 apiDocClient.namespace("ns1").create(dc1);
@@ -62,6 +65,7 @@ apiDocClient.namespace("ns1").create(dc1);
 *This operation required elevated privilege in Astra but works in Stargate. To create a namespace in Astra you can also use the DevopsAPI.*
 
 **✅ Delete**
+[reference documentation](https://docs.astra.datastax.com/reference#delete_api-rest-v2-schemas-namespaces-namespace-id-1)
 ```java
 apiDocClient.namespace("ns1").delete();
 ```
@@ -82,26 +86,32 @@ nsClient.find();
 ## Working with Collections
 
 **✅ Lists available Collection in namespace **
+[reference documentation](https://docs.astra.datastax.com/reference#get_api-rest-v2-namespaces-namespace-id-collections)
 ```java
 Stream<String> colNames = apiDocClient.namespace("ns1").collectionNames();
 ```
 
 **✅ Check if collection exists**
+[reference documentation](https://docs.astra.datastax.com/reference#get_api-rest-v2-schemas-namespaces-namespace-id-collections-collection-id-1)
 ```java
-boolean colExist = apiDocClient..namespace("ns1").collection("col1").exist();
+boolean colExist = apiDocClient.namespace("ns1").collection("col1").exist();
 ```
 
 **✅ Create an empty collection **
+[reference documentation](https://docs.astra.datastax.com/reference#post_api-rest-v2-namespaces-namespace-id-collections)
 ```java
 apiDocClient.namespace("ns1").collection("col1").create();
 ```
 
 **✅ Delete a collection **
+[reference documentation](https://docs.astra.datastax.com/reference#delete_api-rest-v2-schemas-namespaces-namespace-id-collections-collection-id-1)
 ```java
 apiDocClient.namespace("ns1").collection("col1").delete();
 ```
 
 **✅ Rename a collection **
+[reference documentation](https://docs.astra.datastax.com/reference#put_api-rest-v2-schemas-namespaces-namespace-id-collections-collection-id-1)
+
 ```java
 apiDocClient.namespace("ns1").collection("col1").rename("col2);
 ```
