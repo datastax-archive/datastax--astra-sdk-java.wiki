@@ -1,1 +1,1 @@
-[Document API](#) | [Rest API](#) | [Devops API](#) | [CQL API](#) | [Spring boot Starter](*)
+[Document API](#Document-API) | [Rest API](#Rest-API) | [Devops API](#Devops-API) | [CQL API](#Cql-Api-Drivers) | [GraphQL API](#GraphQL-Api)
