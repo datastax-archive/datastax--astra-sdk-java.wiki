@@ -1,8 +1,8 @@
 **[🏠 Home](https://github.com/clun/astra-sdk-java/wiki)**
 - [Introduction](https://github.com/clun/astra-sdk-java/wiki#introduction)
 - [Installation](https://github.com/clun/astra-sdk-java/wiki#install-sdk)
-- [5 Min getting started](https://github.com/clun/astra-sdk-java/wiki#5-min-getting-started)
-- [Configure AstraClient](https://github.com/clun/astra-sdk-java/wiki#initializing-astra-client)
+- [Getting started](https://github.com/clun/astra-sdk-java/wiki#5-min-getting-started)
+- [AstraClient configuration](https://github.com/clun/astra-sdk-java/wiki#initializing-astra-client)
 
 **[Document API](https://github.com/clun/astra-sdk-java/wiki/Document-API)**
 - [Initialisation](Astra-Document-API#initialisation)
