@@ -119,11 +119,9 @@ ApiCqlClient      apiCql      = astraClient.apiCql();
 ) use the open source data gateway [Stargate](stargate.io) to expose REST, Document and GraphQL APIs, design is done to work with both. Depending on which API we want to use and if we use Astra or Stargate required parameters are not the same. 
 
 *Parameters required in Astra for each API*
-
 ![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-apis.png?raw=true)
 
 *Parameters required in Stargate for each API*
-
 ![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/stargate-apis.png?raw=true)
 
 ### Parameter settings
@@ -132,7 +130,7 @@ Philosophy of the SDK is either  to use `AstraClient`and fill the parameters you
 
 ![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astraclient.png?raw=true)
 
-*Illustration to use either `AstraClient` facade or subclients.*
+*Illustration to use either `AstraClient` facade or sub clients.*
 ```java
 // Use AstraClient
 AstraClient astraClient = AstraClient.builder()
@@ -141,10 +139,11 @@ AstraClient astraClient = AstraClient.builder()
                 .username(dbUser)
                 .password(dbPasswd)
                 .build();
-ApiDocumentClient apiDocument = astraClient.apiDocument();
+ApiDocumentClient apiDocClient1 = astraClient.apiDocument();
 
 // Create subclient direct
-ApiDocumentClient apiDocClient = new ApiDocumentClient(dbId, dbRegion, dbUser, dbPasswd);
+ApiDocumentClient apiDocClient2 = 
+  new ApiDocumentClient(dbId, dbRegion, dbUser, dbPasswd);
 ```
 
 **🖥️ Expected Output:**
@@ -189,7 +188,7 @@ AstraClient.builder().baseUrl("http://localhost:8082/api");
 ```
 
 ```diff
-!If you provide `baseUrl` but also `astraDatabaseId` and `astraDatabaseId` the client will use the baseUrl.
+!If you provide `baseUrl` but also `astraDatabaseId` and `astraDatabaseId` the client will use `baseUrl`.
 ```
 ---
 **📘 username**: It is the... username
@@ -210,13 +209,76 @@ AstraClient.builder().username("astraUser");
 AstraClient.builder().username("astraUser");
 ```
 
+---
+**📘 clientId**: is part of a service Account and stands as an unique identifier for the client.
+- Used only when working with **Astra**
+- Mandatory to work with Devops API.
+- Environment Variable lookup for initial value `ASTRA_CLIENT_ID`
+- Sample Use
+```java
+AstraClient.builder().clientId("1111111-1111-1111-11111111111");
+```
+- Property found on the Security Account page, use the ellipsis to copy the JSON.
+![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-securityaccount-1?raw=true)
+
+![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-securityaccount-2?raw=true)
 
 
-### Configure client `AstraClient` with Fluent API
+---
+**📘 clientName**: is part of a service Account and stands as client email.
+- Used only when working with **Astra**
+- Mandatory to work with Devops API.
+- Environment Variable lookup for initial value `ASTRA_CLIENT_NAME`
+- Sample Use
+```java
+AstraClient.builder().clientName("cedrick@datastax.com");
+```
+---
+**📘 clientSecret**: is part of a service Account and is used as a key to authenticate.
+- Used only when working with **Astra**
+- Mandatory to work with Devops API.
+- Environment Variable lookup for initial value `ASTRA_CLIENT_SECRET`
+- Sample Use
+```java
+AstraClient.builder().clientSecret("1111111-1111-1111-11111111111");
+```
 
-Modern java applications use fluent API approachs with a [builder pattern](https://en.wikipedia.org/wiki/Builder_pattern) in order to generate an immutable client.
+---
+**📘 contactPoints**: is used to work with Drivers (cql API)
+- Used only when working with **Stargate**
+- Mandatory to work with Driver API.
+- Environment Variable lookup for initial value `CONTACT_POINTS`
+- Sample Use
+```java
+AstraClient.builder().addContactPoint("127.0.0.1", 9042);
+```
 
-To keep simply the `AstraClientBuilder` will work both for Astra and Stargate with different keys.
+---
+**📘 driverConfigFile**: is used to work with Drivers (cql API)
+- Used both for  **Stargate** and **Astra**
+- Mandatory to work with Driver API.
+- Environment Variable lookup for initial value `DRIVER_CONFIG_FILE`
+- Sample Use
+```java
+AstraClient.builder().driverConfigFile("/tmp/application.conf");
+```
+
+---
+**📘 secureConnectBundle**: is used to work with Drivers (cql API). NOt that this file can be downloaded with the DevopsAPI.
+- Used only when working with **Astra**
+- Mandatory to work with Driver API.
+- Environment Variable lookup for initial value `ASTRA_SECURE_BUNDLE`
+- Sample Use
+```java
+AstraClient.builder().secureConnectBundle("/tmp/mybundle.zip");
+```
+
+What's NEXT?
+* [How to use Document API ?](#)
+* [How to use Rest API ?](#)
+* [How to use Devops API ?](#)
+* [How to use Cql API ?](#)
+* [How to use GraphQL API ?](#)
 
 
 
