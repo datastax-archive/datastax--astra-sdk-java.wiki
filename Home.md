@@ -4,7 +4,7 @@
 
 The SDK makes it easy to call Astra services using idiomatic Java APIs. On top of the SDK the repository provide tool like a Spring Boot starter and another samples helping you starting code with ASTRA and JAVA.
 
-![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-api.png?raw/true)
+![](https://github.com/datastax/astra-sdk-java/blob/main/zzz/img/astra-api.png?raw/true)
 
 **How do you want to connect?**
 | Options  | Description
@@ -46,7 +46,7 @@ You can use the class `AstraClient` to access any API *(document, rest, cql, gra
 
 Values are initialised with environment variables (if exist) [full list here](#) but you can define parameters programmatically as we do in the code snippet. Constants provided comply with expected format but are faked values. To locate values in the Astra user interface you can refer to this [explanation](#). 
 
-Final word, we use object [Person](https://github.com/clun/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java) as our entity
+Final word, we use object [Person](https://github.com/datastax/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java) as our entity
 
 **🖥️ Talk is cheap, show me the code:**
 
@@ -148,16 +148,16 @@ ApiCqlClient apiCql = astraClient.apiCql();
 ) use the open source data gateway [Stargate](stargate.io) to expose REST, Document and GraphQL APIs, design is done to work with both. Depending on which API we want to use and if we use Astra or Stargate required parameters are not the same. 
 
 *Parameters required in Astra for each API*
-![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-apis.png?raw=true)
+![](https://github.com/datastax/astra-sdk-java/blob/main/zzz/img/astra-apis.png?raw=true)
 
 *Parameters required in Stargate for each API*
-![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/stargate-apis.png?raw=true)
+![](https://github.com/datastax/astra-sdk-java/blob/main/zzz/img/stargate-apis.png?raw=true)
 
 ### Settings
 
 Philosophy of the SDK is either  to use `AstraClient`and fill the parameters you need to work with the API you need or instanciate the sub client you need.
 
-![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astraclient.png?raw=true)
+![](https://github.com/datastax/astra-sdk-java/blob/main/zzz/img/astraclient.png?raw=true)
 
 *Illustration to use either `AstraClient` facade or sub clients.*
 ```java
@@ -192,7 +192,7 @@ ApiDocumentClient apiDocClient2 =
 AstraClient.builder().astraDatabaseId("1111111-1111-1111-1111-111111111111");
 ```
 - Property found on the summary page
-![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-summary.png?raw=true)
+![](https://github.com/datastax/astra-sdk-java/blob/main/zzz/img/astra-summary.png?raw=true)
 
 ---
 **📘 astraDatabaseRegion**: It is the default identifier of a database hosted in Astra
@@ -204,7 +204,7 @@ AstraClient.builder().astraDatabaseId("1111111-1111-1111-1111-111111111111");
 AstraClient.builder().astraDatabaseRegion("europe-west-1");
 ```
 - Property found on the summary page
-![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-summary.png?raw=true)
+![](https://github.com/datastax/astra-sdk-java/blob/main/zzz/img/astra-summary.png?raw=true)
 
 ---
 **📘 baseUrl**: It is the endpoint for Apis when working with Stargate
@@ -251,10 +251,10 @@ AstraClient.builder().clientId("1111111-1111-1111-11111111111");
 - Property found on the Security Account page, use the ellipsis to copy the JSON.
 
 *Go to Security Account page using the drop down*
-![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-securityaccount-1.png?raw=true)
+![](https://github.com/datastax/astra-sdk-java/blob/main/zzz/img/astra-securityaccount-1.png?raw=true)
 
 *Scroll and pick your credentials with the ellipsis*
-![](https://github.com/clun/astra-sdk-java/blob/main/zzz/img/astra-securityaccount-2.png?raw=true)
+![](https://github.com/datastax/astra-sdk-java/blob/main/zzz/img/astra-securityaccount-2.png?raw=true)
 
 ---
 **📘 clientName**: is part of a service Account and stands as client email.
@@ -307,11 +307,11 @@ AstraClient.builder().secureConnectBundle("/tmp/mybundle.zip");
 
 ### What's NEXT?
 
-* [How to use Document API](https://github.com/clun/astra-sdk-java/wiki/Document-API)
-* [How to use Rest API ?](https://github.com/clun/astra-sdk-java/wiki/Rest-API)
-* [How to use Devops API ?](https://github.com/clun/astra-sdk-java/wiki/Devops-API)
-* [How to use Cql API ?](https://github.com/clun/astra-sdk-java/wiki/Cql-Api_drivers)
-* [How to use GraphQL API ?](https://github.com/clun/astra-sdk-java/wiki/GraphQL-API)
+* [How to use Document API](https://github.com/datastax/astra-sdk-java/wiki/Document-API)
+* [How to use Rest API ?](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)
+* [How to use Devops API ?](https://github.com/datastax/astra-sdk-java/wiki/Devops-API)
+* [How to use Cql API ?](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api_drivers)
+* [How to use GraphQL API ?](https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API)
 
 
 

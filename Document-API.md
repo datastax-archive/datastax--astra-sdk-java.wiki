@@ -34,7 +34,7 @@ ApiDocumentClient apiDocClientStargate2 =
 
 From now in other sample we will use variable `apiDocClient`.
 
-You can use [this class](https://github.com/clun/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/ApiDocumentTest.java) as reference for the code.
+You can use [this class](https://github.com/datastax/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/ApiDocumentTest.java) as reference for the code.
 
 ## Working with namespaces
 
