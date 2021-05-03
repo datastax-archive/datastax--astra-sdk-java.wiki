@@ -28,26 +28,44 @@ dependencies {
 }
 ```
 
-## Using SDK with Astra
+## Initialising the SDK with Astra
 
-To use the Astra you need an Astra Account and an Astra Token. Please follow those 2 tutorials to be set
+## Setup Astra Instance
+
+To use Astra you need an Astra account and credentials with Astra Token. Then, based on the values you provided the underlying Apis will be enable or not.
+
+Please follow those 2 tutorials to setup your instance
 * [Create an Astra instance](https://docs.datastax.com/en/astra/docs/creating-your-astra-database.html)
 * [Create an Astra token](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
 
+### Sample Code
+
 ```java
-  AstraClient client = AstraClient.builder()
-                // If you want to use Devops API
-                .appToken("AstraCS:......")
-                // If you need to use CqlSession provide user/password
-                .clientId("AAAAAAAAAAA").clientSecret("BBBBBBBBB")
-                // Anything targetting a DB (doc API, Rest API, cqlSession)
-                .databaseId("astra_cluster_id").cloudProviderRegion("astra_db_region")
-                // Optional you can set the CqlSession for a Keyspace
-                .keyspace("optional_keyspace")
-                // Terminal Call
-                .build();
-        
+AstraClient client = AstraClient.builder()
+ .appToken("AstraCS:......").              // App Token will be used as ApiKey for Devops, Docs and REST Api.
+ .databaseId("astra_cluster_id").          // Unique identifier for your instance
+ .cloudProviderRegion("astra_db_region")   // Cloud Provider region picked for you instance
+
+ // (For CqlSession only)
+ .clientId("TWRvjlcrgfZYfhcxGZhUlAAA")     // Will be used as your username
+ .clientSecret("7xKSrZPLbWxDJ0WXyj..")     // Will be used as your password
+ .keyspace("optional_keyspace")            // (optional) Set your keyspace
+ .secureConnectBundle("/tmp/sec.zip").     // (optional) if not provided download in ~/.astra
+ .build();
 ```
+
+### Recap of parameters
+
+| Param Name  | Devops API | REST/Document API | CqlSession API
+|---|---|---|---|
+| application Token | `required` | -- | -- |
+| databaseId | -- | `required` |  `required` |
+| database Cloud Region | -- | `required` | `required` |
+| client Id (part of token) | `optional` |  -- | `required` |
+| client Secret (part of token) | `optional` -- | `required` |
+| Keyspace | --   -- | `optional` |
+| Secure Connect Bundle | --   -- | `optional` |
+
 
 ## Using SDK with Local Stargate
 
@@ -71,11 +89,6 @@ String clientSecret = "3333333-3333-3333-3333-333333333333";
 // -------------------------------------------------------------
 // Init AstraClient
 // -------------------------------------------------------------
-AstraClient astraClient = AstraClient.builder()
- .astraDatabaseId(dbId).astraDatabaseRegion(dbRegion)
- .username(username).password(password)
- .clientId(clientId).clientName(clientName).clientSecret(clientSecret)
- .build();
 
 // -------------------------------------------------------------
 // Working with the Document API (namespace/collection/document)
