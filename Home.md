@@ -2,25 +2,13 @@
  
 ## Introduction
 
-The SDK makes it easy to call Astra services using idiomatic Java APIs. On top of the SDK the repository provide tool like a Spring Boot starter and another samples helping you starting code with ASTRA and JAVA.
+The SDK makes it easy to call Stargate and/or Astra services using idiomatic Java APIs. On top of the SDK the repository provides a Spring Boot starter to ease integration with Spring Application.
 
-![](https://github.com/datastax/astra-sdk-java/blob/main/zzz/img/astra-api.png?raw/true)
+![](https://github.com/datastax/astra-sdk-java/blob/main/docs/img/sdk-overview.png?raw/true)
 
-**How do you want to connect?**
-| Options  | Description
-|---|---|
-|I don't want to create a schema. Just let me get started.|	Use schemaless JSON Documents with the [Document API](/Astra-Document-API)|
-|I want to start using my database now with APIs.|	Use the [REST API]() or [GraphQL API]() to begin interacting with your database.|
-|I have an application and want to use the DataStax drivers.	| Use the [CQL API](#) leveraging DataStax drivers to manage database connections for your application.|
-|I want to operate Astra, work with my instances.| Use the [Devops API](#) |
+## Installation
 
-For any choice you will see that you only need to setup the class `AstraClient` with a builder and you are good to go.
-
-## Install SDK
-
-The SDK has been build with the HttpClient provided in JDK. A You need `JDK 11.0.9+` and a dependency management too as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/)
-
-It is a single library providing support for the 5 API(s) listed above.
+You need `JDK 11.0.9+` and a dependency management tool such as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/). *(The SDK has been build with the HttpClient provided in JDK 11)* It is a single library providing support for the 5 API(s) listed above. Please change the `sdk-version` with the latest version.
 
 **Maven dependency in `pom.xml`**
 
@@ -28,7 +16,7 @@ It is a single library providing support for the 5 API(s) listed above.
 <dependency>
   <groupId>com.datastax.astra</groupId>
   <artifactId>astra-sdk-java</artifactId>
-  <version>${2021.1}</version>
+  <version>${sdk-version}</version>
 </dependency>
 ```
 
@@ -36,17 +24,34 @@ It is a single library providing support for the 5 API(s) listed above.
 
 ```yaml
 dependencies {
-    astra_sdk 'com.datastax.astra:astra-sdk-java:2021.1'
+    astra_sdk 'com.datastax.astra:astra-sdk-java:${sdk-version}'
 }
 ```
 
-## 5 min Getting started
+## Using SDK with Astra
 
-You can use the class `AstraClient` to access any API *(document, rest, cql, graphql, devops)* . Not all parameters are needed, it depends on which API you want to use and if connection is created agains Astra or Stargate. With an important number of parameters a builder is provided.
+To use the Astra you need an Astra Account and an Astra Token. Please follow those 2 tutorials to be set
+* [Create an Astra instance](https://docs.datastax.com/en/astra/docs/creating-your-astra-database.html)
+* [Create an Astra token](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
 
-Values are initialised with environment variables (if exist) [full list here](#) but you can define parameters programmatically as we do in the code snippet. Constants provided comply with expected format but are faked values. To locate values in the Astra user interface you can refer to this [explanation](#). 
+```java
+  AstraClient client = AstraClient.builder()
+                // If you want to use Devops API
+                .appToken("AstraCS:......")
+                // If you need to use CqlSession provide user/password
+                .clientId("AAAAAAAAAAA").clientSecret("BBBBBBBBB")
+                // Anything targetting a DB (doc API, Rest API, cqlSession)
+                .databaseId("astra_cluster_id").cloudProviderRegion("astra_db_region")
+                // Optional you can set the CqlSession for a Keyspace
+                .keyspace("optional_keyspace")
+                // Terminal Call
+                .build();
+        
+```
 
-Final word, we use object [Person](https://github.com/datastax/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/dto/Person.java) as our entity
+## Using SDK with Local Stargate
+
+
 
 **🖥️ Talk is cheap, show me the code:**
 
@@ -313,6 +318,16 @@ AstraClient.builder().secureConnectBundle("/tmp/mybundle.zip");
 * [How to use Cql API ?](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api_drivers)
 * [How to use GraphQL API ?](https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API)
 
+
+**How do you want to connect?**
+| Options  | Description
+|---|---|
+|I don't want to create a schema. Just let me get started.|	Use schemaless JSON Documents with the [Document API](/Astra-Document-API)|
+|I want to start using my database now with APIs.|	Use the [REST API]() or [GraphQL API]() to begin interacting with your database.|
+|I have an application and want to use the DataStax drivers.	| Use the [CQL API](#) leveraging DataStax drivers to manage database connections for your application.|
+|I want to operate Astra, work with my instances.| Use the [Devops API](#) |
+
+For any choice you will see that you only need to setup the class `AstraClient` with a builder and you are good to go.
 
 
 
