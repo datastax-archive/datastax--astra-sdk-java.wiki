@@ -77,7 +77,6 @@ Instead of a token you will use a `user` and a `password` and will authenticated
 
 ### b. Sample Code
 
-
 ```java
 StargateClient client = StargateClient.builder()
   .username("k8ssandra-superuser")           // Mandatory username
@@ -107,28 +106,26 @@ StargateClient client = StargateClient.builder()
 | keyspace | -- |  -- | `optional` |
 
 
-**🖥️ Talk is cheap, show me the code:**
+## Preview of REST API
 
 ```java
+// Fluent Api
 
-// -------------------------------------------------------------
-// Get values from config
-// -------------------------------------------------------------
-String dbId         = "1111111-1111-1111-1111-111111111111";
-String dbRegion     = "europe-west1";
-String username     = "astraUser"
-String password     = "astraPassword1";
-String clientId     = "2222222-2222-2222-2222-22222222222";
-String clientName   = "cedric.lunven@datastax.com";
-String clientSecret = "3333333-3333-3333-3333-333333333333";
+// First level will be keyspacce
+Stream<String> ksNames = stargate.apiRest().keyspaceNames();
 
-// -------------------------------------------------------------
-// Init AstraClient
-// -------------------------------------------------------------
 
-// -------------------------------------------------------------
-// Working with the Document API (namespace/collection/document)
-// -------------------------------------------------------------
+
+SearchTableQuery query = SearchTableQuery.builder()
+  .select("a","b")
+  .where("c").isEqualsTo(1)
+  .where("d").isGreaterOrEqualsThan(2)
+  .sortBy(new SortField("d", Ordering.ASC))
+  .withPageSize(10)
+  .build();
+RowResultPage page = stargate.apiRest().keyspace("ks1").table("tt").search(query);
+
+
 ApiDocumentClient apiDocClient = astraClient.apiDocument();
 String workingNamespace = "five_min_namespace";
 String workingCollection = "person";
