@@ -1,6 +1,6 @@
 [![License Apache2](https://img.shields.io/hexpm/l/plug.svg)](http://www.apache.org/licenses/LICENSE-2.0)
  
-## Introduction
+## Overview
 
 The SDK makes it easy to call Stargate and/or Astra services using idiomatic Java APIs. On top of the SDK the repository provides a Spring Boot starter to ease integration with Spring Application.
 
@@ -30,7 +30,7 @@ dependencies {
 
 ## Initialising the SDK with Astra
 
-## Setup Astra Instance
+### a. Setup Astra Instance
 
 To use Astra you need an Astra account and credentials with Astra Token. Then, based on the values you provided the underlying Apis will be enable or not.
 
@@ -38,7 +38,7 @@ Please follow those 2 tutorials to setup your instance
 * [Create an Astra instance](https://docs.datastax.com/en/astra/docs/creating-your-astra-database.html)
 * [Create an Astra token](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
 
-### Sample Code
+### b. Sample Code
 
 ```java
 AstraClient client = AstraClient.builder()
@@ -49,26 +49,53 @@ AstraClient client = AstraClient.builder()
  // (For CqlSession only)
  .clientId("TWRvjlcrgfZYfhcxGZhUlAAA")     // Will be used as your username
  .clientSecret("7xKSrZPLbWxDJ0WXyj..")     // Will be used as your password
- .keyspace("optional_keyspace")            // (optional) Set your keyspace
+ .keyspace("ks1")                          // (optional) Set your keyspace
  .secureConnectBundle("/tmp/sec.zip").     // (optional) if not provided download in ~/.astra
  .build();
 ```
 
-### Recap of parameters
+### c. Overview of parameters in the builder
 
-| Param Name  | Devops API | REST/Document API | CqlSession API
+| Param Name  | Devops API | REST.Document API | CqlSession API
 |---|---|---|---|
 | application Token | `required` | -- | -- |
 | databaseId | -- | `required` |  `required` |
 | database Cloud Region | -- | `required` | `required` |
 | client Id (part of token) | `optional` |  -- | `required` |
-| client Secret (part of token) | `optional` -- | `required` |
-| Keyspace | --   -- | `optional` |
-| Secure Connect Bundle | --   -- | `optional` |
+| client Secret (part of token) | `optional` | -- | `required` |
+| Keyspace | -- |  -- | `optional` |
+| Secure Connect Bundle | -- | -- | `optional` |
 
 
-## Using SDK with Local Stargate
+## Initialising the SDK with Local Stargate
 
+Astra is not required to work with the SDK. A standalone installation of Stargate expose the Rest/Document/Graph Apis and the `CqlSession`. 
+
+### a. Setup Stargate
+
+Instead of a token you will use a `user` and a `password` and will authenticated against a dedicated `authenticationUrl`. Make sure to create a user at Cassandra level and enable RBAC
+
+### b. Sample Code
+
+
+```java
+StargateClient client = StargateClient.builder()
+  .username("k8ssandra-superuser")           // Mandatory username
+  .password("JxzrPOnvDGqfEOQ0EySQ")          // Mandatory password
+  .endPointAuth("http://localhost:8081")     // Mandatory authencation url, defaulting to http://localhost:8081
+  .endPointRest("http://localhost:8082")     // Rest and Document Apis
+  .endPointGraphQL("http://localhost:8080")  // GraphQL Api
+  
+  // Cqlsession Only
+  .addCqlContactPoint("127.0.0.", 9042)      // Contact Point
+  .localDc("dc1")                            // Local Datacenter is mandatory driver 4x+
+  .keypace("ks1")                            // (optional) Set your keyspace
+  .build();
+```
+
+
+
+### c. Overview of parameters in the builder
 
 
 **🖥️ Talk is cheap, show me the code:**
