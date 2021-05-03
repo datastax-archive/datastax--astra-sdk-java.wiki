@@ -93,9 +93,18 @@ StargateClient client = StargateClient.builder()
   .build();
 ```
 
-
-
 ### c. Overview of parameters in the builder
+
+| Param Name  | REST.Document API | GraphQL API | CqlSession API |
+|---|---|---|---|
+| username | `required` | `required` | `required` |
+| password | `required` | `required` |  `required` |
+| Authentication endpoint | `required` | `required` | `required` |
+| Rest Api endpoint | `required` | -- | -- |
+| GraphQL Api endpoint | -- | `required` | -- |
+| Contact Points | -- | -- | `required` |
+| Local DataCenter Name | -- | -- | `required` |
+| keyspace | -- |  -- | `optional` |
 
 
 **🖥️ Talk is cheap, show me the code:**
