@@ -106,7 +106,7 @@ StargateClient client = StargateClient.builder()
 | Local DataCenter Name (`localDc`)| -- | -- | `required` |
 | keyspace | -- |  -- | `optional` |
 
-## Which Api to pick!
+## Which Api to pick based on your needs
 
 | Choice  | Description
 |---|---|
