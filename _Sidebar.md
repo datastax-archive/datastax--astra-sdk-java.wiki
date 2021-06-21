@@ -1,8 +1,8 @@
 **[🏠 Home](https://github.com/datastax/astra-sdk-java/wiki)**
-- [Introduction](https://github.com/datastax/astra-sdk-java/wiki#introduction)
-- [Installation](https://github.com/datastax/astra-sdk-java/wiki#install-sdk)
-- [Getting started](https://github.com/datastax/astra-sdk-java/wiki#5-min-getting-started)
-- [AstraClient configuration](https://github.com/datastax/astra-sdk-java/wiki#initializing-astra-client)
+- [Overview](https://github.com/datastax/astra-sdk-java/wiki#overview)
+- [Installation](https://github.com/datastax/astra-sdk-java/wiki#installation)
+- [Setup SDK for Astra](https://github.com/datastax/astra-sdk-java/wiki#initialising-the-sdk-with-astra)
+- [Setup SDK for Stargate](https://github.com/datastax/astra-sdk-java/wikii#initialising-the-sdk-with-local-stargate)
 
 **📄 [Document API](https://github.com/datastax/astra-sdk-java/wiki/Document-API)**
 - [Initialisation](https://github.com/datastax/astra-sdk-java/wiki/Document-API#client-initialisation)
