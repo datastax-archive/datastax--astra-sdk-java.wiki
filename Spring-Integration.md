@@ -6,6 +6,8 @@ This page will guide you to set up `Astra SDK` to work with Spring components.
 
 A spring boot starter is available for you. Based on the configuration found in `application.yaml` the `AstraClient` and `StargateClient` beans will be initialized.
 
+Note that the embedded Datastax drivers will also load an optional `application.conf` file available to add some fine-grained configuration.
+
 **📘 Add the starter to your Spring boot project**
 
 ```xml
