@@ -1,5 +1,3 @@
-# Spring Integration
-
 This page will guide you to set up `Astra SDK` to work with Spring components.
 
 ## Integration with Spring Boot
