@@ -33,7 +33,7 @@ You can use [this class](https://github.com/datastax/astra-sdk-java/blob/main/as
 
 ## Working with namespaces
 
-**✅ Lists available Namespaces Names **
+**✅ Lists available Namespaces Names**
 ```java
 Stream<String> namespaces = apiDocClient.namespaceNames();
 ```
@@ -110,7 +110,6 @@ apiDocClient.namespace("ns1").collection("col1").upgrade();
 
 **ℹ️ Tips**
 
-
 You can simply the code by assigning `apiDocClient.namespace("ns1").collection("col1")` to a variable;
 ```java
 NamespaceClient nsClient   = apiDocClient.namespace("ns1");
@@ -121,46 +120,47 @@ colClient.exist();
 
 ## Working with Documents
 
+To work with document you need a `CollectionClient` that you can easily retrieve with 
+
+```java
+CollectionClient collectionPerson = apiDocClient.namespace("ns1").collection("col1")
+```
 
 **✅ Get a document by id** [Api documentation](https://docs.astra.datastax.com/reference#get_api-rest-v2-namespaces-namespace-id-collections-collection-id-document-id-1)
-```java
-Optional<Person> p = apiDocClient
- .namespace("ns1")
- .collection("col1")
- .document("doc1")
- .find(Person.class);
 
-boolean docExist = apiDocClient
-   .namespace("ns1")
-   .collection("col1")
-   .document("doc1")
-   .exist();
+```java
+boolean docExist = collectionPerson.document("doc1").exist();
+
+Optional<Person> p = collectionPerson.document("doc1").find(Person.class);
 ```
 
 **✅ Create a new document with no id** [Api documentation](https://docs.astra.datastax.com/reference#post_api-rest-v2-namespaces-namespace-id-collections-collection-id-1)
 
 ```java
 Person john = new Person("John", "Doe", 20, new Address("Paris", 75000));
-String docId =  apiDocClient
- .namespace("ns1")
- .collection("col1")
-.save(john, Person.class);
+String docId =  collectionPerson.createNewDocument(john);
 ```
 
-**✅ Upsert a document enforcing no id** [Api documentation](https://docs.astra.datastax.com/reference#post_api-rest-v2-namespaces-namespace-id-collections-collection-id-1)
+**✅ Upsert a document enforcing the id** [Api documentation](https://docs.astra.datastax.com/reference#post_api-rest-v2-namespaces-namespace-id-collections-collection-id-1)
 
 ```java
-Person john = new Person("John", "Doe", 20, new Address("Paris", 75000));
-String docId = apiDocClient
- .namespace("ns1")
- .collection("col1")
- .document("myId")
- .save(john, Person.class);
+Person john2 = new Person("John", "Doe", 20, new Address("Paris", 75000));
+String docId = collectionPerson.document("myId").upsert(john2, Person.class);
 ```
 
 **✅ Delete a Document**
 
+```java
+collectionPerson.document("myId").delete();
+```
+
 **✅ Find all Documents**
+
+All requests are paged.
+
+```java
+collectionPerson.findAll()
+```
 
 **✅ Find document with where clause**
 
