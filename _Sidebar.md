@@ -32,7 +32,9 @@
 **🌸[GraphQL API](#)**
 - *Coming soon*
 
-**🌿[Spring Boot Starter](#)**
-- *Coming soon*
+**🌿[Spring Integration](https://github.com/datastax/astra-sdk-java/wiki/Spring-Integration)**
+- [Working with Spring Boot](https://github.com/datastax/astra-sdk-java/wiki/Spring-Integration#integration-with-spring-boot)
+- [Working with Spring Data](https://github.com/datastax/astra-sdk-java/wiki/Spring-Integration#integration-with-spring-data)
+
 
 
