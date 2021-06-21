@@ -30,7 +30,7 @@ dependencies {
 
 ## Initialising the SDK with Astra
 
-### a. Setup Astra Instance
+**📘 Setup Astra Instance**
 
 To use Astra you need an Astra account and credentials with Astra Token. Then, based on the values you provided the underlying Apis will be enabled or not.
 
@@ -38,7 +38,7 @@ Please follow those 2 tutorials to set up your instance
 * [Create an Astra instance](https://docs.datastax.com/en/astra/docs/creating-your-astra-database.html)
 * [Create an Astra token](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
 
-### b. Setup `AstraClient` wrapper
+**📘 Setup `AstraClient` wrapper**
 
 ```java
 AstraClient client = AstraClient.builder()
@@ -54,7 +54,7 @@ AstraClient client = AstraClient.builder()
  .build();
 ```
 
-### c. Overview of parameters for `AstraClient.builder`
+**📘 Overview of parameters for `AstraClient.builder`**
 
 | Param Name  | DevOps API | REST and Docs API | GraphQL API | CqlSession API | 
 |---|---|---|---|---|
@@ -70,14 +70,13 @@ AstraClient client = AstraClient.builder()
 
 Astra is not required to work with the SDK. A standalone installation of Stargate exposes the Rest/Document/Graph Apis and the `CqlSession`. 
 
-### a. Setup Stargate Instance
+**📘 Setup Stargate Instance**
 
 To install `Stargate` on your environment please check out the [following guide](https://stargate.io/docs/stargate/1.0/developers-guide/install/install_cass_3x.html)
 
 Instead of the token shown for Astra, you will use a `user` and a `password` and will authenticate against a dedicated `authenticationUrl`. Make sure to create a user at the Cassandra level and enable RBAC.
 
-
-### b. Setup `StargateClient` wrapper
+**📘 Setup `StargateClient` wrapper**
 
 ```java
 StargateClient client = StargateClient.builder()
@@ -94,7 +93,7 @@ StargateClient client = StargateClient.builder()
   .build();
 ```
 
-### c. Overview of parameters for `StargateClient.builder`
+**📘 Overview of parameters for `StargateClient.builder`**
 
 | Param Name  | REST and Doc APIs | GraphQL API | CqlSession API |
 |---|---|---|---|
@@ -107,7 +106,7 @@ StargateClient client = StargateClient.builder()
 | Local DataCenter Name (`localDc`)| -- | -- | `required` |
 | keyspace | -- |  -- | `optional` |
 
-**How do you want to connect?**
+## Which Api to pick!
 
 | Choice  | Description
 |---|---|
