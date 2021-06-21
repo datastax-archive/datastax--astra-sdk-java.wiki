@@ -2,13 +2,13 @@
  
 ## Overview
 
-The SDK makes it easy to call Stargate and/or Astra services using idiomatic Java APIs. On top of the SDK the repository provides a Spring Boot starter to ease integration with Spring Application.
+The SDK makes it easy to call Stargate and/or Astra services using idiomatic Java APIs. On top of the SDK, the repository provides a Spring Boot starter to ease integration with Spring Application.
 
 ![](https://github.com/datastax/astra-sdk-java/blob/main/docs/img/sdk-overview.png?raw/true)
 
 ## Installation
 
-You need `JDK 11.0.9+` and a dependency management tool such as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/). *(The SDK has been build with the HttpClient provided in JDK 11)* It is a single library providing support for the 5 API(s) listed above. Please change the `sdk-version` with the latest version.
+You need `JDK 11.0.9+` and a dependency management tool such as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/). *(The SDK has been build with the HttpClient provided in JDK 11)* It is a single library providing support for the 5 API(s) listed above. Please change the `SDK-version` with the latest version.
 
 **Maven dependency in `pom.xml`**
 
@@ -16,7 +16,7 @@ You need `JDK 11.0.9+` and a dependency management tool such as [Maven](https://
 <dependency>
   <groupId>com.datastax.astra</groupId>
   <artifactId>astra-sdk-java</artifactId>
-  <version>${sdk-version}</version>
+  <version>${SDK-version}</version>
 </dependency>
 ```
 
@@ -32,13 +32,13 @@ dependencies {
 
 ### a. Setup Astra Instance
 
-To use Astra you need an Astra account and credentials with Astra Token. Then, based on the values you provided the underlying Apis will be enable or not.
+To use Astra you need an Astra account and credentials with Astra Token. Then, based on the values you provided the underlying Apis will be enabled or not.
 
-Please follow those 2 tutorials to setup your instance
+Please follow those 2 tutorials to set up your instance
 * [Create an Astra instance](https://docs.datastax.com/en/astra/docs/creating-your-astra-database.html)
 * [Create an Astra token](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
 
-### b. Sample Code
+### b. Setup `AstraClient` wrapper
 
 ```java
 AstraClient client = AstraClient.builder()
@@ -54,28 +54,30 @@ AstraClient client = AstraClient.builder()
  .build();
 ```
 
-### c. Overview of parameters in the builder
+### c. Overview of parameters for `AstraClient.builder`
 
-| Param Name  | Devops API | REST.Document API | CqlSession API
-|---|---|---|---|
-| application Token | `required` | -- | -- |
-| databaseId | -- | `required` |  `required` |
-| database Cloud Region | -- | `required` | `required` |
-| client Id (part of token) | `optional` |  -- | `required` |
-| client Secret (part of token) | `optional` | -- | `required` |
-| Keyspace | -- |  -- | `optional` |
-| Secure Connect Bundle | -- | -- | `optional` |
-
+| Param Name  | Devops API | REST and Docs API | GraphQL API | CqlSession API | 
+|---|---|---|---|---|
+| application Token (part of token) | `required` | `required` | `required` | -- |
+| `clientId` (part of token) | `optional` |  -- |  -- |`required` |
+| `clientSecret` (part of token) | `optional` | -- |  -- |`required` |
+| `databaseId` | -- | `required` |  `required` | `required` |
+| `database Cloud Region` | -- | `required` |  `required` |`required` |
+| `keyspace` | -- |  -- |  -- |`optional` |
+| Secure Connect Bundle | -- | -- |  -- |`optional` |
 
 ## Initialising the SDK with Local Stargate
 
-Astra is not required to work with the SDK. A standalone installation of Stargate expose the Rest/Document/Graph Apis and the `CqlSession`. 
+Astra is not required to work with the SDK. A standalone installation of Stargate exposes the Rest/Document/Graph Apis and the `CqlSession`. 
 
-### a. Setup Stargate
+### a. Setup Stargate Instance
 
-Instead of a token you will use a `user` and a `password` and will authenticated against a dedicated `authenticationUrl`. Make sure to create a user at Cassandra level and enable RBAC
+To install `Stargate` on your environment please check out the [following guide](https://stargate.io/docs/stargate/1.0/developers-guide/install/install_cass_3x.html)
 
-### b. Sample Code
+Instead of the token shown for Astra, you will use a `user` and a `password` and will authenticate against a dedicated `authenticationUrl`. Make sure to create a user at the Cassandra level and enable RBAC.
+
+
+### b. Setup `StargateClient` wrapper
 
 ```java
 StargateClient client = StargateClient.builder()
@@ -92,9 +94,9 @@ StargateClient client = StargateClient.builder()
   .build();
 ```
 
-### c. Overview of parameters in the builder
+### c. Overview of parameters for `StargateClient.builder`
 
-| Param Name  | REST.Document API | GraphQL API | CqlSession API |
+| Param Name  | REST and Doc APIs | GraphQL API | CqlSession API |
 |---|---|---|---|
 | username | `required` | `required` | `required` |
 | password | `required` | `required` |  `required` |
@@ -102,9 +104,8 @@ StargateClient client = StargateClient.builder()
 | Rest Api endpoint | `required` | -- | -- |
 | GraphQL Api endpoint | -- | `required` | -- |
 | Contact Points | -- | -- | `required` |
-| Local DataCenter Name | -- | -- | `required` |
+| Local DataCenter Name (`localDc`)| -- | -- | `required` |
 | keyspace | -- |  -- | `optional` |
-
 
 ## Preview of REST API
 
