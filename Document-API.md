@@ -1,29 +1,24 @@
-## Before Starting
-
 Astra and Stargate bring great innovation by allowing Apache Cassandra to store Documents like a document-oriented noSQL database. To cope with Cassandra data model constraints the [document shredding](https://stargate.io/2020/10/19/the-stargate-cassandra-documents-api.html) function has been used.
 
 As a Java developer you want to work with objects (entities) and let the SDK interact with the API performing operations you need *Create, Read, Update, Delete and search*.
 
 ## Client Initialisation
 
-The class to work with document API is `ApiDocumentClient`. You can create it in the following ways:
+The class to work with document API is `ApiDocumentClient`. It is available in both `AstraClient` and `StargateClient`. To remember how to initialize those check the [Configuration](https://github.com/datastax/astra-sdk-java/wiki#initialising-the-sdk-with-astra) chapter.
 
-**📘 With AstraClient**
+**📘 Initialize with `AstraClient`**
 ```java
-ApiDocumentClient apiDocClientAstra1 = AstraClient.builder()
- .astraDatabaseId("dbId").astraDatabaseRegion("dbRegion")
- .username("dbUser")
- .password("dbPasswd")
- .build().apiDocument();
-
-ApiDocumentClient apiDocClientStargate1 = AstraClient.builder()
- .baseUrl("url")
- .username("dbUser")
- .password("dbPasswd")
- .build().apiDocument();
+// Given an astraClient
+ApiDocumentClient apiDocClientAstra1 = astraClient.apiStargateDocument();
 ```
 
-**📘 With constructor**
+**📘 Initialize with `StargateClient`**
+```java
+// Given an stargateClient
+ApiDocumentClient apiDocClientStargate1 = stargateClient.apiDocument();
+```
+
+**📘 Initialize with constructor**
 ```java
 ApiDocumentClient apiDocClientAstra2 = 
     new ApiDocumentClient(dbId, dbRegion, username, password);
@@ -32,11 +27,16 @@ ApiDocumentClient apiDocClientStargate2 =
     new ApiDocumentClient(baseUrl, username, password);
 ```
 
-From now in other sample we will use variable `apiDocClient`.
+From now in another sample, we will use the variable `apiDocClient`.
 
-You can use [this class](https://github.com/datastax/astra-sdk-java/blob/main/astra-sdk-java/src/test/java/org/datastax/astra/ApiDocumentTest.java) as reference for the code.
+You can use [this class](https://github.com/datastax/astra-sdk-java/blob/main/astra-sdk/src/test/java/com/datastax/astra/sdk/T04_DocumentApi_IntegrationTest.java) as a reference for the code.
 
 ## Working with namespaces
+
+**✅ Lists available Namespaces Names **
+```java
+Stream<String> namespaces = apiDocClient.namespaceNames();
+```
 
 **✅ Lists available Namespaces** [Api documentation](https://docs.astra.datastax.com/reference#get_api-rest-v2-schemas-namespaces-1)
 ```java
@@ -45,7 +45,7 @@ Stream<Namespace> namespaces = apiDocClient.namespaces();
 
 **✅ Find namespace by its id** [API documentation](https://docs.astra.datastax.com/reference#get_api-rest-v2-schemas-namespaces-namespace-id-1)
 ```java
-Optional<Namespace> ns1 = apiDocClient..namespace("ns1").find();
+Optional<Namespace> ns1 = apiDocClient.namespace("ns1").find();
 ```
 
 **✅ Check namespace exists**
@@ -54,29 +54,31 @@ apiDocClient.namespace("ns1").exist();
 ```
 
 **✅ Create a new namespace** [Api documentation](https://docs.astra.datastax.com/reference#post_api-rest-v2-schemas-namespaces-1)
+
+> 🚨 *As of Today the Namespace/keyspace creations in ASTRA are available only at the DevOps API level.*
+
 ```java
 DataCenter dc1 = new DataCenter("dc-1", 1);
 apiDocClient.namespace("ns1").create(dc1);
 ```
 
-*This operation required elevated privilege in Astra but works in Stargate. To create a namespace in Astra you can also use the DevopsAPI.*
-
 **✅ Delete a namespace** [Api Documentation Api](https://docs.astra.datastax.com/reference#delete_api-rest-v2-schemas-namespaces-namespace-id-1)
+
+> 🚨 *As of Today the Namespace/keyspace creations in ASTRA are available only at the DevOps API level.*
+
 ```java
 apiDocClient.namespace("ns1").delete();
 ```
 
-*This operation required elevated privilege in Astra but works in Stargate. To delete a namespace in Astra you can also use the DevopsAPI.*
+**ℹ️ Tip**
 
-**ℹ️ Tips**
+You can simply the code by assigning `apiDocClient.namespace("ns1")` to a `NamespaceClient` variable as shown below:
 
-You can simply the code by assigning `apiDocClient.namespace("ns1")` to a variable;
 ```java
 NamespaceClient nsClient = apiDocClient.namespace("ns1");
 nsClient.exist();
 nsClient.delete();
 nsClient.find();
-//...
 ```
 
 ## Working with Collections
