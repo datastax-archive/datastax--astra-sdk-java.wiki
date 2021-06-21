@@ -15,7 +15,7 @@ You need `JDK 11.0.9+` and a dependency management tool such as [Maven](https://
 ```xml
 <dependency>
   <groupId>com.datastax.astra</groupId>
-  <artifactId>astra-sdk-java</artifactId>
+  <artifactId>astra-sdk</artifactId>
   <version>${SDK-version}</version>
 </dependency>
 ```
@@ -24,7 +24,7 @@ You need `JDK 11.0.9+` and a dependency management tool such as [Maven](https://
 
 ```yaml
 dependencies {
-    astra_sdk 'com.datastax.astra:astra-sdk-java:${sdk-version}'
+    astra_sdk 'com.datastax.astra:astra-sdk:${sdk-version}'
 }
 ```
 
