@@ -42,15 +42,15 @@ Please follow those 2 tutorials to set up your instance
 
 ```java
 AstraClient client = AstraClient.builder()
- .appToken("AstraCS:......").              // App Token will be used as ApiKey for Devops, Docs and REST Api.
- .databaseId("astra_cluster_id").          // Unique identifier for your instance
+ .databaseId("astra_cluster_id")           // Unique identifier for your instance
  .cloudProviderRegion("astra_db_region")   // Cloud Provider region picked for you instance
+ .keyspace("ks1")                          // (optional) Set your keyspace
 
- // (For CqlSession only)
+ .appToken("AstraCS:......")               // App Token will be used as ApiKey for Devops, Docs and REST Api.
  .clientId("TWRvjlcrgfZYfhcxGZhUlAAA")     // Will be used as your username
  .clientSecret("7xKSrZPLbWxDJ0WXyj..")     // Will be used as your password
- .keyspace("ks1")                          // (optional) Set your keyspace
- .secureConnectBundle("/tmp/sec.zip").     // (optional) if not provided download in ~/.astra
+
+ .secureConnectBundle("/tmp/sec.zip")      // (optional) if not provided download in ~/.astra
  .build();
 ```
 
