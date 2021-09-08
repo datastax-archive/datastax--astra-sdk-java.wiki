@@ -152,7 +152,7 @@ AstraRc.create("<your_token>");
 AstraRc.create("<your_token>", new File("/tmp/astracrc"));
 ```
 
-**📘 (c) **Load an `~/.astrarc` file **
+**📘 (c) Load an `~/.astrarc` file**
 
 ```java
 // Load default file (~/.astrarc) 
@@ -162,7 +162,7 @@ AstraRc confAstraRc1 = AstraRc.load()
 AstraRc confAstraRc2 = AstraRc.load("/tmp/astracrc");
 ```
 
-**📘 (d) Update an `~/.astrarc` file **
+**📘 (d) Update an `~/.astrarc` file**
 
 ```java
 confAstraRc1.save("sectionName", "keyName", "keyValue");
@@ -192,5 +192,6 @@ The SDK can be and will be used in Docker and Kubernetes contextes. For those yo
 | ASTRA_DB_SECURE_BUNDLE | Location where to find the secure connect bundle |
 
 The same variables can be provided as parameter of the program using the syntax `-dKEY=VALUE`.
+
 
 
