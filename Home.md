@@ -142,7 +142,7 @@ ASTRA_DB_SECURE_BUNDLE=
 
 The file starts with a `[default]` section. If nothing name is provided it will be the one to load. In the SDK this file will be associated with the class `com.datastax.astra.sdk.utils.AstraRc`
 
-**📘 (b) **Generate an `~/.astrarc`**
+**📘 (b) Generate an `~/.astrarc`**
 
 ```java
 // Generate the file in default location user home (~/.astrarc) 
@@ -175,23 +175,27 @@ The SDK can be and will be used in Docker and Kubernetes contextes. For those yo
 | Environment Variable  | Definition| 
 |---|---|
 | **STARGATE_USERNAME** | User identifier to login to Stargate |
-| STARGATE_PASSWORD | User password to login to Stargate |
-| STARGATE_ENDPOINT_AUTH | Authentication endpoint to get a Token |
-| STARGATE_ENDPOINT_REST | Endpoint for Data and Document APIs |
-| STARGATE_ENDPOINT_GRAPHQL | Endpoint for GraphQL APIs |
-| STARGATE_ENDPOINT_CQL | Contact Point adresse ip:port |
-| STARGATE_LOCAL_DC | Local DataCenter name |
-| STARGATE_KEYSPACE | Keyspace selected |
-| STARGATE_ENABLE_CQL | Even with user/[assword you can disable CQL to stay stateless |
-| ASTRA_DB_ID | Astra database identifier |
-| ASTRA_DB_REGION | Main region for the database|
-| ASTRA_DB_APPLICATION_TOKEN | Your Token *AstraCS:...* |
-| ASTRA_DB_CLIENT_ID | ClientId part of your token |
-| ASTRA_DB_CLIENT_SECRET | ClientSecret part of your token |
-| ASTRA_DB_KEYSPACE | Keyspace to use in ASTRA |
-| ASTRA_DB_SECURE_BUNDLE | Location where to find the secure connect bundle |
+| **STARGATE_PASSWORD** | User password to login to Stargate |
+| **STARGATE_ENDPOINT_AUTH** | Authentication endpoint to get a Token |
+| **STARGATE_ENDPOINT_REST** | Endpoint for Data and Document APIs |
+| **STARGATE_ENDPOINT_GRAPHQL** | Endpoint for GraphQL APIs |
+| **STARGATE_ENDPOINT_CQL** | Contact Point adresse ip:port |
+| **STARGATE_LOCAL_DC** | Local DataCenter name |
+| **STARGATE_KEYSPACE** | Keyspace selected |
+| **STARGATE_ENABLE_CQL** | Even with user/[assword you can disable CQL to stay stateless |
+| **ASTRA_DB_ID** | Astra database identifier |
+| **ASTRA_DB_REGION** | Main region for the database|
+| **ASTRA_DB_APPLICATION_TOKEN** | Your Token *AstraCS:...* |
+| **ASTRA_DB_CLIENT_ID** | ClientId part of your token |
+| **ASTRA_DB_CLIENT_SECRET** | ClientSecret part of your token |
+| **ASTRA_DB_KEYSPACE** | Keyspace to use in ASTRA |
+| **ASTRA_DB_SECURE_BUNDLE** | Location where to find the secure connect bundle |
 
-The same variables can be provided as parameter of the program using the syntax `-dKEY=VALUE`.
+The same variables can be provided as Java parameter using the syntax `-DKEY=VALUE`
 
+```bash
+java -jar myapp.jar -DSTARGATE_USERNAME=cassandra -DSTARGATE_PASSWORD=cassandra
+```
 
+In the different sections of the documentation we will assume that you have the `AstraClient` (or `StargateClient`) ready to go.
 
