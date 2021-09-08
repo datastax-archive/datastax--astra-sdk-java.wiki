@@ -2,43 +2,42 @@ Astra and Stargate bring great innovation by allowing Apache Cassandra to store 
 
 As a Java developer you want to work with objects (entities) and let the SDK interact with the API performing operations you need *Create, Read, Update, Delete and search*.
 
-## Client Initialisation
+## Initialization
 
-The class to work with document API is `ApiDocumentClient`. It is available in both `AstraClient` and `StargateClient`. To remember how to initialize those check the [Configuration](https://github.com/datastax/astra-sdk-java/wiki#initialising-the-sdk-with-astra) chapter.
+> `AstraClient` and `Stargate` initializations have been detailed on the [Home](https://github.com/datastax/astra-sdk-java/wiki) page. Moving forward the sample code will reuse those classes but do not initialized them.
 
-**📘 Initialize with `AstraClient`**
+**📘 (a) Accessing `ApiDocumentClient`**
+
 ```java
-// Given an astraClient
-ApiDocumentClient apiDocClientAstra1 = astraClient.apiStargateDocument();
+// Option1. Given an astraClient
+ApiDocumentClient client1 = astraClient.apiStargateDocument();
+ApiDocumentClient client2 = client.getStargateClient().apiDocument()
+
+// Option 2. Given a StargateClient
+ApiDocumentClient client3 = stargateClient.apiDocument();
+
+// Option 3. Constructors
+ApiDocumentClient client4_Astra    = new ApiDocumentClient("http://api_endpoint", "apiToken");
+ApiDocumentClient client5_Stargate = new ApiDocumentClient("http://api_endpoint", 
+  new TokenProviderDefault("username", "password", "http://auth_endpoint");
 ```
 
-**📘 Initialize with `StargateClient`**
-```java
-// Given an stargateClient
-ApiDocumentClient apiDocClientStargate1 = stargateClient.apiDocument();
-```
-
-**📘 Initialize with constructor**
-```java
-ApiDocumentClient apiDocClientAstra2 = 
-    new ApiDocumentClient(dbId, dbRegion, username, password);
-
-ApiDocumentClient apiDocClientStargate2 = 
-    new ApiDocumentClient(baseUrl, username, password);
-```
-
-From now in another sample, we will use the variable `apiDocClient`.
-
-You can use [this class](https://github.com/datastax/astra-sdk-java/blob/main/astra-sdk/src/test/java/com/datastax/astra/sdk/T04_DocumentApi_IntegrationTest.java) as a reference for the code.
+From now, in another samples, we will use the variable name `apiDocClient` to define `ApiDocumentClient`
 
 ## Working with namespaces
 
+> You can use [this class](https://github.com/datastax/astra-sdk-java/blob/main/astra-sdk/src/test/java/com/datastax/astra/sdk/stargate/DocumentApiIntegrationTest.java) as a reference for the code.
+
 **✅ Lists available Namespaces Names**
+
 ```java
 Stream<String> namespaces = apiDocClient.namespaceNames();
 ```
 
-**✅ Lists available Namespaces** [Api documentation](https://docs.astra.datastax.com/reference#get_api-rest-v2-schemas-namespaces-1)
+**✅ Lists available Namespaces** 
+
+> You can find the original API endpoint documentation at this [URL](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#operation/getAllNamespaces)
+
 ```java
 Stream<Namespace> namespaces = apiDocClient.namespaces();
 ```
