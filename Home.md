@@ -80,7 +80,7 @@ To install `Stargate` on your environment please check out the [following guide]
 
 Instead of the token shown for Astra, you will use a `user` and a `password` and will authenticate against a dedicated `authenticationUrl`. Make sure to create a user at the Cassandra level and enable RBAC.
 
-**📘 Setup `StargateClient` wrapper**
+**📘 (b) Setup `StargateClient` wrapper**
 
 ```java
 StargateClient client = StargateClient.builder()
@@ -97,7 +97,7 @@ StargateClient client = StargateClient.builder()
   .build();
 ```
 
-**📘 Overview of parameters for `StargateClient.builder`**
+**📘 (c) Overview of parameters for `StargateClient.builder`**
 
 | Param Name  | REST and Doc APIs | GraphQL API | CqlSession API |
 |---|---|---|---|
@@ -196,6 +196,3 @@ The same variables can be provided as Java parameter using the syntax `-DKEY=VAL
 ```bash
 java -jar myapp.jar -DSTARGATE_USERNAME=cassandra -DSTARGATE_PASSWORD=cassandra
 ```
-
-In the different sections of the documentation we will assume that you have the `AstraClient` (or `StargateClient`) ready to go.
-
