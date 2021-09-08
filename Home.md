@@ -2,13 +2,17 @@
  
 ## Overview
 
-The SDK makes it easy to call Stargate and/or Astra services using idiomatic Java APIs. On top of the SDK, the repository provides a Spring Boot starter to ease integration with Spring Application.
+This SDK *(Software Development Kit)* makes it easy to call Stargate and/or Astra services using idiomatic Java APIs. On top of clients for the different API, the SDK provides a Spring Boot starter to ease integration with Spring Applications.
 
 ![](https://github.com/datastax/astra-sdk-java/blob/main/docs/img/sdk-overview.png?raw/true)
+
+*overview of the SDK coverage*
 
 ## Installation
 
 You need `JDK 11.0.9+` and a dependency management tool such as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/). *(The SDK has been build with the HttpClient provided in JDK 11)* It is a single library providing support for the 5 API(s) listed above. Please change the `SDK-version` with the latest version.
+
+[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/) 
 
 **Maven dependency in `pom.xml`**
 
@@ -28,21 +32,21 @@ dependencies {
 }
 ```
 
-## Initialising the SDK with Astra
+## Initialising SDK to work with [Astra](astra.datastax.com)
 
-**📘 Setup Astra Instance**
+**📘 (a) Prerequisite: Setup Astra your Instance**
 
-To use Astra you need an Astra account and credentials with Astra Token. Then, based on the values you provided the underlying Apis will be enabled or not.
+You will need an Astra account and some credentials (Astra Token). Based on the provided parameters the underlying Apis will be enabled or not. *(devops, rest data, rest document graphQL, pulsar client)*
 
-Please follow those 2 tutorials to set up your instance
+Please follow those 2 tutorials to set up your Astra instance:
 * [Create an Astra instance](https://docs.datastax.com/en/astra/docs/creating-your-astra-database.html)
 * [Create an Astra token](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
 
-**📘 Setup `AstraClient` wrapper**
+**📘 (b) Setup `AstraClient` object**
 
 ```java
 AstraClient client = AstraClient.builder()
- .databaseId("astra_cluster_id")           // Unique identifier for your instance
+ .databaseId("astra_cluster_id")           // Unique identifier for your database instance
  .cloudProviderRegion("astra_db_region")   // Cloud Provider region picked for you instance
  .keyspace("ks1")                          // (optional) Set your keyspace
 
@@ -54,23 +58,23 @@ AstraClient client = AstraClient.builder()
  .build();
 ```
 
-**📘 Overview of parameters for `AstraClient.builder`**
+**📘 (c) Overview of parameters for `AstraClient.builder`**
 
-| Param Name  | DevOps API | REST and Docs API | GraphQL API | CqlSession API | 
-|---|---|---|---|---|
-| application Token (part of token) | `required` | `required` | `required` | -- |
-| `clientId` (part of token) | `optional` |  -- |  -- |`required` |
-| `clientSecret` (part of token) | `optional` | -- |  -- |`required` |
-| `databaseId` | -- | `required` |  `required` | `required` |
-| `database Cloud Region` | -- | `required` |  `required` |`required` |
-| `keyspace` | -- |  -- |  -- |`optional` |
-| Secure Connect Bundle | -- | -- |  -- |`optional` |
+| Param Name  | DevOps API | REST and Docs API | GraphQL API | CqlSession API | Pulsar Client
+|---|---|---|---|---|---|
+| `appToken` (part of token) | `required` | `required` | `required` | -- | `required` |
+| `clientId` (part of token) | `optional` |  -- |  -- |`required` | -- | 
+| `clientSecret` (part of token) | `optional` | -- |  -- |`required` | -- | 
+| `databaseId` | -- | `required` |  `required` | `required` | -- | 
+| `database Cloud Region` | -- | `required` |  `required` |`required` | -- | 
+| `keyspace` | -- |  -- |  -- |`optional` | -- | 
+| Secure Connect Bundle | -- | -- |  -- | `optional` | -- | 
 
 ## Initialising the SDK with Local Stargate
 
-Astra is not required to work with the SDK. A standalone installation of Stargate exposes the Rest/Document/Graph Apis and the `CqlSession`. 
+Astra is not required to work with the SDK. A standalone installation of Stargate exposes Rest,Document, Graph Apis but also the `CqlSession`. 
 
-**📘 Setup Stargate Instance**
+**📘 (a) Setup Stargate Instance**
 
 To install `Stargate` on your environment please check out the [following guide](https://stargate.io/docs/stargate/1.0/developers-guide/install/install_cass_3x.html)
 
@@ -105,6 +109,29 @@ StargateClient client = StargateClient.builder()
 | Contact Points | -- | -- | `required` |
 | Local DataCenter Name (`localDc`)| -- | -- | `required` |
 | keyspace | -- |  -- | `optional` |
+
+**📘 Working with file `~/.astrarc`**
+
+cat ~/.astrarc
+
+```ini
+[default]
+ASTRA_DB_APPLICATION_TOKEN=AstraCS:GmSdU.....
+ASTRA_DB_CLIENT_ID=GmSdUgw....
+ASTRA_DB_CLIENT_SECRET=pL7QcZgN....
+ASTRA_DB_ID=33a7527a-aaf9-4f9f-9758-96216efff3d5
+ASTRA_DB_KEYSPACE=ks1
+ASTRA_DB_REGION=eu-central-1
+ASTRA_DB_SECURE_BUNDLE=
+
+[sandbox]
+ASTRA_DB_APPLICATION_TOKEN=AstraCS:GmSdU.....
+ASTRA_DB_CLIENT_ID=GmSdUgw....
+ASTRA_DB_CLIENT_SECRET=pL7QcZgN....
+ASTRA_DB_ID=33a7527a-aaf9-4f9f-9758-96216efff3d5
+ASTRA_DB_KEYSPACE=ks1
+ASTRA_DB_REGION=eu-central-1
+ASTRA_DB_SECURE_BUNDLE=
 
 ## Which Api to pick based on your needs
 
