@@ -110,9 +110,15 @@ StargateClient client = StargateClient.builder()
 | Local DataCenter Name (`localDc`)| -- | -- | `required` |
 | keyspace | -- |  -- | `optional` |
 
-**📘 Working with file `~/.astrarc`**
+## Load configuration 
 
-cat ~/.astrarc
+To setup the SDK you can provide values using the builder as listed above but not only. You can use some environment variables, jvm parameters `(-DXXX=YYY)` or load some configuration file (`.astrarc`) 
+
+**📘 (a) Work with `~/.astrarc` **
+
+This file uses the `ini` configuration formatting. A key `ASTRA_DB_APPLICATION_TOKEN` is associated to its value. Values are grouped in sections identified by a `[name]`.
+
+*Sample File with 2 sections:*
 
 ```ini
 [default]
@@ -132,15 +138,20 @@ ASTRA_DB_ID=33a7527a-aaf9-4f9f-9758-96216efff3d5
 ASTRA_DB_KEYSPACE=ks1
 ASTRA_DB_REGION=eu-central-1
 ASTRA_DB_SECURE_BUNDLE=
+```
 
-## Which Api to pick based on your needs
+The file starts with a `[default]` section. If nothing name is provided it will be the one to load. In the SDK this file will be associated with the class `com.datastax.astra.sdk.utils.AstraRc`
 
-| Choice  | Description
-|---|---|
-|**Operate Astra** (provisionning, IAM) | Use the [Devops API](#) |
-|**ReUse DataStax drivers**| Use the [CQL API](#) leveraging DataStax drivers to manage database connections for your application.|
-|**Use Schemaless** | Use schemaless JSON Documents with the [Document API](/Astra-Document-API)|
-|**Same interfaces as drivers in REST**| Use the [REST API]() or [GraphQL API]() to begin interacting with your database.|
+* **Generate an `~/.astrarc`**
 
+```java
+// Generate the file in default location user home (~/.astrarc) 
+AstraRc.create("<your_token>");
+        
+// Generate the file in a defined location
+AstraRc.create("<your_token>", new File("/tmp/astracrc"));
+```
+
+* **Load an `~/.astrarc` file **
 
 
