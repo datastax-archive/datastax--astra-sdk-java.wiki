@@ -219,3 +219,12 @@ System.out.println("Address/City = "+ apiDocClient.namespace("ns1")
         .document("myId")
         .deleteSubDocument("address");
 ```
+
+## Object Mapping
+
+
+## Document Repository
+
+
+
+
