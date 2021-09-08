@@ -103,18 +103,18 @@ StargateClient client = StargateClient.builder()
 |---|---|---|---|
 | username | `required` | `required` | `required` |
 | password | `required` | `required` |  `required` |
-| Authentication endpoint | `required` | `required` | `required` |
+| Authentication endpoint | `required` | `required` | -- |
 | Rest Api endpoint | `required` | -- | -- |
 | GraphQL Api endpoint | -- | `required` | -- |
 | Contact Points | -- | -- | `required` |
 | Local DataCenter Name (`localDc`)| -- | -- | `required` |
 | keyspace | -- |  -- | `optional` |
 
-## Load configuration 
+## Working with `AstraRc`
 
-To setup the SDK you can provide values using the builder as listed above but not only. You can use some environment variables, jvm parameters `(-DXXX=YYY)` or load some configuration file (`.astrarc`) 
+To setup the SDK you can provide values using the builder as listed above but not only you can save them locally in some configuration file (`.astrarc`).
 
-**📘 (a) Work with `~/.astrarc` **
+**📘 (a) Understanding configuration file `~/.astrarc`**
 
 This file uses the `ini` configuration formatting. A key `ASTRA_DB_APPLICATION_TOKEN` is associated to its value. Values are grouped in sections identified by a `[name]`.
 
@@ -142,7 +142,7 @@ ASTRA_DB_SECURE_BUNDLE=
 
 The file starts with a `[default]` section. If nothing name is provided it will be the one to load. In the SDK this file will be associated with the class `com.datastax.astra.sdk.utils.AstraRc`
 
-* **Generate an `~/.astrarc`**
+**📘 (b) **Generate an `~/.astrarc`**
 
 ```java
 // Generate the file in default location user home (~/.astrarc) 
@@ -152,6 +152,45 @@ AstraRc.create("<your_token>");
 AstraRc.create("<your_token>", new File("/tmp/astracrc"));
 ```
 
-* **Load an `~/.astrarc` file **
+**📘 (c) **Load an `~/.astrarc` file **
+
+```java
+// Load default file (~/.astrarc) 
+AstraRc confAstraRc1 = AstraRc.load()
+        
+// Load a file in defined location
+AstraRc confAstraRc2 = AstraRc.load("/tmp/astracrc");
+```
+
+**📘 (d) Update an `~/.astrarc` file **
+
+```java
+confAstraRc1.save("sectionName", "keyName", "keyValue");
+```
+
+## Working with environment variables
+
+The SDK can be and will be used in Docker and Kubernetes contextes. For those you provide parameters through environment variables. The SDK is ready for that here is the list of environment variables than you can provide:
+
+| Environment Variable  | Definition| 
+|---|---|
+| **STARGATE_USERNAME** | User identifier to login to Stargate |
+| STARGATE_PASSWORD | User password to login to Stargate |
+| STARGATE_ENDPOINT_AUTH | Authentication endpoint to get a Token |
+| STARGATE_ENDPOINT_REST | Endpoint for Data and Document APIs |
+| STARGATE_ENDPOINT_GRAPHQL | Endpoint for GraphQL APIs |
+| STARGATE_ENDPOINT_CQL | Contact Point adresse ip:port |
+| STARGATE_LOCAL_DC | Local DataCenter name |
+| STARGATE_KEYSPACE | Keyspace selected |
+| STARGATE_ENABLE_CQL | Even with user/[assword you can disable CQL to stay stateless |
+| ASTRA_DB_ID | Astra database identifier |
+| ASTRA_DB_REGION | Main region for the database|
+| ASTRA_DB_APPLICATION_TOKEN | Your Token *AstraCS:...* |
+| ASTRA_DB_CLIENT_ID | ClientId part of your token |
+| ASTRA_DB_CLIENT_SECRET | ClientSecret part of your token |
+| ASTRA_DB_KEYSPACE | Keyspace to use in ASTRA |
+| ASTRA_DB_SECURE_BUNDLE | Location where to find the secure connect bundle |
+
+The same variables can be provided as parameter of the program using the syntax `-dKEY=VALUE`.
 
 
