@@ -391,7 +391,8 @@ public interface StargateDocumentRepository <DOC> {
 ```java
 // Initialization (from namespaceClients)
 NamespaceClient ns1Client = astraClient.apiStargateDocument().namespace("ns1");
-StargateDocumentRepository<Person> personRepository1 = new StargateDocumentRepository<Person>(ns1Client, Person.class);
+StargateDocumentRepository<Person> personRepository1 = 
+  new StargateDocumentRepository<Person>(ns1Client, Person.class);
 ```
 
 **Points to note:**
@@ -400,8 +401,10 @@ StargateDocumentRepository<Person> personRepository1 = new StargateDocumentRepos
 
 ```java
 // Initialization from CollectionClient, no ambiguity on collection name
-CollectionClient colPersonClient = astraClient.apiStargateDocument().namespace("ns1").collection("person");
-StargateDocumentRepository<Person> personRepository2 = new StargateDocumentRepository<Person>(colPersonClient, Person.class);
+CollectionClient colPersonClient = astraClient.apiStargateDocument()
+ .namespace("ns1").collection("person");
+StargateDocumentRepository<Person> personRepository2 = 
+  new StargateDocumentRepository<Person>(colPersonClient, Person.class);
 ```
 
 #### ✅.  CRUD
