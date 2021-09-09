@@ -7,7 +7,7 @@
 - [Settings with Env. Var.](https://github.com/datastax/astra-sdk-java/wiki#working-with-environment-variables)
 
 **📄 [Document API](https://github.com/datastax/astra-sdk-java/wiki/Document-API)**
-- [Initialization](https://github.com/datastax/astra-sdk-java/wiki/Document-API#initialisation)
+- [Initialization](https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization)
 - [Namespaces](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces)
 - [Collections](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections)
 - [Documents](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-documents)
