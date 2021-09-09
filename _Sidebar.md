@@ -14,26 +14,40 @@
 - [DocumentRepository](https://github.com/datastax/astra-sdk-java/wiki/Document-API#document-repository)
 
 **`{}` [Stargate Rest API](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)**
-- [Initialisation](#)
-- [Schema creations](#)
-- [CRUD Operations](#)
-- [Search](#)
-- [Paging](#)
-- [Partial update](#)
+- [Initialization](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization)
+- [Keyspaces](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces)
+- [Tables}(https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-tables)
+- [Columns](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns)
+- [Indexes](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-indexes)
+- [User Defined Type](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-user-defined-types)
+- [Data](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-data)
 
-**🛢️.  [CQL Drivers](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)**
-- [Install](#)
-- [Initialisation](#)
-- [Connection](#)
-- [CqlSession](#)
+**🛢️. [CQL Drivers](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)**
+- [Initialization](#)
+- [Usage](#)
+- [Disable](#)
 
-**🌸.  [Stargate GraphQL API](#)**
-- *Coming soon*
+**🌸. [Stargate GraphQL API](#)**
+- [Initialization](#)
+- [CQL First Schema](#)
+- [CQL First Data](#)
+- [Deploy Schema](#)
+- [Federation](#)
 
-**🛠️.  [Devops API](https://github.com/datastax/astra-sdk-java/wiki/Devops-API)**
-- [Initialisation](#)
-- [Working with instances](#)
-- [Management Operations](#)
+**🛠️. [Devops API](https://github.com/datastax/astra-sdk-java/wiki/Devops-API)**
+- [Initialization](#)
+- [Databases](#)
+- [Organization](#)
+- [Users](#)
+- [Roles](#)
+- [AccessList](#)
+- [PrivateLinks](#)
+
+**🛠️. [Streaming](https://github.com/datastax/astra-sdk-java/wiki/Streaming)**
+- [Initialization](#)
+- [Devops API](#)
+- [Pulsar Client](#)
+- [Pulsar Admin](#)
 
 **🌿.  [Spring Integration](https://github.com/datastax/astra-sdk-java/wiki/Spring-Integration)**
 - [Working with Spring Boot](https://github.com/datastax/astra-sdk-java/wiki/Spring-Integration#integration-with-spring-boot)
