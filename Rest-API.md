@@ -4,6 +4,8 @@ The Stargate REST API provides CRUD operations on top of Cassandra objects (tabl
 
 > Related Api Reference documentation and endpoints can be found [there](https://docs.datastax.com/en/astra/docs/_attachments/restv2.html)
 
+## `ApiDataClient` Initialization 
+
 Class [`ApiDataClient`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/rest/ApiDataClient.java) is the core class to work with Rest DATA. There are multiple ways to retrieve or initialize it. 
 
 ```java
