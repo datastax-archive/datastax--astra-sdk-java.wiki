@@ -34,7 +34,7 @@ From now, in another samples, we will use the variable name `apiDocClient` as ou
 Stream<String> namespaces = apiDocClient.namespaceNames();
 ```
 
-#### ✅.   Lists available Namespaces
+#### ✅. Lists available Namespaces
 
 > Related endpoint documentation can be found [here](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#operation/getAllNamespaces)
 
@@ -42,7 +42,7 @@ Stream<String> namespaces = apiDocClient.namespaceNames();
 Stream<Namespace> namespaces = apiDocClient.namespaces();
 ```
 
-#### ✅.   Find namespace by its id
+#### ✅. Find namespace by its id
 
 > Related endpoint documentation can be found [here](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#operation/getNamespace)
 
@@ -50,13 +50,13 @@ Stream<Namespace> namespaces = apiDocClient.namespaces();
 Optional<Namespace> ns1 = apiDocClient.namespace("ns1").find();
 ```
 
-#### ✅.   Test if namespace exists
+#### ✅. Test if namespace exists
 
 ```java
 apiDocClient.namespace("ns1").exist();
 ```
 
-#### ✅.   Create a new namespace
+#### ✅. Create a new namespace
 
 > 🚨 *As of Today, the Namespace and Keyspace creations in ASTRA are available only at the DevOps API level.*
 
@@ -69,7 +69,7 @@ apiDocClient.namespace("ns1").create(dc1);
 apiDocClient.namespace("ns1").createSimple(3);
 ```
 
-#### ✅.   Delete a namespace
+#### ✅. Delete a namespace
 
 > 🚨 *As of today the namespace / keyspace creations are not available in ASTRA*
 
@@ -102,7 +102,7 @@ ns1Client.delete();
 
 > The related [Api Documentation is available here](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#tag/Documents)
 
-#### ✅.   Lists available Collection in namespace
+#### ✅. Lists available Collection in namespace
 
 ```java
 // We can create a local variable to shorten the code.
@@ -110,26 +110,26 @@ NamespaceClient ns1Client = apiDocClient.namespace("ns1");
 Stream<String> colNames   = ns1Client.collectionNames();
 ```
 
-#### ✅.   Check if collection exists
+#### ✅. Check if collection exists
 
 ```java
 CollectionClient col1Client = apiDocClient.namespace("ns1").collection("col1");
 boolean colExist = col1Client.exist();
 ```
 
-#### ✅.   Retrieve a collection from its name
+#### ✅. Retrieve a collection from its name
 
 ```java
 Optional<CollectionDefinition> = apiDocClient.namespace("ns1").collection("col1").find();
 ```
 
-#### ✅.   Create an empty collection 
+#### ✅. Create an empty collection 
 
 ```java
 apiDocClient.namespace("ns1").collection("col1").create();
 ```
 
-#### ✅.   Delete a collection
+#### ✅. Delete a collection
 
 ```java
 apiDocClient.namespace("ns1").collection("col1").delete();
@@ -147,7 +147,7 @@ colClient.exist();
 
 ## Working with Documents
 
-#### 📘.   About `ApiDocument`
+#### 📘. About `ApiDocument`
 
 Class [`ApiDocument`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/ApiDocument.java) is a wrapper to get your objects back but also their identifier. They are used for searches.
 
