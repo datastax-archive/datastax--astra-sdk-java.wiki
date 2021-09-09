@@ -18,16 +18,19 @@
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#document-repository">DocumentRepository</a>
 </details>
 
-**`{}` [Stargate Rest API](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)**
-- [Initialization](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization)
-- [Keyspaces](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces)
-- [Tables](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-tables)
-- [Columns](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns)
-- [Indexes](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-indexes)
-- [User Defined Type](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-user-defined-types)
-- [Data](https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-data)
-
-<details><summary><i>Click</i></summary><br/>OK</details>
+<details>
+<summary><b>
+<code>{}</code> Stargate Rest API</b>
+</summary>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Keyspaces</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-tables">Tables</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns">Columns]</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-indexes">Indexes</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-user-defined-types">User Defined Type</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-data">Data]</a>
+</details>
 
 **🛢️. [CQL Drivers](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)**
 - [Initialization](#)
