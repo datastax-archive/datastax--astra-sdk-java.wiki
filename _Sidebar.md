@@ -11,7 +11,6 @@
 - [Namespaces](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces)
 - [Collections](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections)
 - [Documents](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-documents)
-- [Object Mapping](https://github.com/datastax/astra-sdk-java/wiki/Document-API#object-mapping)
 - [DocumentRepository](https://github.com/datastax/astra-sdk-java/wiki/Document-API#document-repository)
 
 **`{}` [Rest API](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)**
