@@ -2,7 +2,7 @@ Astra and Stargate bring great innovation by allowing Apache Cassandra to store 
 
 As a Java developer you want to work with objects (entities) and let the SDK interact with the API performing operations you need *Create, Read, Update, Delete and search*.
 
-## Initialisation
+## ApiDocumentClient Initialization
 
 > `AstraClient` and `Stargate` initializations have been detailed on the [Home](https://github.com/datastax/astra-sdk-java/wiki) page. Moving forward the sample code will reuse those classes but do not initialized them.
 
