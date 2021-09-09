@@ -52,11 +52,11 @@ apiClient.keyspace("ks1").exist();
 > 🚨 *As of Today, namespaces and keyspaces creations in ASTRA are available only at the DevOps API level but work in in a StandAlone stargate deployment*
 
 ```java
-// Create a namespace with a single DC dc-1
+// Create a keyspace with a single DC dc-1
 DataCenter dc1 = new DataCenter("dc-1", 1);
 apiClient.keyspace("ns1").create(dc1);
 
-// Create a namespace providing only the replication factor
+// Create a keyspace providing only the replication factor
 apiClient.keyspace("ns1").createSimple(3);
 ```
 
@@ -91,7 +91,7 @@ ks1Client.delete();
 
 ## Working with Tables
 
-#### ✅. Lists available tables in namespace
+#### ✅. Lists available tables in a keyspace
 
 ```java
 
@@ -120,29 +120,97 @@ Optional<TableDefinition> = apiClient.keyspace("ks1").table("table_x").find();
 
 #### ✅. Create a table
 
+A TableDefinition is expected to create a table. It will detailed all columns and their specific natures (partition key and clustering columns). It can be pretty verbose as such a Builder is provided [`TableCreateBuilder`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/rest/domain/CreateTable.java#L71).
+
 ```java
-// Using a dedicated bean Create table
-CreateTable tcr = new CreateTable();
-tcr.setName("table_x");
-tcr.setIfNotExists(true);
-tcr.getColumnDefinitions().add(new ColumnDefinition("genre", "text"));
-tcr.getColumnDefinitions().add(new ColumnDefinition("year", "int"));
-tcr.getColumnDefinitions().add(new ColumnDefinition("title", "text"));
-tcr.getColumnDefinitions().add(new ColumnDefinition("upload", "timestamp"));
-tcr.getColumnDefinitions().add(new ColumnDefinition("tags", "set<text>"));
-tcr.getColumnDefinitions().add(new ColumnDefinition("frames", "list<int>"));
-tcr.getColumnDefinitions().add(new ColumnDefinition("tuples", "tuple<text,text,text>"));
-tcr.getColumnDefinitions().add(new ColumnDefinition("formats", "frozen<map <text,text>>"));
-tcr.getPrimaryKey().getPartitionKey().add("genre");
-tcr.getPrimaryKey().getClusteringKey().add("year");
-tcr.getPrimaryKey().getClusteringKey().add("title");
-tcr.getTableOptions().getClusteringExpression().add(new ClusteringExpression("year", Ordering.DESC));
-tcr.getTableOptions().getClusteringExpression().add(new ClusteringExpression("title", Ordering.ASC));
-apiClient.keyspace("ks1").table("table_x").create(tcr);
+// Using a builder to define the table structure
+apiClient.keyspace("ks1").table("table_x").create(
+  CreateTable.builder()
+    .ifNotExist(true)
+    .addPartitionKey("genre", "text")
+    .addClusteringKey("year", "int", Ordering.DESC)
+    .addClusteringKey("title", "text", Ordering.ASC)
+    .addColumn("upload", "timestamp")
+    .addColumn("tags", "set<text>")
+    .addColumn("frames", "list<int>")
+    .addColumn("tuples", "tuple<text,text,text>")
+    .addColumn("formats", "frozen<map <text,text>>")
+    .build()
+);
 ```
 
+#### ✅. Update Table options
+
+```java
+// You can change the TTL and some clustering columns informations
+apiClient.keyspace("ks1").table("table_x")
+         .updateOptions(new TableOptions(25, null));
+```
+
+#### ✅. Delete a table
+
+```java
+apiClient.keyspace("ks1").table("table_x").delete();
+```
+
+## Working with Columns
+
+## Working with Indexes
 
 ## Working with User Defined Types
 
-## Working with Tables
+#### ✅. Lists available types in a keyspace
+
+```java
+
+// We can create a local variable to shorten the code.
+KeyspaceClient ks1Client = apiClient.keyspace("ks1");
+
+// List names of the types
+Stream<String> typeNames = ks1Client.typeNames();
+
+// List Definitions of the type (attributes...)
+Stream<TypeDefinition> typeDefinitions = ks1Client.types();
+```
+
+#### ✅. Check if a type exists
+
+```java
+TypeClient typeVideo = apiClient.keyspace("ks1").type("videos");
+boolean colExist = typeVideo.exist();
+```
+
+#### ✅. Retrieve a type definition from its name
+
+```java
+Optional<TypeDefinition> = apiClient.keyspace("ks1").type("videos").find();
+```
+
+#### ✅. Create a type
+
+```java
+// Using a builder to define the table structure
+CreateType ct = new CreateType("videos", true);
+ct.getFields().add(new TypeFieldDefinition("city", "text"));
+ct.getFields().add(new TypeFieldDefinition("zipcode", "int"));
+ct.getFields().add(new TypeFieldDefinition("street", "text"));
+ct.getFields().add(new TypeFieldDefinition("phone", "list<text>"));
+apiClient.keyspace("ks1").type("videos").create(ct);
+```
+
+#### ✅. Update a type
+
+```java
+UpdateType ut= new UpdateType();
+ut.getAddFields().add(new TypeFieldDefinition("country","text" ));
+ut.getRenameFields().add(new TypeFieldUpdate("city", "town"));
+address.update(ut);
+```
+
+#### ✅. Delete a type
+
+```java
+apiClient.keyspace("ks1").type("videos").delete();
+```
+
 
