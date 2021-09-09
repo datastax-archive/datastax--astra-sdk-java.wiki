@@ -6,7 +6,7 @@
 - [Settings with AstraRc](https://github.com/datastax/astra-sdk-java/wiki#working-with-astrarc)
 - [Settings with Env. Var.](https://github.com/datastax/astra-sdk-java/wiki#working-with-environment-variables)
 
-**📄 [Document API](https://github.com/datastax/astra-sdk-java/wiki/Document-API)**
+**📄.[Stargate Document API](https://github.com/datastax/astra-sdk-java/wiki/Document-API)**
 - [Initialization](https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization)
 - [Namespaces](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces)
 - [Collections](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections)
@@ -21,11 +21,6 @@
 - [Paging](#)
 - [Partial update](#)
 
-**🛠️ [Devops API](https://github.com/datastax/astra-sdk-java/wiki/Devops-API)**
-- [Initialisation](#)
-- [Working with instances](#)
-- [Management Operations](#)
-
 **🛢️[CQL API - Drivers](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)**
 - [Install](#)
 - [Initialisation](#)
@@ -34,6 +29,13 @@
 
 **🌸[GraphQL API](#)**
 - *Coming soon*
+
+**🛠️ [Devops API](https://github.com/datastax/astra-sdk-java/wiki/Devops-API)**
+- [Initialisation](#)
+- [Working with instances](#)
+- [Management Operations](#)
+
+
 
 **🌿[Spring Integration](https://github.com/datastax/astra-sdk-java/wiki/Spring-Integration)**
 - [Working with Spring Boot](https://github.com/datastax/astra-sdk-java/wiki/Spring-Integration#integration-with-spring-boot)
