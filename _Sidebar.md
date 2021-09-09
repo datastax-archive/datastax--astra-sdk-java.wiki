@@ -6,14 +6,14 @@
 - [Settings with AstraRc](https://github.com/datastax/astra-sdk-java/wiki#working-with-astrarc)
 - [Settings with Env. Var.](https://github.com/datastax/astra-sdk-java/wiki#working-with-environment-variables)
 
-**📄.[Stargate Document API](https://github.com/datastax/astra-sdk-java/wiki/Document-API)**
+**📄__[Stargate Document API](https://github.com/datastax/astra-sdk-java/wiki/Document-API)**
 - [Initialization](https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization)
 - [Namespaces](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces)
 - [Collections](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections)
 - [Documents](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-documents)
 - [DocumentRepository](https://github.com/datastax/astra-sdk-java/wiki/Document-API#document-repository)
 
-**`{}` [Rest API](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)**
+**`{}` [Stargate Rest API](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)**
 - [Initialisation](#)
 - [Schema creations](#)
 - [CRUD Operations](#)
@@ -21,13 +21,13 @@
 - [Paging](#)
 - [Partial update](#)
 
-**🛢️[CQL API - Drivers](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)**
+**🛢️[CQL Drivers](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)**
 - [Install](#)
 - [Initialisation](#)
 - [Connection](#)
 - [CqlSession](#)
 
-**🌸[GraphQL API](#)**
+**🌸[Stargate GraphQL API](#)**
 - *Coming soon*
 
 **🛠️ [Devops API](https://github.com/datastax/astra-sdk-java/wiki/Devops-API)**
