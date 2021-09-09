@@ -6,13 +6,15 @@
 - [Settings with AstraRc](https://github.com/datastax/astra-sdk-java/wiki#working-with-astrarc)
 - [Settings with Env. Var.](https://github.com/datastax/astra-sdk-java/wiki#working-with-environment-variables)
 
-<details><summary><b>
-📄 <a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API">Stargate Document API</b></a></summary>
-<li><a hreef="https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization">Initialization</a>
-<li>[Namespaces](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces)
-<li>[Collections](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections)
-<li>[Documents](https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-documents)
-<li>[DocumentRepository](https://github.com/datastax/astra-sdk-java/wiki/Document-API#document-repository)
+<details>
+<summary><b>
+📄 <a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API">Stargate Document API</b></a>
+</summary>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces">Namespaces</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections">Collections</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-documents">Documents</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#document-repository">DocumentRepository</a>
 </details>
 
 **`{}` [Stargate Rest API](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)**
