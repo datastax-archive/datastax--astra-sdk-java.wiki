@@ -82,10 +82,20 @@ apiDocClient.namespace("ns1").delete();
 You can simplify the code by assigning `apiDocClient.namespace("ns1")` to a `NamespaceClient` variable as shown below:
 
 ```java
-NamespaceClient nsClient = apiDocClient.namespace("ns1");
-nsClient.exist();
-nsClient.delete();
-nsClient.find();
+NamespaceClient ns1Client = astraClient.apiStargateDocument().namespace("ns1");
+        
+// Create if not exist
+if (!ns1Client.exist()) {
+  ns1Client.createSimple(3);
+}
+        
+// Show datacenters where it lives
+ns1Client.find().get().getDatacenters()
+         .stream().map(DataCenter::getName)
+         .forEach(System.out::println); 
+        
+// Delete 
+ns1Client.delete();
 ```
 
 ## Working with Collections
@@ -96,14 +106,21 @@ nsClient.find();
 
 ```java
 // We can create a local variable to shorten the code.
-NamespaceClient ns1 = apiDocClient.namespace("ns1");
-Stream<String> colNames = ns1.collectionNames();
+NamespaceClient ns1Client = apiDocClient.namespace("ns1");
+Stream<String> colNames   = ns1Client.collectionNames();
 ```
 
 **✅ Check if collection exists** 
 
 ```java
-boolean colExist = apiDocClient.namespace("ns1").collection("col1").exist();
+CollectionClient col1Client = apiDocClient.namespace("ns1").collection("col1");
+boolean colExist = col1Client.exist();
+```
+
+**✅ Retrieve a collection from its name ** 
+
+```java
+Optional<CollectionDefinition> = apiDocClient.namespace("ns1").collection("col1").find();
 ```
 
 **✅ Create an empty collection** 
@@ -123,53 +140,103 @@ apiDocClient.namespace("ns1").collection("col1").delete();
 You can simply the code by assigning `apiDocClient.namespace("ns1").collection("col1")` to a variable;
 
 ```java
-NamespaceClient nsClient   = apiDocClient.namespace("ns1");
-CollectionClient colClient = nsClient.collection("col1");
+CollectionClient colClient = apiDocClient.namespace("ns1").collection("col1");
 colClient.exist();
 //...
 ```
 
 ## Working with Documents
 
-To work with documents you need a `CollectionClient` that you can retrieve with :
+To simplify the code in the following samples we declared a `CollectionClient` variable as follow:
 
 ```java
-CollectionClient collectionPerson = apiDocClient.namespace("ns1").collection("col1")
+CollectionClient colPersonClient = apiDocClient.namespace("ns1").collection("col1");
+```
+
+In our samples we will use the following `Classes`:
+
+```java
+public class Person {
+  private String firstname;
+  private String lastname;
+  private int age;
+  private List<String> countries;
+  private Address address;
+  //constructor..getters..setters
+}
+public class Address {
+  private String city;
+  private int zipCode;
+}
 ```
 
 **✅ Get a document by id**
 
 ```java
-boolean docExist = collectionPerson.document("doc1").exist();
-Optional<Person> p = collectionPerson.document("doc1").find(Person.class);
+// doc1 is the document Id in the collection
+boolean docExist = colPersonClient.document("doc1").exist();
+
+// Find returns an optional
+Optional<Person> p = colPersonClient.document("doc1").find(Person.class);
 ```
 
 **✅ Create a new document with no id**
 
 ```java
+
+// Define an object
 Person john = new Person("John", "Doe", 20, new Address("Paris", 75000));
-String docId =  collectionPerson.createNewDocument(john);
+
+// As no id has been provided, the API will create a UUID and returned it to you 
+String docId = colPersonClient.createNewDocument(john);
 ```
 
 **✅ Upsert a document enforcing the id**
 
 ```java
+// Define an object
 Person john2 = new Person("John", "Doe", 20, new Address("Paris", 75000));
-String docId = collectionPerson.document("myId").upsert(john2, Person.class);
+
+// Now the id is provided (myId) and we can upsert
+String docId = colPersonClient.document("myId").upsert(john2, Person.class);
 ```
 
-**✅ Delete a Document**
+**✅ Delete a Document from its id**
 
 ```java
-collectionPerson.document("myId").delete();
+colPersonClient.document("myId").delete();
+```
+
+### ✅ Count Documents
+
+> 🚨 This operation can be slow. Every query to the API os paged. The method will fetch pages (limited the payloads size as much as possible) as long as they are and finally count the results.
+
+```java
+int docNum = colPersonClient.count();
+```
+
+
+Class [`ApiDocument`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/ApiDocument.java) is a wrapper to get your objects back but also their identifier. They are used for searches.
+
+```java
+public class ApiDocument<BEAN> {
+    private final String documentId;
+    private final BEAN document;
+}
 ```
 
 **✅ Find all Documents**
 
+```java
+Stream<ApiDocument<Person>> colPersonClient.findAll(Person.class);
+```
+
+vDocumentResultPage<DOC> findAllPageable(Class<DOC> beanClass) 
+
 All requests are paged.
 
 ```java
-collectionPerson.findAll()
+colPersonClient.findAll()
 ```
 
 **✅ Find document with where clause**
