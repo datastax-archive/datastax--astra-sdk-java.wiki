@@ -99,7 +99,7 @@ ks1Client.delete();
 KeyspaceClient ks1Client = apiClient.keyspace("ks1");
 
 // List names of the tables
-Stream<String> tableNames   = ks1Client.tableNames();
+Stream<String> tableNames = ks1Client.tableNames();
 
 // List Definitions of the table (primarykey...)
 Stream<TableDefinition> tableDefinitions = ks1Client.tables();
@@ -155,7 +155,47 @@ apiClient.keyspace("ks1").table("table_x").delete();
 
 ## Working with Columns
 
+#### ✅. Lists available columns in a Table
+
 ## Working with Indexes
+
+#### ✅. Lists available indexes in a Table
+
+```java
+
+// We can create a local variable to shorten the code.
+TableClient tabClient = apiClient.keyspace("ks1").table("table_x");
+
+// List names of the tables
+Stream<String> tableNames = ks1Client.tableNames();
+
+// List Definitions of the table (primarykey...)
+Stream<IndexDefinition> indexDefinitions = ks1Client.tables();
+```
+
+#### ✅. Create an index in a Table
+
+#### ✅. Create an index in a Table
+
+- createIndex()
+- Stream<IndexDefinition> indexes()
+- Stream<String> indexesNames()
+
+
+
+
+```java
+
+// We can create a local variable to shorten the code.
+KeyspaceClient ks1Client = apiClient.keyspace("ks1");
+
+// List names of the types
+Stream<String> typeNames = ks1Client.typeNames();
+
+// List Definitions of the type (attributes...)
+Stream<TypeDefinition> typeDefinitions = ks1Client.types();
+```
+
 
 ## Working with User Defined Types
 
@@ -202,7 +242,9 @@ apiClient.keyspace("ks1").type("videos").create(ct);
 
 ```java
 UpdateType ut= new UpdateType();
+// Fields to add
 ut.getAddFields().add(new TypeFieldDefinition("country","text" ));
+// Fields to rename
 ut.getRenameFields().add(new TypeFieldUpdate("city", "town"));
 address.update(ut);
 ```
@@ -212,5 +254,3 @@ address.update(ut);
 ```java
 apiClient.keyspace("ks1").type("videos").delete();
 ```
-
-
