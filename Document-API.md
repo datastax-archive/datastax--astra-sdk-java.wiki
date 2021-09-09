@@ -28,7 +28,7 @@ From now, in another samples, we will use the variable name `apiDocClient` to de
 
 > [This class](https://github.com/datastax/astra-sdk-java/blob/main/astra-sdk/src/test/java/com/datastax/astra/sdk/stargate/DocumentApiIntegrationTest.java) is the main unit test for this API and could be use as reference code
 
-**✅ Lists available Namespaces Names**
+#### ✅ Lists available Namespaces Names
 
 ```java
 Stream<String> namespaces = apiDocClient.namespaceNames();
