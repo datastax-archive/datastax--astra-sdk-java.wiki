@@ -8,8 +8,9 @@
 
 <details>
 <summary><b>
-📄 <a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API">Stargate Document API</b></a>
+📄 Stargate Document API</b>
 </summary>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization">Initialization</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces">Namespaces</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections">Collections</a>
