@@ -157,45 +157,106 @@ apiClient.keyspace("ks1").table("table_x").delete();
 
 #### ✅. Lists available columns in a Table
 
+```java
+// Get column Names
+Stream<String> columnNames = apiClient.keyspace("ks1").table("table_x").columnNames();
+
+// Get Column Definition
+Stream<ColumnDefinition> columns = apiClient.keyspace("ks1").table("table_x").columns();
+```
+
+#### ✅. Check if columns exists
+
+```java
+boolean colExist = apiClient.keyspace("ks1").table("table_x").column("col1").exist();
+```
+
+#### ✅. Retrieve a columns from its name
+
+```java
+Optional<ColumnDefinition> col = apiClient
+   .keyspace("ks1")
+   .table("table_x")
+   .column("col1")
+   .find();
+```
+
+#### ✅. Create an new Column 
+
+```java
+apiClient.keyspace("ks1")
+         .table("table_x")
+         .column("col1")
+         .create(new ColumnDefinition("col", "text"));
+```
+
+#### ✅. Rename a column
+
+```java
+apiClient.keyspace("ks1")
+         .table("table_x")
+         .column("col1")
+         .rename("col2");
+```
+
+#### ✅. Delete a column
+
+```java
+apiClient.keyspace("ks1")
+         .table("table_x")
+         .column("col1").delete();
+```
+
 ## Working with Indexes
 
 #### ✅. Lists available indexes in a Table
 
 ```java
+// Get column Names
+Stream<String> indexesNames = apiClient.keyspace("ks1").table("table_x").indexesNames();
 
-// We can create a local variable to shorten the code.
-TableClient tabClient = apiClient.keyspace("ks1").table("table_x");
-
-// List names of the tables
-Stream<String> tableNames = ks1Client.tableNames();
-
-// List Definitions of the table (primarykey...)
-Stream<IndexDefinition> indexDefinitions = ks1Client.tables();
+// Get Column Definition
+Stream<IndexDefinition> indexes = apiClient.keyspace("ks1").table("table_x").indexes();
 ```
 
-#### ✅. Create an index in a Table
-
-#### ✅. Create an index in a Table
-
-- createIndex()
-- Stream<IndexDefinition> indexes()
-- Stream<String> indexesNames()
-
-
-
+#### ✅. Check if index exists
 
 ```java
-
-// We can create a local variable to shorten the code.
-KeyspaceClient ks1Client = apiClient.keyspace("ks1");
-
-// List names of the types
-Stream<String> typeNames = ks1Client.typeNames();
-
-// List Definitions of the type (attributes...)
-Stream<TypeDefinition> typeDefinitions = ks1Client.types();
+boolean colExist = apiClient.keyspace("ks1").table("table_x").index("idx1").exist();
 ```
 
+#### ✅. Retrieve a index from its name
+
+```java
+Optional<IndexDefinition> idxDef = apiClient
+   .keyspace("ks1")
+   .table("table_x")
+   .index("idx1")
+   .find();
+```
+
+#### ✅. Create an new Index 
+
+```java
+CreateIndex cIdx = CreateIndex.builder()
+  .ifNotExist(true)
+  .name("idx1").column("title")
+  .sasi()
+  .build();
+apiClient.keyspace("ks1")
+         .table("table_x")
+         .index("idx1")
+         .create(cIdx);
+```
+
+#### ✅. Delete an Index
+
+```java
+apiClient.keyspace("ks1")
+         .table("table_x")
+         .index("idx1")
+         .delete();
+```
 
 ## Working with User Defined Types
 
@@ -254,3 +315,6 @@ address.update(ut);
 ```java
 apiClient.keyspace("ks1").type("videos").delete();
 ```
+
+## Working with DATA
+
