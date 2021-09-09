@@ -147,6 +147,8 @@ colClient.exist();
 
 ## Working with Documents
 
+#### 📘 About `ApiDocument`
+
 Class [`ApiDocument`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/ApiDocument.java) is a wrapper to get your objects back but also their identifier. They are used for searches.
 
 ```java
@@ -156,25 +158,17 @@ public class ApiDocument<BEAN> {
 }
 ```
 
-Classes [`ResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/core/ResultPage.java) and its specialization [`DocumentResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/DocumentResultPage.java) will be used to hold the paged results.
-
-```java
-public class ResultPage<R> {
-  private final int pageSize;
-  private final String pageState;
-  private final List< R > results;
-}
-
-public class DocumentResultPage< DOC > extends ResultPage<ApiDocument<DOC>> {}
-```
-
 To simplify the code in the following samples we declared a `CollectionClient` variable as follow:
 
 ```java
 CollectionClient colPersonClient = apiDocClient.namespace("ns1").collection("col1");
 ```
 
-In our samples we will use the following `Classes`:
+#### 📘 About Object Mapping
+
+Over the next samples you will notice that the SDK will marshall and unmarshall Beans to make you work with Java Objects. There is no annotation to provide whatsoever. The serialization is based on JACKON and will be done automatically.
+
+Here the class definitions for beans used in the samples.
 
 ```java
 public class Person {
@@ -235,7 +229,7 @@ colPersonClient.document("myId").delete();
 int docNum = colPersonClient.count();
 ```
 
-#### ✅ Find all Documents
+#### ✅ Retrieve all Documents
 
 > 🚨 This operation can be slow. Every query to the API os paged. The method will fetch all pages
 
@@ -243,80 +237,186 @@ int docNum = colPersonClient.count();
 Stream<ApiDocument<Person>> colPersonClient.findAll(Person.class);
 ```
 
-#### ✅ Working with paging
+#### ✅ Retrieve Documents with Paging
+
+Classes [`ResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/core/ResultPage.java) and its specialization [`DocumentResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/DocumentResultPage.java) will be used to hold the paged results.
 
 ```java
-// Retrieve the first 10 items (page 1)
-DocumentResultPage<Person> page1 = colPersonClient.findAllPageable(Person.class, 10);
+public class ResultPage<R> {
+  private final int pageSize;
+  private final String pageState;
+  private final List< R > results;
+}
 
-// Retrieve the next 10 items (page 2)
-DocumentResultPage<Person> page1 = colPersonClient.findAllPageable(Person.class, 10, page1.getPageState());
+public class DocumentResultPage< DOC > extends ResultPage<ApiDocument<DOC>> {}
 ```
 
-#### ✅ Search Documents
-
-The document Api allows to search on any field of the document (!), we will have to create some clause where. In the rest API those look like: `{"genre": {"$eq": "genre1"}, "year":{"$gte": 1989}}` in the SDK a dedicated bean with help is provided: [`SearchDocumentQuery`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/SearchDocumentQuery.java)
+**Retrieving pages with no search criteria**
 
 ```java
-// Build query with the builder
-SearchDocumentQuery query = SearchDocumentQuery.builder().where("age").isGreaterOrEqualsThan(21).build();
+// Retrieve the first 10 items (page 1 as no pagingState provided)
+DocumentResultPage<Person> page1 = colPersonClient.findPage(Person.class, 10);
 
-// Do the search
-DocumentResultPage<Person> results = collectionPersonAstra.searchPageable(query, Person.class);
+// Retrieve the next 10 items (page 2 using pageState returned for page1)
+DocumentResultPage<Person> page2 = colPersonClient.findPage(Person.class, 10, page1.getPageState());
 ```
 
+#### ✅ Search for Documents
 
-**✅ Find part of a documents**
+The document Api allows to search on any fields in the documents (!). A where clause is expected. In the rest API the parameter looks like: `{"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}}` in the SDK a dedicated query and builder is provided: [`SearchDocumentQuery`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/SearchDocumentQuery.java)
+
+```diff
+- IMPORTANT: 
+- All queries are paged by default. It is possible to list all documents and all documents matching 
+- a filter with a single call but note that under the hood we are still exhausting all pages 
+- so it can be slow.
+```
+
 ```java
-// Retrieve a Scalar field
-Optional<String> firstName = apiDocClient.namespace("ns1")
-  .collection("col1")
-  .document("myId")
-  .findSubDocument("firstname", String.class);
 
-// Retrieve a list        
-System.out.println("Countries= "+ apiDocClient.namespace("ns1")
-  .collection("col1")
-  .document("myId")
-  .findSubDocument("countries", List.class)
-  .get());
+// Building query {"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}} 
+SearchDocumentQuery query = SearchDocumentQuery.builder()
+                    .where("age").isGreaterOrEqualsThan(30)      // First filter to use where() 
+                    .and("lastname").isEqualsTo("PersonAstra2")  // Any extra filter to use and()
+                    .withPageSize(10)                            // Default and max pageSize are 20
+                    .build();
 
-// Retrieve an Object
-System.out.println("Address/City = "+ apiDocClient.namespace("ns1")
-  .collection("col1")
-  .document("myId")
-  .findSubDocument("address", Address.class)
-  .get());
+// Retrieve PAGE 1
+DocumentResultPage<Person> currentPage = colPersonClient.findPage(query,  Person.class);
+
+// Retrieve PAGE 2 (if any)
+if (currentPage.getPageState().isPresent()) {
+  query.setPageState(currentPage.getPageState().get());
+}
+DocumentResultPage<Person> nextPage = colPersonClient.findPage(query,  Person.class);
+
+// Retrieve all documents in one call (with warning in RED ABOVE)
+Stream<Person> allPersons = colPersonClient.findAll(query, Person.class)
+```
+
+#### ✅ Find part of a documents
+
+The document API allows to work with nested structure in document. You are asked to provide the path in the URL
+
+```
+http://{doc-api-endpoint}/namespaces/{namespace-id}/collections/{collection-id}/{document-id}/{document-path}
+```
+
+Given a Json DOCUMENT with UUID `e8c5021b-2c91-4015-aec6-14a16e449818` :
+
+```json
+{ 
+  "age": 25,
+  "firstname": "PersonAstra5",
+  "lastname": "PersonAstra1"
+  "address": {
+    "city": "Paris",
+    "zipCode": 75000
+   },
+}
+```
+
+You can retrieve the zipCode with:
+`http://{doc-api-endpoint}/namespaces/ns1/collections/person/e8c5021b-2c91-4015-aec6-14a16e449818/address/zipCode`
+
+The SDK provide some utility methods to work with this as well:
+
+```java
+// Retrieve an object and marshall
+Optional<Address> address = colPersonClient
+   .document("e8c5021b-2c91-4015-aec6-14a16e449818")
+   .findSubDocument("address", Address.class);
         
-// Retrieve a scalar with depth=2
-System.out.println("Address/City = "+ apiDocClient.namespace("ns1")
-  .collection("col1")
-  .document("myId")
-  .findSubDocument("address/zipcode", Integer.class)
-  .get());
+// Retrieve a scalar deeper in the tree
+Optional<Integer> zipcode = colPersonClient
+  .document("e8c5021b-2c91-4015-aec6-14a16e449818")
+  .findSubDocument("address/zipCode", Integer.class);
 ```
 
-**✅ Update part of a documents**
-```
- apiDocClient.namespace("ns1")
-        .collection("col1")
-        .document("myId")
-        .updateSubDocument("address", new Address("city2", 8000));
+#### ✅ Update a sub document
+
+```java
+// Update an existing attribute of the JSON
+colPersonClient.document("e8c5021b-2c91-4015-aec6-14a16e449818")
+               .updateSubDocument("address", new Address("city2", 8000));
+
+// Create a new attribute in the document
+colPersonClient.document("e8c5021b-2c91-4015-aec6-14a16e449818")
+               .updateSubDocument("secondAddress", new Address("city2", 8000));
 ```
 
-**✅ Delete part of a documents**
-```
- apiDocClient.namespace("ns1")
-        .collection("col1")
-        .document("myId")
-        .deleteSubDocument("address");
-```
+#### ✅ Delete part of a documents
 
-## Object Mapping
-
+```java
+colPersonClient.document("e8c5021b-2c91-4015-aec6-14a16e449818")
+               .deleteSubDocument("secondAddress");
+```
 
 ## Document Repository
 
+#### 📘 `StargateDocumentRepository` overview
 
+If you have work with [Spring Data](https://docs.spring.io/spring-data/data-commons/docs/1.6.1.RELEASE/reference/html/repositories.html) or [Active Record](https://guides.rubyonrails.org/active_record_basics.html) before you might already know what the repository are. Those are classes that provides you CRUD (create, read, update, delete) operations without you having to code anything.
 
+Here this is not different, if you provide an object for a collection this is what is available for you
+
+```java
+public interface StargateDocumentRepository <DOC> {
+   
+   // Create
+   String insert(DOC p);
+   void insert(String docId, DOC doc);
+   
+   // Read unitary
+   boolean exists(String docId);
+   Optional<DOC> find(String docId);
+
+   // Read records
+   int count();
+   DocumentResultPage<DOC> findPage();
+   DocumentResultPage<DOC> findPage(SearchDocumentQuery query) ;
+   Stream<ApiDocument<DOC>> findAll();
+   Stream<ApiDocument<DOC>> findAll(SearchDocumentQuery query);
+
+  // Update
+  void save(String docId, DOC doc);
+
+  // Delete
+  void delete(String docId);
+}
+```
+
+#### ✅  Initialization of repository
+
+```java
+// Initialization (from namespaceClients)
+NamespaceClient ns1Client = astraClient.apiStargateDocument().namespace("ns1");
+StargateDocumentRepository<Person> personRepository1 = new StargateDocumentRepository<Person>(ns1Client, Person.class);
+```
+
+**Points to note:**
+* No collection name is provided here. By default the SDK will use the class name in lower case (here `person`)
+* If you want to override the collection name you can annotate your bean `Person` with `@Collection("my_collection_name")`
+
+```java
+// Initialization from CollectionClient, no ambiguity on collection name
+CollectionClient colPersonClient = astraClient.apiStargateDocument().namespace("ns1").collection("person");
+StargateDocumentRepository<Person> personRepository2 = new StargateDocumentRepository<Person>(colPersonClient, Person.class);
+```
+
+#### ✅  CRUD
+
+We assume that the repository has been initialized as describe above and name `personRepo`.
+
+```java
+if (!personRepo.exists("Cedrick")) {
+  personRepo.save("Cedrick", new Person("Cedrick", "Lunven", new Address()));
+}
+
+// Yeah
+personRepository.findAll()                     // Stream<ApiDocument<Person>>      
+                .map(ApiDocument::getDocument) // Stream<Person>      
+                .map(PersonRepo::getFirstname) // Stream<String>
+                .forEach(System.out::println);
+```
 
