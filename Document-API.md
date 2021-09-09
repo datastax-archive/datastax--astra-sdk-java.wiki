@@ -34,7 +34,7 @@ From now, in another samples, we will use the variable name `apiDocClient` as ou
 Stream<String> namespaces = apiDocClient.namespaceNames();
 ```
 
-#### ✅ Lists available Namespaces
+#### ✅.   Lists available Namespaces
 
 > Related endpoint documentation can be found [here](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#operation/getAllNamespaces)
 
@@ -42,7 +42,7 @@ Stream<String> namespaces = apiDocClient.namespaceNames();
 Stream<Namespace> namespaces = apiDocClient.namespaces();
 ```
 
-#### ✅ Find namespace by its id
+#### ✅.   Find namespace by its id
 
 > Related endpoint documentation can be found [here](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#operation/getNamespace)
 
@@ -50,13 +50,13 @@ Stream<Namespace> namespaces = apiDocClient.namespaces();
 Optional<Namespace> ns1 = apiDocClient.namespace("ns1").find();
 ```
 
-#### ✅ Test if namespace exists
+#### ✅.   Test if namespace exists
 
 ```java
 apiDocClient.namespace("ns1").exist();
 ```
 
-#### ✅ Create a new namespace
+#### ✅.   Create a new namespace
 
 > 🚨 *As of Today, the Namespace and Keyspace creations in ASTRA are available only at the DevOps API level.*
 
@@ -69,7 +69,7 @@ apiDocClient.namespace("ns1").create(dc1);
 apiDocClient.namespace("ns1").createSimple(3);
 ```
 
-#### ✅ Delete a namespace
+#### ✅.   Delete a namespace
 
 > 🚨 *As of today the namespace / keyspace creations are not available in ASTRA*
 
@@ -102,7 +102,7 @@ ns1Client.delete();
 
 > The related [Api Documentation is available here](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#tag/Documents)
 
-#### ✅ Lists available Collection in namespace
+#### ✅.   Lists available Collection in namespace
 
 ```java
 // We can create a local variable to shorten the code.
@@ -110,26 +110,26 @@ NamespaceClient ns1Client = apiDocClient.namespace("ns1");
 Stream<String> colNames   = ns1Client.collectionNames();
 ```
 
-#### ✅ Check if collection exists
+#### ✅.   Check if collection exists
 
 ```java
 CollectionClient col1Client = apiDocClient.namespace("ns1").collection("col1");
 boolean colExist = col1Client.exist();
 ```
 
-#### ✅ Retrieve a collection from its name
+#### ✅.   Retrieve a collection from its name
 
 ```java
 Optional<CollectionDefinition> = apiDocClient.namespace("ns1").collection("col1").find();
 ```
 
-#### ✅ Create an empty collection 
+#### ✅.   Create an empty collection 
 
 ```java
 apiDocClient.namespace("ns1").collection("col1").create();
 ```
 
-#### ✅ Delete a collection
+#### ✅.   Delete a collection
 
 ```java
 apiDocClient.namespace("ns1").collection("col1").delete();
@@ -147,7 +147,7 @@ colClient.exist();
 
 ## Working with Documents
 
-#### 📘 About `ApiDocument`
+#### 📘.   About `ApiDocument`
 
 Class [`ApiDocument`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/ApiDocument.java) is a wrapper to get your objects back but also their identifier. They are used for searches.
 
@@ -164,7 +164,7 @@ To simplify the code in the following samples we declared a `CollectionClient` v
 CollectionClient colPersonClient = apiDocClient.namespace("ns1").collection("col1");
 ```
 
-#### 📘 About Object Mapping
+#### 📘.   About Object Mapping
 
 Over the next samples you will notice that the SDK will marshall and unmarshall Beans to make you work with Java Objects. There is no annotation to provide whatsoever. The serialization is based on JACKON and will be done automatically.
 
@@ -185,7 +185,7 @@ public class Address {
 }
 ```
 
-#### ✅ Get a document by id
+#### ✅.   Get a document by id
 
 ```java
 // doc1 is the document Id in the collection
@@ -195,7 +195,7 @@ boolean docExist = colPersonClient.document("doc1").exist();
 Optional<Person> p = colPersonClient.document("doc1").find(Person.class);
 ```
 
-#### ✅ Create a new document with no id
+#### ✅.   Create a new document with no id
 
 ```java
 // Define an object
@@ -205,7 +205,7 @@ Person john = new Person("John", "Doe", 20, new Address("Paris", 75000));
 String docId = colPersonClient.createNewDocument(john);
 ```
 
-#### ✅ Upsert a document enforcing the id
+#### ✅.   Upsert a document enforcing the id
 
 ```java
 // Define an object
@@ -215,13 +215,13 @@ Person john2 = new Person("John", "Doe", 20, new Address("Paris", 75000));
 String docId = colPersonClient.document("myId").upsert(john2, Person.class);
 ```
 
-#### ✅ Delete a Document from its id
+#### ✅.  Delete a Document from its id
 
 ```java
 colPersonClient.document("myId").delete();
 ```
 
-#### ✅ Count Documents
+#### ✅.  Count Documents
 
 > 🚨 This operation can be slow. Every query to the API os paged. The method will fetch pages (limited the payloads size as much as possible) as long as they are and finally count the results.
 
@@ -229,7 +229,7 @@ colPersonClient.document("myId").delete();
 int docNum = colPersonClient.count();
 ```
 
-#### ✅ Retrieve all Documents
+#### ✅.  Retrieve all Documents
 
 > 🚨 This operation can be slow. Every query to the API os paged. The method will fetch all pages
 
@@ -237,7 +237,7 @@ int docNum = colPersonClient.count();
 Stream<ApiDocument<Person>> colPersonClient.findAll(Person.class);
 ```
 
-#### ✅ Retrieve Documents with Paging
+#### ✅.  Retrieve Documents with Paging
 
 Classes [`ResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/core/ResultPage.java) and its specialization [`DocumentResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/DocumentResultPage.java) will be used to hold the paged results.
 
@@ -261,7 +261,7 @@ DocumentResultPage<Person> page1 = colPersonClient.findPage(Person.class, 10);
 DocumentResultPage<Person> page2 = colPersonClient.findPage(Person.class, 10, page1.getPageState());
 ```
 
-#### ✅ Search for Documents
+#### ✅.  Search for Documents
 
 The document Api allows to search on any fields in the documents (!). A where clause is expected. In the rest API the parameter looks like: `{"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}}` in the SDK a dedicated query and builder is provided: [`SearchDocumentQuery`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/SearchDocumentQuery.java)
 
@@ -294,7 +294,7 @@ DocumentResultPage<Person> nextPage = colPersonClient.findPage(query,  Person.cl
 Stream<Person> allPersons = colPersonClient.findAll(query, Person.class)
 ```
 
-#### ✅ Find part of a documents
+#### ✅.  Find part of a documents
 
 The document API allows to work with nested structure in document. You are asked to provide the path in the URL
 
@@ -333,7 +333,7 @@ Optional<Integer> zipcode = colPersonClient
   .findSubDocument("address/zipCode", Integer.class);
 ```
 
-#### ✅ Update a sub document
+#### ✅.  Update a sub document
 
 ```java
 // Update an existing attribute of the JSON
@@ -345,7 +345,7 @@ colPersonClient.document("e8c5021b-2c91-4015-aec6-14a16e449818")
                .updateSubDocument("secondAddress", new Address("city2", 8000));
 ```
 
-#### ✅ Delete part of a documents
+#### ✅.  Delete part of a documents
 
 ```java
 colPersonClient.document("e8c5021b-2c91-4015-aec6-14a16e449818")
@@ -354,7 +354,7 @@ colPersonClient.document("e8c5021b-2c91-4015-aec6-14a16e449818")
 
 ## Document Repository
 
-#### 📘 `StargateDocumentRepository` overview
+#### 📘.  `StargateDocumentRepository` overview
 
 If you have work with [Spring Data](https://docs.spring.io/spring-data/data-commons/docs/1.6.1.RELEASE/reference/html/repositories.html) or [Active Record](https://guides.rubyonrails.org/active_record_basics.html) before you might already know what the repository are. Those are classes that provides you CRUD (create, read, update, delete) operations without you having to code anything.
 
@@ -386,7 +386,7 @@ public interface StargateDocumentRepository <DOC> {
 }
 ```
 
-#### ✅  Initialization of repository
+#### ✅.  Initialization of repository
 
 ```java
 // Initialization (from namespaceClients)
@@ -404,7 +404,7 @@ CollectionClient colPersonClient = astraClient.apiStargateDocument().namespace("
 StargateDocumentRepository<Person> personRepository2 = new StargateDocumentRepository<Person>(colPersonClient, Person.class);
 ```
 
-#### ✅  CRUD
+#### ✅.  CRUD
 
 We assume that the repository has been initialized as describe above and name `personRepo`.
 
