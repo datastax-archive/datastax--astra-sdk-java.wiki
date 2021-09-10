@@ -1,10 +1,17 @@
-**[🏠. Home](https://github.com/datastax/astra-sdk-java/wiki)**
-- [Overview](https://github.com/datastax/astra-sdk-java/wiki#overview)
-- [Installation](https://github.com/datastax/astra-sdk-java/wiki#installation)
-- [Working with Astra](https://github.com/datastax/astra-sdk-java/wiki#initialising-sdk-to-work-with-astra)
-- [Working with Stargate](https://github.com/datastax/astra-sdk-java/wiki#initialising-the-sdk-with-local-stargate)
-- [Settings with AstraRc](https://github.com/datastax/astra-sdk-java/wiki#working-with-astrarc)
-- [Settings with Env. Var.](https://github.com/datastax/astra-sdk-java/wiki#working-with-environment-variables)
+<details>
+<summary><b>
+🏠 Home</b>
+</summary>
+<ul>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki">Intro</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki#overview">Overview</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki#installation">Installation</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki#initialising-sdk-to-work-with-astra">Working with Astra</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki#initialising-the-sdk-with-local-stargate">Working with Stargate</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki#working-with-astrarc">Settings with AstraRc</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki#working-with-environment-variables">Settings with Env. Var</a>
+</ul>
+</details>
 
 <details>
 <summary><b>
@@ -20,7 +27,7 @@
 
 <details>
 <summary><b>
-<code>{}</code> Stargate Rest API</b>
+📄 Stargate Rest API</b>
 </summary>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
