@@ -2,7 +2,7 @@
 <summary><b>
 🏠 Home</b>
 </summary>
-<ul>
+<ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki#overview">Overview</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki#installation">Installation</a>
@@ -10,7 +10,7 @@
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki#initialising-the-sdk-with-local-stargate">Working with Stargate</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki#working-with-astrarc">Settings with AstraRc</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki#working-with-environment-variables">Settings with Env. Var</a>
-</ul>
+</ol>
 </details>
 
 <details>
