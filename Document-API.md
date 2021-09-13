@@ -308,7 +308,7 @@ Given a Json DOCUMENT with UUID `e8c5021b-2c91-4015-aec6-14a16e449818` :
 { 
   "age": 25,
   "firstname": "PersonAstra5",
-  "lastname": "PersonAstra1"
+  "lastname": "PersonAstra1",
   "address": {
     "city": "Paris",
     "zipCode": 75000
