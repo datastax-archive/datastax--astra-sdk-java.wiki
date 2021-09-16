@@ -1,19 +1,25 @@
-## Initialisation
+https://docs.datastax.com/en/developer/java-driver/4.13/
+https://docs.datastax.com/en/developer/java-driver/latest
 
-### Using `Astra Client`
-asas
+## Initialization and Closing
 
-### Using `DocumentApiClient`
-aasa
+- Parameters
+- Default settings and customization
 
-## Schema management
+## Working with CQLSession
 
-**List Collections**
+- sample query
+- sample query Async
+- sample query Reactive
+- sample query QueryBuild
 
-**Find a collections from its id**
+## Working with Object mapper
 
-## CRUD Operations
-## Search
-## Paging
-## Partial update
+- Define bean
+- Define DAO
+- Setup Annotation Processor
+
+
+
+
 
