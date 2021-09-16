@@ -12,7 +12,7 @@
 </details>
 
 <details>
-<summary><b>📄. Stargate Document API</b></summary>
+<summary><b><img src="https://msatechnosoft.in/blog/wp-content/uploads/2018/06/json.png" height="15px" /> Stargate Document API</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization">Initialization</a>
@@ -24,7 +24,7 @@
 </details>
 
 <details>
-<summary><b>📄. Stargate Rest API</b></summary>
+<summary><b><img src="https://www.openmakesoftware.com/wp-content/uploads/2017/10/rest-api-1.png" height="15px" /> Stargate Rest API</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
@@ -38,16 +38,6 @@
 </details>
 
 <details>
-<summary><b>🛠️. CQL Drivers</b></summary>
-<ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers">Intro</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#initialization-and-closing">Initialization</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Accessing CqlSession</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Object Mapper</a>
-</ol>
-</details>
-
-<details>
 <summary><b><img src="https://www.campusmvp.es/recursos/image.axd?picture=GraphQL_Logo.svg_-1.png" height="15px" /> Stargate GraphQL API</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
@@ -56,6 +46,16 @@
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-tables">CQL First DML</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns">Deploy Schema</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-indexes">Federation</a>
+</details>
+
+<details>
+<summary><b><img src="https://cdn.icon-icons.com/icons2/2699/PNG/512/apache_cassandra_logo_icon_170572.png" height="15px" /> CQL Drivers</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers">Intro</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#initialization-and-closing">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Accessing CqlSession</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Object Mapper</a>
+</ol>
 </details>
 
 **🛠️. [Devops API](https://github.com/datastax/astra-sdk-java/wiki/Devops-API)**
