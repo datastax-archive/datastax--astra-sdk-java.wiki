@@ -7,8 +7,9 @@ _Reference documentation of the drivers_
 
 - Parameters 
 
-(A) for Stargate (user, password, contactPoint, local datacenter, keyspace, fallback settings)
-<B) for Astra (clientId, clientSecret, token, dbId, dbRegions)
+(A) for Stargate (`user, password, contactPoint, local datacenter, keyspace, fallback settings`)
+
+(B) for Astra (`clientId, clientSecret, token, dbId, dbRegions`)
 
 - Disabling CQL (using only stateless APIS)
 
