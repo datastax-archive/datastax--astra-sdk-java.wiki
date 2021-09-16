@@ -25,14 +25,16 @@
 
 <details>
 <summary><b>📄. Stargate Rest API</b></summary>
+<ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Keyspaces</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-tables">Tables</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns">Columns]</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns">Columns</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-indexes">Indexes</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-user-defined-types">User Defined Type</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-data">Data]</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-data">Data</a>
+</ol>
 </details>
 
 <details>
@@ -45,13 +47,16 @@
 </ol>
 </details>
 
-**🌸. [Stargate GraphQL API](#)**
-<img src="https://www.campusmvp.es/recursos/image.axd?picture=GraphQL_Logo.svg_-1.png" height="50px" />
-- [Initialization](#)
-- [CQL First Schema](#)
-- [CQL First Data](#)
-- [Deploy Schema](#)
-- [Federation](#)
+<details>
+<summary><b><img src="https://www.campusmvp.es/recursos/image.axd?picture=GraphQL_Logo.svg_-1.png" height="15px" /> Stargate GraphQL API</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">CQL First DDL</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-tables">CQL First DML</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns">Deploy Schema</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-indexes">Federation</a>
+</details>
 
 **🛠️. [Devops API](https://github.com/datastax/astra-sdk-java/wiki/Devops-API)**
 - [Initialization](#)
