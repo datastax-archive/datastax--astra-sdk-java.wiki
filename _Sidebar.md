@@ -1,7 +1,5 @@
 <details>
-<summary><b>
-🏠 Home</b>
-</summary>
+<summary><b>🏠. Home</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki#overview">Overview</a>
@@ -14,21 +12,19 @@
 </details>
 
 <details>
-<summary><b>
-📄 Stargate Document API</b>
-</summary>
+<summary><b>📄. Stargate Document API</b></summary>
+<ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization">Initialization</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces">Namespaces</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections">Collections</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-documents">Documents</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#document-repository">DocumentRepository</a>
+</ol>
 </details>
 
 <details>
-<summary><b>
-📄 Stargate Rest API</b>
-</summary>
+<summary><b>📄. Stargate Rest API</b></summary>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Keyspaces</a>
@@ -39,12 +35,18 @@
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-data">Data]</a>
 </details>
 
-**🛢️. [CQL Drivers](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)**
-- [Initialization](#)
-- [Usage](#)
-- [Disable](#)
+<details>
+<summary><b>🛠️. CQL Drivers</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers">Intro</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#initialization-and-closing">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Accessing CqlSession</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Object Mapper</a>
+</ol>
+</details>
 
 **🌸. [Stargate GraphQL API](#)**
+<img src="https://www.campusmvp.es/recursos/image.axd?picture=GraphQL_Logo.svg_-1.png" height="50px" />
 - [Initialization](#)
 - [CQL First Schema](#)
 - [CQL First Data](#)
