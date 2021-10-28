@@ -29,9 +29,44 @@ mvn -version
 curl --help
 ```
 
-## Setup your project
+## I - Start Stargate
 
-✅ **Step 1a:** Create the project `sdk-quickstart-stargate` with the following command
+> The element below have been extracted from [Stargate documentation](https://stargate.io/docs/stargate/1.0/quickstart/quick_start-rest.html
+)
+
+Stargate is a data gateway deployed between client applications and a database. In this QuickStart, you’ll be up and running on your local machine with the REST API plugin that exposes CRUD access to data stored in Cassandra tables. This image contains the Cassandra Query Language (CQL), REST, Document, GraphQL APIs, and GraphQL Playground, along with an Apache Cassandra™ 3.11 backend.
+
+✅ **Step 1a:** Pull the docker image
+
+```bash
+docker pull stargateio/stargate-3_11:v1.0.39
+```
+
+Start the Stargate container in developer mode. Developer mode removes the need to set up a separate Cassandra instance and is meant for development and testing only.
+
+✅ **Step 1b:** Start stargate in *development* mode.
+
+```bash
+docker run --name stargate \
+  -p 8080:8080 \
+  -p 8081:8081 \
+  -p 8082:8082 \
+  -p 127.0.0.1:9042:9042 \
+  -d \
+  -e CLUSTER_NAME=stargate \
+  -e CLUSTER_VERSION=3.11 \
+  -e DEVELOPER_MODE=true \
+  stargateio/stargate-3_11:v1.0.39
+```
+
+After 30 seconds you should be able to access
+- [The health URL](http://localhost:8082/health)
+- [The Swagger UI ou Open Api specification](http://localhost:8082/swagger-ui/#/)
+- [The graphql Playground](http://localhost:8080/playground)
+
+## II - Setup your project
+
+✅ **Step 2a:** Create the project `sdk-quickstart-stargate` with the following command
 
 ```bash
 mvn archetype:generate \
@@ -44,7 +79,7 @@ mvn archetype:generate \
   -DinteractiveMode=false
 ```
 
-✅ **Step 1b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML code below
+✅ **Step 2b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML code below
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -70,9 +105,9 @@ mvn archetype:generate \
 </project>
 ```
 
-✅ **Step 1c:** Delete the folder `src/test/java`, we will experiment with main classes.
+✅ **Step 2c:** Delete the folder `src/test/java`, we will experiment with main classes.
 
-✅ **Step 1d:** Open `App.java` and initialize the Stargate client with the following:
+✅ **Step 2d:** Open `App.java` and initialize the Stargate client with the following:
 
 ```java
 public static void main(String[] args) {
