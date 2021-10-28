@@ -1,14 +1,36 @@
 
-This tutorial will guide through the usage of any Api available in Stargate using the SDKs
+This tutorial will guide through the steps to start with the SDK using with Stargate. You can access to the full project at this [URL](#)
 
-Download the project [here](#)
+## Prerequisites
 
-# Prerequisites
-- java 8+
-- maven
+- **📦 Docker** : Use the [reference documentation](https://www.docker.com/products/docker-desktop) to install **Docker Desktop** in your environment and validate your installation with:
 
+```bash
+docker -v
+docker run hello-world
+```
 
-# Setup your project
+- **📦 JDK 8+** : Use the [reference documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/install/install_overview.html) to install a **Java Development Kit** in your environment and validate your installation with:
+
+```bash
+java --version
+```
+
+- **📦 Apache Maven** : Use the [reference documentation](https://maven.apache.org/install.html) to install a **Apache Maven** in your environment and validate your installation with:
+
+```bash
+mvn -version
+```
+
+- **📦 Curl**: The tool is probably installed already, if not check [this article](https://help.ubidots.com/en/articles/2165289-learn-how-to-install-run-curl-on-windows-macosx-linux) for help, validate your installation with:
+
+```bash
+curl --help
+```
+
+## Setup your project
+
+✅ **1a. Create the project**
 
 ```bash
 mvn archetype:generate \
@@ -19,12 +41,11 @@ mvn archetype:generate \
   -DartifactId=sdk-quickstart-stargate \
   -Dversion=1.0.0-SNAPSHOT \
   -DinteractiveMode=false
-
 ```
 
-- Import in your favourite IDE
+✅ **1b. Import the project favourite IDE (IntelliJ, Eclipse, netBean, VSCode...)** and replace the `pom.xml` with the XML code below
 
-- update `pom.xml`
+- *Latest version* [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/)
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -49,3 +70,5 @@ mvn archetype:generate \
   </dependencies>
 </project>
 ```
+
+✅ **1c. Delete `src/test/java`, we will experiment with main classes. 
