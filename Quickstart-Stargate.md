@@ -31,7 +31,7 @@ curl --help
 
 ## Setup your project
 
-✅ **Step 1a: ** Create the project `sdk-quickstart-stargate` with the following command
+✅ **Step 1a:** Create the project `sdk-quickstart-stargate` with the following command
 
 ```bash
 mvn archetype:generate \
@@ -44,7 +44,7 @@ mvn archetype:generate \
   -DinteractiveMode=false
 ```
 
-✅ **Step 1b: ** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML code below
+✅ **Step 1b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML code below
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -70,13 +70,13 @@ mvn archetype:generate \
 </project>
 ```
 
-✅ **Step 1c:** Delete the foler `src/test/java`, we will experiment with main classes.
+✅ **Step 1c:** Delete the folder `src/test/java`, we will experiment with main classes.
 
-✅ **Step 1d:** Open `App.java` and intialize the stargate client with the following:
+✅ **Step 1d:** Open `App.java` and initialize the Stargate client with the following:
 
 ```java
 public static void main(String[] args) {
- System.out.println("Hello World!");
+
  StargateClient stargateClient = StargateClient.builder()
   // required parameters to enable the Cql Api
   .withCqlContactPoints("localhost:9042")
@@ -86,12 +86,12 @@ public static void main(String[] args) {
   .withApiNode(new StargateNodeConfig("127.0.0.1"))
   .build();
             
-    // Check we are good
-    System.out.println("datacenter=" + stargateClient.getCurrentDatacenter());
-    System.out.println("Cql present=" + stargateClient.cqlSession().isPresent());
-    System.out.println("Cql Version= " + stargateClient
-        .cqlSession().get()
-        .execute("SELECT cql_version from system.local")
-        .one().getString("cql_version"));
-    }
+ // Check we are good
+ System.out.println("datacenter=" + stargateClient.getCurrentDatacenter());
+ System.out.println("Cql present=" + stargateClient.cqlSession().isPresent());
+ System.out.println("Cql Version= " + stargateClient
+   .cqlSession().get()
+   .execute("SELECT cql_version from system.local")
+   .one().getString("cql_version"));
+}
 ```
