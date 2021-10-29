@@ -1,10 +1,18 @@
-This tutorial will guide through the steps to start with the SDK using with Stargate. 
+This tutorial will guide through the steps to start coding with the java Stargate SDK. The purpose of the library is to ease the usage of the 5 apis exposed by the [Stargate.io](Stargate.io): *Cql, Rest, Document, GraphQL and gRPC*. You can access to the code of the project [here](#)
 
-You can access to the full project at this [URL](#)
+## Table of content
 
-## Prerequisites
+1. [Prerequisites](#Prerequisites)
+2. [Start Stargate](#2-create-astra-token)
+3. [Setup your project](#3-launch-gitpod)
+4. [Configuration](#4-know-your-gitpod)
+5. [Create the schema](#4-know-your-gitpod)
+6. [CRUD Operations](#4-know-your-gitpod)
+7. [Object Mapping](#4-know-your-gitpod)
 
-**📦 Docker** : Use the [reference documentation](https://www.docker.com/products/docker-desktop) to install **Docker Desktop** in your environment and validate your installation with:
+## 1. Prerequisites
+
+**📦 1a Docker** : Use the [reference documentation](https://www.docker.com/products/docker-desktop) to install **Docker Desktop** in your environment and validate your installation with:
 
 ```bash
 docker -v
@@ -29,7 +37,7 @@ mvn -version
 curl --help
 ```
 
-## I - Start Stargate
+## 2. Start Stargate
 
 > The element below have been extracted from [Stargate documentation](https://stargate.io/docs/stargate/1.0/quickstart/quick_start-rest.html
 )
@@ -64,9 +72,9 @@ After 30 seconds you should be able to access
 - [The Swagger UI ou Open Api specification](http://localhost:8082/swagger-ui/#/)
 - [The graphql Playground](http://localhost:8080/playground)
 
-## II - Setup your project
+## 3. Setup your project
 
-✅ **Step 2a:** Create the project `sdk-quickstart-stargate` with the following command
+✅ **Step 3a:** Create the project `sdk-quickstart-stargate` with the following command
 
 ```bash
 mvn archetype:generate \
@@ -79,7 +87,7 @@ mvn archetype:generate \
   -DinteractiveMode=false
 ```
 
-✅ **Step 2b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML code below
+✅ **Step 3b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML code below
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -105,28 +113,30 @@ mvn archetype:generate \
 </project>
 ```
 
-✅ **Step 2c:** Delete the folder `src/test/java`, we will experiment with main classes.
+✅ **Step 3c:** Delete the folder `src/test/java`, we will experiment with main classes.
 
-✅ **Step 2d:** Open `App.java` and initialize the Stargate client with the following:
+
+
+## 4. [Configuration]
+
+✅ **Step 4a:** Open `App.java` and initialize the Stargate client with the following
 
 ```java
 public static void main(String[] args) {
+  StargateClient stargateClient = configureStargateClient();
+}
 
- StargateClient stargateClient = StargateClient.builder()
-  // required parameters to enable the Cql Api
-  .withCqlContactPoints("localhost:9042")
-  .withLocalDatacenter("datacenter1")
-  .withAuthCredentials("cassandra", "cassandra")
-  // required parameters to enable  Http Apis (rest,doc,graphql)
-  .withApiNode(new StargateNodeConfig("127.0.0.1"))
-  .build();
-            
- // Check we are good
- System.out.println("datacenter=" + stargateClient.getCurrentDatacenter());
- System.out.println("Cql present=" + stargateClient.cqlSession().isPresent());
- System.out.println("Cql Version= " + stargateClient
-   .cqlSession().get()
-   .execute("SELECT cql_version from system.local")
-   .one().getString("cql_version"));
+public static StargateClient configureStargateClient() {
+  return StargateClient.builder()
+                .withCqlContactPoints("localhost:9042")
+                .withLocalDatacenter("datacenter1")
+                .withAuthCredentials("cassandra", "cassandra")
+                .withApiNode(new StargateNodeConfig("127.0.0.1"))
+                .build();
 }
 ```
+
+5. Create the schema
+6. CRUD Operations
+7. Object Mapping
+
