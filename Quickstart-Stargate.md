@@ -12,7 +12,7 @@ This tutorial will guide through the steps to start coding with the java Stargat
 ## 1. Prerequisites
 
 **📦 Docker**
-- Use the [reference documentation](https://www.docker.com/products/docker-desktop) to install **Docker Desktop** in your environment and 
+- Use the [reference documentation](https://www.docker.com/products/docker-desktop) to install **Docker Desktop**
 - Validate your installation with
 
 ```bash
@@ -21,7 +21,7 @@ docker run hello-world
 ```
 
 **📦 Java Development Kit (JDK) 8+**
-- Use the [reference documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/install/install_overview.html) to install a **Java Development Kit** in your environment
+- Use the [reference documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/install/install_overview.html) to install a **Java Development Kit**
 - Validate your installation with
 
 ```bash
@@ -29,7 +29,7 @@ java --version
 ```
 
 **📦 Apache Maven**
-- Use the [reference documentation](https://maven.apache.org/install.html) to install a **Apache Maven** in your environment
+- Use the [reference documentation](https://maven.apache.org/install.html) to install **Apache Maven**
 - Validate your installation with
 
 ```bash
@@ -49,21 +49,22 @@ curl --help
 > The element below have been extracted from [Stargate documentation](https://stargate.io/docs/stargate/1.0/quickstart/quick_start-rest.html
 )
 
-Stargate is a data gateway deployed between client applications and a database. In this QuickStart, you’ll be up and running on your local machine with the REST API plugin that exposes CRUD access to data stored in Cassandra tables. This image contains the Cassandra Query Language (CQL), REST, Document, GraphQL APIs, and GraphQL Playground, along with an Apache Cassandra™ 3.11 backend.
-
 ✅ **Step 2a:** Pull the docker image
 
-Download latest distribution of the stargate image 
+Download Stargate docker image : 
 ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/stargateio/stargate-3_11/v1.0.40)
-
 
 ```bash
 docker pull stargateio/stargate-3_11:v1.0.39
 ```
 
-✅ **Step 2b:** Start stargate in *development* mode.
+✅ **Step 2b:** Start stargate container in *development* mode. All apis are enabled, here is the port list:
+- `8080` is the graphql port
+- `8081` is the authentication port
+- `8082` is the rest port
+- `8090` is the grpc port
 
-Start the Stargate container in developer mode. The Developer mode removes the need to set up a separate Cassandra instance and is meant for development and testing.
+With Development mode Stargate also the role of a data node, you do not need an extra Cassandra container.
 
 ```bash
 docker run --name stargate \
@@ -79,10 +80,10 @@ docker run --name stargate \
   stargateio/stargate-3_11:v1.0.39
 ```
 
-After 30 seconds you should be able to access
-- [The health URL](http://localhost:8082/health)
-- [The Swagger UI ou Open Api specification](http://localhost:8082/swagger-ui/#/)
-- [The graphql Playground](http://localhost:8080/playground)
+After 30 seconds you should be able to following URLs:
+- [URL for health: http://localhost:8082/health](http://localhost:8082/health)
+- [URL for Open Api specification: http://localhost:8082/swagger-ui/#/](http://localhost:8082/swagger-ui/#/)
+- [URL for graphql Playground: http://localhost:8080/playground](http://localhost:8080/playground)
 
 ## 3. Setup your project
 
@@ -99,9 +100,9 @@ mvn archetype:generate \
   -DinteractiveMode=false
 ```
 
-✅ **Step 3b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML code below.
+✅ **Step 3b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML below.
 
-Latest Stargate version : [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/)
+Latest Stargate SDK version on : [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/)
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -127,7 +128,7 @@ Latest Stargate version : [![Maven Central](https://maven-badges.herokuapp.com/m
 </project>
 ```
 
-✅ **Step 3c:** Delete the folder `src/test/java`, we will experiment with main classes.
+✅ **Step 3c:** Delete folder `src/test/java`, we will experiment with a main class.
 
 ## 4. Configuration
 
@@ -135,7 +136,7 @@ Latest Stargate version : [![Maven Central](https://maven-badges.herokuapp.com/m
 
 `StargateClient` is the only class you will have to work with, you should then leverage on the fluent api. 
 
-Rename `App.java` to `QuickstartStaragate.java` and update the class accordingly.
+Rename `App.java` to `QuickstartStargate.java` and update the class accordingly.
 
 ```java
 public static void main(String[] args) {
@@ -155,11 +156,15 @@ public static StargateClient configureStargateClient() {
 
 ℹ️ **Informations**
 
-* As `CqlSession` is stateful you need to close it at the application shutdown. It is the same with `StargateClient` if you enable the cql api, as such the class is `Autocloseable`. There are MANY way to initialize the component presented as in the reference documentation [here](), for the quickstart we go the simplest yet using all the apis.
-* **Cql API:** will need contact points, localdatacenter and credentials. But if you are using the contact points no need to specified them.
-* **Others Api** will need an host name, the port numbers and credentials. But if you are using the default ports no need to specified them.
+* Based on parameters provided in the builder, the 5 apis *(cql,rest,doc,graphQL,grpc)* will be enabled of not.
 
-Now execute the main class.
+* As `CqlSession` is stateful you need to close it at the application shutdown. `StargateClient` is no different, if you enable Cql api, you need to close it at the application shutdown. To cope with this constraint the class is `Autocloseable`.
+
+* **Cql:** needs `contact-points`, `localdatacenter` and `credentials`. If not provided the default values for contact points is `localhost:9042`
+
+* **Https Api** need the `hostname`, `port numbers` and `credentials`. But if you are using the default ports no need to specified them.
+
+✅ **Step 4b:** Execute the main class `QuickstartStargate.java`
 
 **👁️ Expected output**
 ```bash
@@ -173,9 +178,7 @@ INFO com.datastax.stargate.sdk.grpc.ApiGrpcClient . : + API Grpc     :[ENABLED
 INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
 ```
 
-✅ **Step 4b:** Check apis are available
-
-Import a few utilities methods with minimal code to test that the api is available.
+✅ **Step 4c:** Check you can invoke each Api. Add the following utilities methods in `QuickStartStargate.java`
 
 ```java
 public static void testCqlApi(StargateClient stargateClient) {
@@ -212,7 +215,7 @@ public static void testGrpcApi(StargateClient stargateClient) {
 }
 ```
 
-Then update the `main` method accordingly:
+✅ **Step 4d:** Update the `main` method accordingly:
 
 ```java
 public static void main(String[] args) {
@@ -226,7 +229,7 @@ public static void main(String[] args) {
 }
 ```
 
-Run the test
+✅ **Step 4e:** Execute the main class `QuickstartStargate.java` again
 
 **👁️ Expected output**
 ```bash
@@ -245,7 +248,8 @@ Cql Version (grpc)  : 3.4.4
 INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
 ```
 
-With this you are set to navigate to explore about one Api or another.
+**Congratulations:** you are ready to explore each Api leveraging the fluent api.
+
 - [API Cql](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)
 - [API Rest](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)
 - [API Document](https://github.com/datastax/astra-sdk-java/wiki/Document-API)
