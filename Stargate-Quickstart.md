@@ -115,45 +115,57 @@ mvn archetype:generate \
 
 ✅ **Step 3c:** Delete the folder `src/test/java`, we will experiment with main classes.
 
-
-
 ## 4. [Configuration]
 
 ✅ **Step 4a:** Open `App.java` and initialize the Stargate client
 
-The following code will initialize the 5 Apis
+The following code will initialize the 5 Apis. Note that the `StargateClient` is the only class you will have to work with, then you should leverage on the fluent api. As `CqlSession` is stateful you need to close it at the application shutdown. It is the same with `StargateClient` if you enable the cql api, as such the class is `Autocloseable`. There are MANY way to initialize the component presented as in the reference documentation [here](), for the quickstart we go the simplest yet using all the apis.
 
 ```java
 public static void main(String[] args) {
-  try (StargateClient stargateClient = configureStargateClientMini()) {
+  try (StargateClient stargateClient = configureStargateClient()) {
   }
 }
-
-/**
-     *  
-     * @return
-     */
-    public static StargateClient configureStargateClientMini() {
-        return StargateClient.builder()
-                // CqlSession needs 3 parameters: contact point, datacenter name and credentials
-                .withLocalDatacenter("datacenter1")
-                .withAuthCredentials("cassandra", "cassandra")
-                .build();
-    }
-
 public static StargateClient configureStargateClient() {
   return StargateClient.builder()
-                       .withCqlContactPoints("localhost:9042")
-                       .withLocalDatacenter("datacenter1")
-                       .withAuthCredentials("cassandra", "cassandra")
-                       .withApiNode(new StargateNodeConfig("127.0.0.1"))
-                       .build();
+    .withCqlContactPoints("localhost:9042")
+    .withLocalDatacenter("datacenter1")
+    .withAuthCredentials("cassandra", "cassandra")
+    .withApiNode(new StargateNodeConfig("127.0.0.1"))
+    .build();
 }
 ```
 
-* CqlAPI: will need contact points, localdatacenter and credentials. But if you are using the contact points no need to specified them.
+* **Cql API:** will need contact points, localdatacenter and credentials. But if you are using the contact points no need to specified them.
+* **Others Api** will need an host name, the port numbers and credentials. But if you are using the default ports no need to specified them.
 
-* Others Api will need an host name, the port numbers and credentials. But if you are using the default ports no need to specified them.
+Now execute the main class.
+
+**👁️ Expected output**
+```bash
+INFO com.datastax.stargate.sdk.StargateClient       : Initializing [StargateClient]
+INFO com.datastax.stargate.sdk.StargateClient       : + Stargate nodes #[1] in [datacenter1]
+INFO com.datastax.stargate.sdk.StargateClient       : + CqlSession   :[ENABLED]
+INFO com.datastax.stargate.sdk.rest.ApiDataClient   : + API Data     :[ENABLED]
+INFO com.datastax.stargate.sdk.doc.ApiDocumentClient: + API Document :[ENABLED]
+INFO com.datastax.stargate.sdk.gql.ApiGraphQLClient : + API GraphQL  :[ENABLED]
+INFO com.datastax.stargate.sdk.grpc.ApiGrpcClient . : + API Grpc     :[ENABLED]
+INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
+```
+
+✅ **Step 4b:** Checking that the apis are available
+
+Import a few utilities methods with minimal code to test that the api is available.
+
+```java
+public static void testCqlApi(StargateClient stargateClient) {
+  CqlSession cqlSession = stargateClient.cqlSession().get();
+  System.out.println("Cql Version= " + cqlSession
+     .execute("SELECT cql_version from system.local")
+     .one().getString("cql_version"));
+}
+```
+
 
 
 5. Create the schema
