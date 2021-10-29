@@ -119,22 +119,42 @@ mvn archetype:generate \
 
 ## 4. [Configuration]
 
-✅ **Step 4a:** Open `App.java` and initialize the Stargate client with the following
+✅ **Step 4a:** Open `App.java` and initialize the Stargate client
+
+The following code will initialize the 5 Apis
 
 ```java
 public static void main(String[] args) {
-  StargateClient stargateClient = configureStargateClient();
+  try (StargateClient stargateClient = configureStargateClientMini()) {
+  }
 }
+
+/**
+     *  
+     * @return
+     */
+    public static StargateClient configureStargateClientMini() {
+        return StargateClient.builder()
+                // CqlSession needs 3 parameters: contact point, datacenter name and credentials
+                .withLocalDatacenter("datacenter1")
+                .withAuthCredentials("cassandra", "cassandra")
+                .build();
+    }
 
 public static StargateClient configureStargateClient() {
   return StargateClient.builder()
-                .withCqlContactPoints("localhost:9042")
-                .withLocalDatacenter("datacenter1")
-                .withAuthCredentials("cassandra", "cassandra")
-                .withApiNode(new StargateNodeConfig("127.0.0.1"))
-                .build();
+                       .withCqlContactPoints("localhost:9042")
+                       .withLocalDatacenter("datacenter1")
+                       .withAuthCredentials("cassandra", "cassandra")
+                       .withApiNode(new StargateNodeConfig("127.0.0.1"))
+                       .build();
 }
 ```
+
+* CqlAPI: will need contact points, localdatacenter and credentials. But if you are using the contact points no need to specified them.
+
+* Others Api will need an host name, the port numbers and credentials. But if you are using the default ports no need to specified them.
+
 
 5. Create the schema
 6. CRUD Operations
