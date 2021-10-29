@@ -1,34 +1,44 @@
-This tutorial will guide through the steps to start coding with the java Stargate SDK. The purpose of the library is to ease the usage of the 5 apis exposed by the [Stargate.io](Stargate.io): *Cql, Rest, Document, GraphQL and gRPC*. You can access to the code of the project [here](#)
+This tutorial will guide through the steps to start coding with the java Stargate SDK. Stargate will be started in Docker. The code is a standalone java class, the project is available [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-stargate)
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-stargate.png?raw/true" />
 
 ## Table of content
 
-1. [Prerequisites](#Prerequisites)
-2. [Start Stargate](#2-create-astra-token)
-3. [Setup your project](#3-launch-gitpod)
-4. [Configuration](#4-know-your-gitpod)
+1. [Prerequisites](#1-prerequisites)
+2. [Start Stargate](#2-start-stargate)
+3. [Setup your project](#3-setup-your-project)
+4. [Configuration](#4-configuration)
 
 ## 1. Prerequisites
 
-**📦 1a Docker** : Use the [reference documentation](https://www.docker.com/products/docker-desktop) to install **Docker Desktop** in your environment and validate your installation with:
+**📦 Docker**
+- Use the [reference documentation](https://www.docker.com/products/docker-desktop) to install **Docker Desktop** in your environment and 
+- Validate your installation with
 
 ```bash
 docker -v
 docker run hello-world
 ```
 
-**📦 JDK 8+** : Use the [reference documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/install/install_overview.html) to install a **Java Development Kit** in your environment and validate your installation with:
+**📦 Java Development Kit (JDK) 8+**
+- Use the [reference documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/install/install_overview.html) to install a **Java Development Kit** in your environment
+- Validate your installation with
 
 ```bash
 java --version
 ```
 
-**📦 Apache Maven** : Use the [reference documentation](https://maven.apache.org/install.html) to install a **Apache Maven** in your environment and validate your installation with:
+**📦 Apache Maven**
+- Use the [reference documentation](https://maven.apache.org/install.html) to install a **Apache Maven** in your environment
+- Validate your installation with
 
 ```bash
 mvn -version
 ```
 
-**📦 Curl**: The tool is probably installed already, if not check [this article](https://help.ubidots.com/en/articles/2165289-learn-how-to-install-run-curl-on-windows-macosx-linux) for help, validate your installation with:
+**📦 Curl**
+- The tool is probably installed already, if not check [this article](https://help.ubidots.com/en/articles/2165289-learn-how-to-install-run-curl-on-windows-macosx-linux) for help, 
+- Validate your installation with
 
 ```bash
 curl --help
@@ -41,21 +51,26 @@ curl --help
 
 Stargate is a data gateway deployed between client applications and a database. In this QuickStart, you’ll be up and running on your local machine with the REST API plugin that exposes CRUD access to data stored in Cassandra tables. This image contains the Cassandra Query Language (CQL), REST, Document, GraphQL APIs, and GraphQL Playground, along with an Apache Cassandra™ 3.11 backend.
 
-✅ **Step 1a:** Pull the docker image
+✅ **Step 2a:** Pull the docker image
+
+Download latest distribution of the stargate image 
+![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/stargateio/stargate-3_11/v1.0.40)
+
 
 ```bash
 docker pull stargateio/stargate-3_11:v1.0.39
 ```
 
-Start the Stargate container in developer mode. Developer mode removes the need to set up a separate Cassandra instance and is meant for development and testing only.
+✅ **Step 2b:** Start stargate in *development* mode.
 
-✅ **Step 1b:** Start stargate in *development* mode.
+Start the Stargate container in developer mode. The Developer mode removes the need to set up a separate Cassandra instance and is meant for development and testing.
 
 ```bash
 docker run --name stargate \
   -p 8080:8080 \
   -p 8081:8081 \
   -p 8082:8082 \
+  -p 8090:8090 \
   -p 127.0.0.1:9042:9042 \
   -d \
   -e CLUSTER_NAME=stargate \
@@ -71,7 +86,7 @@ After 30 seconds you should be able to access
 
 ## 3. Setup your project
 
-✅ **Step 3a:** Create the project `sdk-quickstart-stargate` with the following command
+✅ **Step 3a:** Create the project `sdk-quickstart-stargate` with a maven archetype:
 
 ```bash
 mvn archetype:generate \
@@ -84,7 +99,9 @@ mvn archetype:generate \
   -DinteractiveMode=false
 ```
 
-✅ **Step 3b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML code below
+✅ **Step 3b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML code below.
+
+Latest Stargate version : [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/)
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -114,15 +131,16 @@ mvn archetype:generate \
 
 ## 4. Configuration
 
-✅ **Step 4a:** Initialize the Stargate client
+✅ **Step 4a:** Initialize Stargate client
 
-The following code will initialize the 5 Apis. Note that the `StargateClient` is the only class you will have to work with, then you should leverage on the fluent api. As `CqlSession` is stateful you need to close it at the application shutdown. It is the same with `StargateClient` if you enable the cql api, as such the class is `Autocloseable`. There are MANY way to initialize the component presented as in the reference documentation [here](), for the quickstart we go the simplest yet using all the apis.
+`StargateClient` is the only class you will have to work with, you should then leverage on the fluent api. 
 
-Open `App.java` and update the class accordingly.
+Rename `App.java` to `QuickstartStaragate.java` and update the class accordingly.
 
 ```java
 public static void main(String[] args) {
   try (StargateClient stargateClient = configureStargateClient()) {
+    // work with Stargate
   }
 }
 public static StargateClient configureStargateClient() {
@@ -135,6 +153,9 @@ public static StargateClient configureStargateClient() {
 }
 ```
 
+ℹ️ **Informations**
+
+* As `CqlSession` is stateful you need to close it at the application shutdown. It is the same with `StargateClient` if you enable the cql api, as such the class is `Autocloseable`. There are MANY way to initialize the component presented as in the reference documentation [here](), for the quickstart we go the simplest yet using all the apis.
 * **Cql API:** will need contact points, localdatacenter and credentials. But if you are using the contact points no need to specified them.
 * **Others Api** will need an host name, the port numbers and credentials. But if you are using the default ports no need to specified them.
 
@@ -225,9 +246,10 @@ INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
 ```
 
 With this you are set to navigate to explore about one Api or another.
-- Cql API
-- Rest API
-- Document API
-- GraphQL API
-- Grpc API
+- [API Cql](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)
+- [API Rest](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)
+- [API Document](https://github.com/datastax/astra-sdk-java/wiki/Document-API)
+- [API GraphQL](https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API)
+- [API Grpc API](https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api)
+
 
