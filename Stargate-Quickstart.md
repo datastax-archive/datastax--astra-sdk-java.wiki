@@ -6,9 +6,6 @@ This tutorial will guide through the steps to start coding with the java Stargat
 2. [Start Stargate](#2-create-astra-token)
 3. [Setup your project](#3-launch-gitpod)
 4. [Configuration](#4-know-your-gitpod)
-5. [Create the schema](#4-know-your-gitpod)
-6. [CRUD Operations](#4-know-your-gitpod)
-7. [Object Mapping](#4-know-your-gitpod)
 
 ## 1. Prerequisites
 
@@ -115,11 +112,13 @@ mvn archetype:generate \
 
 ✅ **Step 3c:** Delete the folder `src/test/java`, we will experiment with main classes.
 
-## 4. [Configuration]
+## 4. Configuration
 
-✅ **Step 4a:** Open `App.java` and initialize the Stargate client
+✅ **Step 4a:** Initialize the Stargate client
 
 The following code will initialize the 5 Apis. Note that the `StargateClient` is the only class you will have to work with, then you should leverage on the fluent api. As `CqlSession` is stateful you need to close it at the application shutdown. It is the same with `StargateClient` if you enable the cql api, as such the class is `Autocloseable`. There are MANY way to initialize the component presented as in the reference documentation [here](), for the quickstart we go the simplest yet using all the apis.
+
+Open `App.java` and update the class accordingly.
 
 ```java
 public static void main(String[] args) {
@@ -153,22 +152,82 @@ INFO com.datastax.stargate.sdk.grpc.ApiGrpcClient . : + API Grpc     :[ENABLED
 INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
 ```
 
-✅ **Step 4b:** Checking that the apis are available
+✅ **Step 4b:** Check apis are available
 
 Import a few utilities methods with minimal code to test that the api is available.
 
 ```java
 public static void testCqlApi(StargateClient stargateClient) {
   CqlSession cqlSession = stargateClient.cqlSession().get();
-  System.out.println("Cql Version= " + cqlSession
-     .execute("SELECT cql_version from system.local")
-     .one().getString("cql_version"));
+  System.out.println("Cql Version (cql)   : " + cqlSession
+    .execute("SELECT cql_version from system.local")
+    .one().getString("cql_version"));
+}
+    
+public static void testRestApi(StargateClient stargateClient) {
+  System.out.println("Keyspaces (rest)    : " + 
+    stargateClient.apiRest()
+                  .keyspaceNames()
+                  .collect(Collectors.toList()));
+}
+    
+public static void testDocumentaApi(StargateClient stargateClient) {
+  System.out.println("Namespaces (doc)    : " + 
+    stargateClient.apiDocument()
+                  .namespaceNames()
+                  .collect(Collectors.toList()));
+}
+    
+public static void testGraphQLApi(StargateClient stargateClient) {
+  System.out.println("Keyspaces (graphQL) : " + 
+    stargateClient.apiGraphQL().cqlSchema().keyspaces());
+}
+    
+public static void testGrpcApi(StargateClient stargateClient) {
+  System.out.println("Cql Version (grpc)  : " + 
+    stargateClient.apiGrpc()
+                  .execute("SELECT cql_version from system.local")
+                  .one().getString("cql_version"));
 }
 ```
 
+Then update the `main` method accordingly:
 
+```java
+public static void main(String[] args) {
+   try (StargateClient stargateClient = configureStargateClientDefault()) {
+      testCqlApi(stargateClient);
+      testRestApi(stargateClient);
+      testDocumentaApi(stargateClient);
+      testGraphQLApi(stargateClient);
+      testGrpcApi(stargateClient);
+   }
+}
+```
 
-5. Create the schema
-6. CRUD Operations
-7. Object Mapping
+Run the test
+
+**👁️ Expected output**
+```bash
+INFO com.datastax.stargate.sdk.StargateClient       : Initializing [StargateClient]
+INFO com.datastax.stargate.sdk.StargateClient       : + Stargate nodes #[1] in [datacenter1]
+INFO com.datastax.stargate.sdk.StargateClient       : + CqlSession   :[ENABLED]
+INFO com.datastax.stargate.sdk.rest.ApiDataClient   : + API Data     :[ENABLED]
+INFO com.datastax.stargate.sdk.doc.ApiDocumentClient: + API Document :[ENABLED]
+INFO com.datastax.stargate.sdk.gql.ApiGraphQLClient : + API GraphQL  :[ENABLED]
+INFO com.datastax.stargate.sdk.grpc.ApiGrpcClient . : + API Grpc     :[ENABLED]
+Cql Version (cql)   : 3.4.4
+Keyspaces (rest)    : [system_distributed, system, data_endpoint_auth, system_schema, java, stargate_system, system_auth, system_traces]
+Namespaces (doc)    : [system_distributed, system, data_endpoint_auth, system_schema, java, stargate_system, system_auth, system_traces]
+Keyspaces (graphQL) : {"data":{"keyspaces":[{"name":"system_distributed"},{"name":"system"},{"name":"data_endpoint_auth"},{"name":"system_schema"},{"name":"java"},{"name":"stargate_system"},{"name":"system_auth"},{"name":"system_traces"}]}}
+Cql Version (grpc)  : 3.4.4
+INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
+```
+
+With this you are set to navigate to explore about one Api or another.
+- Cql API
+- Rest API
+- Document API
+- GraphQL API
+- Grpc API
 
