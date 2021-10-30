@@ -1,4 +1,4 @@
-This tutorial will guide through the steps to start coding with the java Astra SDK. The code is a standalone java class, the project is available [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra). If you are interesting in local stargate you can visite the [Stargate Quickstart](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate)
+This tutorial will guide through the steps to start coding with the java Astra SDK. The code is a standalone java class, the project is available [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra). If you are interesting in local stargate you can visit the [Stargate Quickstart](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate) page.
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-astra.png?raw/true" />
 
