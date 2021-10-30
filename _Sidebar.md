@@ -1,30 +1,17 @@
-<details>
-<summary><b>🏠. Home</b></summary>
-<ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki">Intro</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki#overview">Overview</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki#installation">Installation</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki#initialising-sdk-to-work-with-astra">Working with Astra</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki#initialising-the-sdk-with-local-stargate">Working with Stargate</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki#working-with-astrarc">Settings with AstraRc</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki#working-with-environment-variables">Settings with Env. Var</a>
-</ol>
-</details>
+<b><u>Getting Started</u></b><span>
+
+- [Home](https://github.com/datastax/astra-sdk-java/wiki/)
+- [QuickStart Stargate](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate)
+- [QuickStart Astra](https://github.com/datastax/astra-sdk-java/wiki/QuickStart-Astra)
+- [QuickStart Spring](https://github.com/datastax/astra-sdk-java/wiki/QuickStart-Spring-Boot-Starter)
+- [Config Stargate](https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Stargate)
+- [Config Astra](https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Astra)
+- [Config Spring](https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Spring)
+
+<b><u>Apis Stargate</u></b><span>
 
 <details>
-<summary><b><img src="https://msatechnosoft.in/blog/wp-content/uploads/2018/06/json.png" height="15px" /> Stargate Document API</b></summary>
-<ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API">Intro</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization">Initialization</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces">Namespaces</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections">Collections</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-documents">Documents</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#document-repository">DocumentRepository</a>
-</ol>
-</details>
-
-<details>
-<summary><b><img src="https://www.openmakesoftware.com/wp-content/uploads/2017/10/rest-api-1.png" height="15px" /> Stargate Rest API</b></summary>
+<summary><b>Api Rest </b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
@@ -38,7 +25,19 @@
 </details>
 
 <details>
-<summary><b><img src="https://www.campusmvp.es/recursos/image.axd?picture=GraphQL_Logo.svg_-1.png" height="15px" /> Stargate GraphQL API</b></summary>
+<summary><b>Api Document</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API">Intro</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces">Namespaces</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections">Collections</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-documents">Documents</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#document-repository">DocumentRepository</a>
+</ol>
+</details>
+
+<details>
+<summary><b>Api GraphQL</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
@@ -49,7 +48,21 @@
 </details>
 
 <details>
-<summary><b><img src="https://cdn.icon-icons.com/icons2/2699/PNG/512/apache_cassandra_logo_icon_170572.png" height="15px" /> CQL Drivers</b></summary>
+<summary><b>Api Grpc</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Keyspaces</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-tables">Tables</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns">Columns</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-indexes">Indexes</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-user-defined-types">User Defined Type</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-data">Data</a>
+</ol>
+</details>
+
+<details>
+<summary><b>Api CQL</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers">Intro</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#initialization-and-closing">Initialization</a>
@@ -58,24 +71,50 @@
 </ol>
 </details>
 
-**🛠️. [Devops API](https://github.com/datastax/astra-sdk-java/wiki/Devops-API)**
-- [Initialization](#)
-- [Databases](#)
-- [Organization](#)
-- [Users](#)
-- [Roles](#)
-- [AccessList](#)
-- [PrivateLinks](#)
+<b><u>Apis Astra</u></b><span>
 
-**🛠️. [Streaming](https://github.com/datastax/astra-sdk-java/wiki/Streaming)**
-- [Initialization](#)
-- [Devops API](#)
-- [Pulsar Client](#)
-- [Pulsar Admin](#)
+<details>
+<summary><b>Api Devops Databases</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#initialization-and-closing">Databases</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Organization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Users</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Roles</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Token</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Accesslist</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">PrivateLinks</a>
+</ol>
+</details>
 
-**🌿.  [Spring Integration](https://github.com/datastax/astra-sdk-java/wiki/Spring-Integration)**
-- [Working with Spring Boot](https://github.com/datastax/astra-sdk-java/wiki/Spring-Integration#integration-with-spring-boot)
-- [Working with Spring Data](https://github.com/datastax/astra-sdk-java/wiki/Spring-Integration#integration-with-spring-data)
+<details>
+<summary><b>Api Devops Organizations</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#initialization-and-closing">Devops Api</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Pulsar Client</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Pulsar admin</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Roles</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Token</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Accesslist</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">PrivateLinks</a>
+</ol>
+</details>
+
+<details>
+<summary><b>Api Devops Streaming</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#initialization-and-closing">Devops Api</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Pulsar Client</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Pulsar admin</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Roles</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Token</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Accesslist</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">PrivateLinks</a>
+</ol>
+</details>
+
 
 
 
