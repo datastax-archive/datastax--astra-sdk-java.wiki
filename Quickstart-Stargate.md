@@ -36,14 +36,6 @@ java --version
 mvn -version
 ```
 
-**📦 Curl**
-- The tool is probably installed already, if not check [this article](https://help.ubidots.com/en/articles/2165289-learn-how-to-install-run-curl-on-windows-macosx-linux) for help, 
-- Validate your installation with
-
-```bash
-curl --help
-```
-
 ## 2. Start Stargate
 
 > The element below have been extracted from [Stargate documentation](https://stargate.io/docs/stargate/1.0/quickstart/quick_start-rest.html
@@ -120,7 +112,7 @@ Latest Stargate SDK version on : [![Maven Central](https://maven-badges.herokuap
   </properties>
   <dependencies>
     <dependency>
-	  <groupId>com.datastax.astra</groupId>
+	  <groupId>com.datastax.stargate</groupId>
 	  <artifactId>stargate-sdk</artifactId>
 	  <version>0.2.0</version>
     </dependency>
