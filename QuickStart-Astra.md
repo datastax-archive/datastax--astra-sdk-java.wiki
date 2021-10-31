@@ -39,7 +39,11 @@ You can use your `Github`, `Google` accounts or register with an `email`. With t
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-login.png?raw=true" />
 
-#### ✅ Step 2b: **Use the following values when creating the database**
+#### ✅ Step 2b: Create a Database
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-db-1.png?raw=true" />
+
+- Use the following values when creating the database
 
 |Field| Value|
 |---|---|
@@ -47,22 +51,21 @@ You can use your `Github`, `Google` accounts or register with an `email`. With t
 |**keyspace**| `quickstart` |
 |**Cloud Provider**| *Use the one you like, click a cloud provider logo,  pick an Area in the list and finally pick a region.* |
 
-You will see your new database `pending` in the Dashboard.
-<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-db-pending.png?raw=true" />
+- ℹ️  `Create Database` button becomes enabled only when all fields are filled properly. Please use only lower cases and no space for a keyspace name.  
 
-The status will change to `Active` when the database is ready, this will only take 2-3 minutes. You will also receive an email when it is ready.
+- ℹ️  You will see your new database `pending` in the Dashboard.The status will change to `Active` when the database is ready, this will only take 2-3 minutes. You will also receive an email when it is ready.
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-db-pending.png?raw=true" />
 
 **👁️ Walkthrough**
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-db.gif?raw=true" />
 
-_No need to wait for the database to be in active mode to create a token`
+- ℹ️ No need to wait for the database to be in active mode to create a token
 
 ## 3. Create an Astra Token
 
 > The Astra token creation procedure is also described in the [reference documentation](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
-
-## 2. Create a security token
 
 #### ✅ Step 3a : Open the Organization settings panel
 
@@ -70,16 +73,23 @@ On the top left hand corner locate the panel `Current Organization` with your em
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-token-1.png?raw=true" />
 
-✅  **Step 2b:**  Copy the token value (eg `AstraCS:KDfdKeNREyWQvDpDrBqwBsUB:ec80667c....`) in your clipboard and save the CSV, this value would not be provided afterward.
+#### ✅ Step 3b: Open the token management page
+
+On the new page, select `Token Management` in the menu. Then use the `Select Roles` combo to select `Organization Administrator` role. This is the administrator of your tenant with all permissions.
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-token-2.png?raw=true" />
+
+#### ✅ Step 3c: Save the token as a CSV. The values of `clientSecret` and `token` will not be shown to you later for security reasons. Do not share those values and never commit them on github.
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-token-3.png?raw=true" />
 
 **👁️ Walkthrough**
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-token.gif?raw=true" />
 
-
 ## 4. Setup your project
 
-✅ **Step 4a:** Create the project `sdk-quickstart-astra` with a maven archetype:
+#### ✅ Step 4a: Create the project `sdk-quickstart-astra` with a maven archetype
 
 ```bash
 mvn archetype:generate \
@@ -92,28 +102,9 @@ mvn archetype:generate \
   -DinteractiveMode=false
 ```
 
-✅ **Step 4b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML below.
+#### ✅ Step 4b: Import the project favorite IDE and replace the `pom.xml` with the XML below.
 
 Latest Astra SDK version on : [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/)
-
-
-**Maven dependency in `pom.xml`**
-
-```xml
-<dependency>
-  <groupId>com.datastax.astra</groupId>
-  <artifactId>astra-sdk</artifactId>
-  <version>${SDK-version}</version>
-</dependency>
-```
-
-**Gradle dependency in `build.gradle`**
-
-```yaml
-dependencies {
-    astra_sdk 'com.datastax.astra:astra-sdk:${sdk-version}'
-}
-```
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -138,12 +129,21 @@ dependencies {
   </dependencies>
 </project>
 ```
+**Maven dependency in `pom.xml`**
 
-✅ **Step 4c:** Delete folder `src/test/java`, we will experiment with a main class.
+```xml
+<dependency>
+  <groupId>com.datastax.astra</groupId>
+  <artifactId>astra-sdk</artifactId>
+  <version>${SDK-version}</version>
+</dependency>
+```
+
+#### ✅ Step 4c: Delete folder `src/test/java`, we will experiment with a main class.
 
 ## 5. Configuration
 
-✅ **Step 5a:** Initialize Astra client
+#### ✅ Step 5a: Initialize Astra client
 
 `AstraClient` is the only class you will have to work with, you should then leverage on the fluent api. 
 
