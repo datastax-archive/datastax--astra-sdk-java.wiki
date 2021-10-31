@@ -50,13 +50,7 @@ Download Stargate docker image :
 docker pull stargateio/stargate-3_11:v1.0.39
 ```
 
-✅ **Step 2b:** Start stargate container in *development* mode. All apis are enabled, here is the port list:
-- `8080` is the graphql port
-- `8081` is the authentication port
-- `8082` is the rest port
-- `8090` is the grpc port
-
-With Development mode Stargate also the role of a data node, you do not need an extra Cassandra container.
+✅ **Step 2b:** Start stargate container in *development* mode. 
 
 ```bash
 docker run --name stargate \
@@ -71,6 +65,14 @@ docker run --name stargate \
   -e DEVELOPER_MODE=true \
   stargateio/stargate-3_11:v1.0.39
 ```
+
+With Development mode Stargate also the role of a data node, you do not need an extra Cassandra container.
+
+All apis are enabled, here is the port list:
+- `8080` is the graphql port
+- `8081` is the authentication port
+- `8082` is the rest port
+- `8090` is the grpc port
 
 After 30 seconds you should be able to following URLs:
 - [URL for health: http://localhost:8082/health](http://localhost:8082/health)
