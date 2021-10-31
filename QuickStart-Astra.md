@@ -1,6 +1,6 @@
-This tutorial will guide through the steps to start coding with the java Astra SDK. The code is a standalone java class, the project is available [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra). If you are interesting in local stargate you can visit the [Stargate Quickstart](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate) page.
+This tutorial will guide through the steps to start coding with the java Astra SDK. The code is a standalone java class, the project is available [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra).
 
-<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-astra.png?raw/true" />
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-astra.png?raw=true" />
 
 ## Table of content
 
@@ -12,7 +12,7 @@ This tutorial will guide through the steps to start coding with the java Astra S
 
 ## 1. Prerequisites
 
-**📦 Java Development Kit (JDK) 8+**
+#### 📦 Java Development Kit (JDK) 8
 - Use the [reference documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/install/install_overview.html) to install a **Java Development Kit**
 - Validate your installation with
 
@@ -20,18 +20,62 @@ This tutorial will guide through the steps to start coding with the java Astra S
 java --version
 ```
 
-**📦 Apache Maven**
+#### 📦 Apache Maven
 - Use the [reference documentation](https://maven.apache.org/install.html) to install **Apache Maven**
 - Validate your installation with
 
 ```bash
 mvn -version
 ```
+
 ## 2. Create an Astra Instance
-* [Create an Astra instance](https://docs.datastax.com/en/astra/docs/creating-your-astra-database.html)
+> The astra instance creation procedure is also described in the [reference documentation](https://docs.datastax.com/en/astra/docs/creating-your-astra-database.html)
+
+**`ASTRA DB`** is the simplest way to run Cassandra with zero operations at all - just push the button and get your cluster. No credit card required, $25.00 USD credit every month, roughly 5M writes, 30M reads, 40GB storage monthly - sufficient to run small production workloads.  
+
+#### ✅ Step 2a:Click the `sign-in` button to login or register. 
+
+You can use your `Github`, `Google` accounts or register with an `email`. With the latest make sure to chose a password with minimum 8 characters, containing upper and lowercase letters, at least one number and special character.
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-login.png?raw=true" />
+
+#### ✅ Step 2b: **Use the following values when creating the database**
+
+|Field| Value|
+|---|---|
+|**database name**| `quickstart` |
+|**keyspace**| `quickstart` |
+|**Cloud Provider**| *Use the one you like, click a cloud provider logo,  pick an Area in the list and finally pick a region.* |
+
+You will see your new database `pending` in the Dashboard.
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-db-pending.png?raw=true" />
+
+The status will change to `Active` when the database is ready, this will only take 2-3 minutes. You will also receive an email when it is ready.
+
+**👁️ Walkthrough**
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-db.gif?raw=true" />
+
+_No need to wait for the database to be in active mode to create a token`
 
 ## 3. Create an Astra Token
-* [Create an Astra token](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
+
+> The Astra token creation procedure is also described in the [reference documentation](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
+
+## 2. Create a security token
+
+#### ✅ Step 3a : Open the Organization settings panel
+
+On the top left hand corner locate the panel `Current Organization` with your email address. Use the chevron down **&#8964;** to open the menu and pick `Organizations Settings`
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-token-1.png?raw=true" />
+
+✅  **Step 2b:**  Copy the token value (eg `AstraCS:KDfdKeNREyWQvDpDrBqwBsUB:ec80667c....`) in your clipboard and save the CSV, this value would not be provided afterward.
+
+**👁️ Walkthrough**
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-token.gif?raw=true" />
+
 
 ## 4. Setup your project
 
