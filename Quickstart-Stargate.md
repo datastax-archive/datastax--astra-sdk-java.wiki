@@ -124,7 +124,7 @@ mvn archetype:generate \
 **More informations:**
 
 - We removed the Junit as we will work a main class.
-- We added the dependency to the `stargate-sdk` to get the latest version = [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/)
+- We added the latest version [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/) of dependency to the `stargate-sdk`.
 
 ```xml
 <dependency>
