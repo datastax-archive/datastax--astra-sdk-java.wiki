@@ -1,4 +1,4 @@
-This tutorial will guide through the steps to start coding with the java Stargate SDK. Stargate will be started in Docker. The code is a standalone java class, the project is available [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-stargate). If you are interesting in Astra you can visit the [Astra Quickstart](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Astra) page.
+This tutorial will guide through the steps to start coding with the java Stargate SDK. Stargate will be started in Docker. The code is a standalone java class, the project is available [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-stargate). 
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-stargate.png?raw/true" />
 
@@ -11,7 +11,7 @@ This tutorial will guide through the steps to start coding with the java Stargat
 
 ## 1. Prerequisites
 
-**📦 Docker**
+#### 📦 Docker
 - Use the [reference documentation](https://www.docker.com/products/docker-desktop) to install **Docker Desktop**
 - Validate your installation with
 
@@ -20,7 +20,7 @@ docker -v
 docker run hello-world
 ```
 
-**📦 Java Development Kit (JDK) 8+**
+#### 📦 Java Development Kit (JDK) 8+
 - Use the [reference documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/install/install_overview.html) to install a **Java Development Kit**
 - Validate your installation with
 
@@ -28,7 +28,7 @@ docker run hello-world
 java --version
 ```
 
-**📦 Apache Maven**
+#### 📦 Apache Maven
 - Use the [reference documentation](https://maven.apache.org/install.html) to install **Apache Maven**
 - Validate your installation with
 
@@ -41,7 +41,7 @@ mvn -version
 > The element below have been extracted from [Stargate documentation](https://stargate.io/docs/stargate/1.0/quickstart/quick_start-rest.html
 )
 
-✅ **Step 2a:** Pull the docker image
+#### ✅ Step 2a: Pull the docker image
 
 Download Stargate docker image : 
 ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/stargateio/stargate-3_11/v1.0.40)
@@ -50,7 +50,7 @@ Download Stargate docker image :
 docker pull stargateio/stargate-3_11:v1.0.39
 ```
 
-✅ **Step 2b:** Start stargate container in *development* mode. 
+#### ✅ Step 2b: Start stargate container in *development* mode.
 
 ```bash
 docker run --name stargate \
@@ -81,7 +81,7 @@ After 30 seconds you should be able to following URLs:
 
 ## 3. Setup your project
 
-✅ **Step 3a:** Create the project `sdk-quickstart-stargate` with a maven archetype:
+#### ✅ Step 3a: Create the project `sdk-quickstart-stargate` with a maven archetype:
 
 ```bash
 mvn archetype:generate \
@@ -94,7 +94,7 @@ mvn archetype:generate \
   -DinteractiveMode=false
 ```
 
-✅ **Step 3b:** Import the project favorite IDE, and replace the `pom.xml` with the following XML.
+#### ✅ Step 3b: Import the project favorite IDE, and replace the `pom.xml` with the following XML.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -121,7 +121,7 @@ mvn archetype:generate \
 </project>
 ```
 
-**More informations:**
+ℹ️**Informations:**
 
 - We removed the Junit as we will work a main class.
 - We added the latest version [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/) of dependency to the `stargate-sdk`.
@@ -133,11 +133,11 @@ mvn archetype:generate \
   <version>${latest-version}</version>
 </dependency>
 ```
-✅ **Step 3c:** Delete folder `src/test/java`, we will experiment with a main class.
+#### ✅ Step 3c: Delete folder `src/test/java`, we will experiment with a main class.
 
 ## 4. Configuration
 
-✅ **Step 4a:** Initialize Stargate client
+#### ✅ Step 4a: Initialize Stargate client
 
 `StargateClient` is the only class you will have to work with, you should then leverage on the fluent api. 
 
@@ -169,7 +169,7 @@ public static StargateClient configureStargateClient() {
 
 * **Https Api** need the `hostname`, `port numbers` and `credentials`. But if you are using the default ports no need to specified them.
 
-✅ **Step 4b:** Execute the main class `QuickstartStargate.java`
+#### ✅ Step 4b: Execute the main class `QuickstartStargate.java`
 
 **👁️ Expected output**
 ```bash
@@ -183,7 +183,7 @@ INFO com.datastax.stargate.sdk.grpc.ApiGrpcClient . : + API Grpc     :[ENABLED
 INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
 ```
 
-✅ **Step 4c:** Check you can invoke each Api. Add the following utilities methods in `QuickStartStargate.java`
+#### ✅ Step 4c: Check you can invoke each Api. Add the following utilities methods in `QuickStartStargate.java`
 
 ```java
 public static void testCqlApi(StargateClient stargateClient) {
@@ -220,7 +220,7 @@ public static void testGrpcApi(StargateClient stargateClient) {
 }
 ```
 
-✅ **Step 4d:** Update the `main` method accordingly:
+#### ✅ Step 4d: Update the `main` method accordingly:
 
 ```java
 public static void main(String[] args) {
@@ -234,7 +234,7 @@ public static void main(String[] args) {
 }
 ```
 
-✅ **Step 4e:** Execute the main class `QuickstartStargate.java` again
+#### ✅ Step 4e: Execute the main class `QuickstartStargate.java` again
 
 **👁️ Expected output**
 ```bash
