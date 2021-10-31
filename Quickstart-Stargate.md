@@ -94,9 +94,7 @@ mvn archetype:generate \
   -DinteractiveMode=false
 ```
 
-✅ **Step 3b:** Import the project favorite IDE *(IntelliJ, Eclipse, netBean, VSCode...*) and replace the `pom.xml` with the XML below.
-
-Latest Stargate SDK version on : [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/)
+✅ **Step 3b:** Import the project favorite IDE, and replace the `pom.xml` with the following XML.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -122,6 +120,18 @@ Latest Stargate SDK version on : [![Maven Central](https://maven-badges.herokuap
 </project>
 ```
 
+**More informations:**
+
+- We removed the Junit as we will work a main class.
+- We added the dependency to the `stargate-sdk` to get the latest version = [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/)
+
+```xml
+<dependency>
+  <groupId>com.datastax.stargate</groupId>
+  <artifactId>stargate-sdk</artifactId>
+  <version>${latest-version}</version>
+</dependency>
+```
 ✅ **Step 3c:** Delete folder `src/test/java`, we will experiment with a main class.
 
 ## 4. Configuration
