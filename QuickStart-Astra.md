@@ -256,37 +256,64 @@ Notice that now all Apis are enabled. Let us create small methods to illustrate 
 #### ✅ Step 5a: Check you can invoke each Api. Add the following utilities methods in `QuickStartAstra.java`
 
 ```java
+public static void testDevopsOrganizationApi(AstraClient astraClient) {
+  System.out.println("\n[DEVOPS/ORGANIZATION]");
+  Optional<Role> role = astraClient
+   .apiDevopsOrganizations()
+   .findRoleByName(DefaultRoles.ORGANIZATION_ADMINISTRATOR.getName());
+  System.out.println("+ Organization Administrator Role id=" + role.get().getId());
+}
+    
+public static void testDevopsStreamingApi(AstraClient astraClient) {
+   System.out.println("\n[DEVOPS/STREAMING]");
+   Map<String, List<String>> clouds = astraClient.apiDevopsStreaming().providers();
+   System.out.println("+ Available Clouds to create tenants=" + clouds);
+}
+    
+public static void testDevopsDatabaseApi(AstraClient astraClient) {
+  System.out.println("\n[DEVOPS/DATABASE]");
+  Optional<Database> db = astraClient.apiDevopsDatabases().databaseByName("quickstart").find();
+  System.out.println("+ databaseId=" + db.get().getId());
+  System.out.println("+ databaseRegion=" +db.get().getInfo().getRegion());
+  System.out.println("+ keyspace=" +db.get().getInfo().getKeyspace());
+}
+    
 public static void testCqlApi(AstraClient astraClient) {
-  CqlSession cqlSession = astraClient.cqlSession().get();
-  System.out.println("Cql Version (cql)   : " + cqlSession
+  System.out.println("\n[STARGATE/CQL]");
+  CqlSession cqlSession = astraClient.cqlSession();
+  System.out.println("+ Cql Version (cql)   : " + cqlSession
     .execute("SELECT cql_version from system.local")
     .one().getString("cql_version"));
 }
     
 public static void testRestApi(AstraClient astraClient) {
-  System.out.println("Keyspaces (rest)    : " + 
-    astraClient.apiRest()
-                  .keyspaceNames()
-                  .collect(Collectors.toList()));
+  System.out.println("\n[STARGATE/DATA]");
+  System.out.println("+ Keyspaces (rest)    : " + astraClient.apiStargateData()
+    .keyspaceNames().collect(Collectors.toList()));
 }
     
 public static void testDocumentaApi(AstraClient astraClient) {
-  System.out.println("Namespaces (doc)    : " + 
-    astraClient.apiDocument()
-                  .namespaceNames()
-                  .collect(Collectors.toList()));
+  System.out.println("\n[STARGATE/DOCUMENT]");
+  System.out.println("+ Namespaces (doc)    : " + astraClient
+     .apiStargateDocument()
+     .namespaceNames()
+     .collect(Collectors.toList()));
 }
     
 public static void testGraphQLApi(AstraClient astraClient) {
-  System.out.println("Keyspaces (graphQL) : " + 
-    astraClient.apiGraphQL().cqlSchema().keyspaces());
+   System.out.println("\n[STARGATE/GRAPHQL]");
+   System.out.println("+ Keyspaces (graphQL) : " + astraClient
+     .apiStargateGraphQL()
+     .cqlSchema()
+     .keyspaces());
 }
     
 public static void testGrpcApi(AstraClient astraClient) {
-  System.out.println("Cql Version (grpc)  : " + 
-    astraClient.apiGrpc()
-                  .execute("SELECT cql_version from system.local")
-                  .one().getString("cql_version"));
+   System.out.println("\n[STARGATE/GRPC]");
+   System.out.println("+ Cql Version (grpc)  : " + astraClient
+     .apiStargateGrpc()
+     .execute("SELECT cql_version from system.local")
+     .one().getString("cql_version"));
 }
 ```
 
@@ -294,17 +321,22 @@ public static void testGrpcApi(AstraClient astraClient) {
 
 ```java
 public static void main(String[] args) {
-   try (AstraClient astraClient = configureAstraClient()) {
-      testCqlApi(astraClient);
-      testRestApi(astraClient);
-      testDocumentaApi(astraClient);
-      testGraphQLApi(astraClient);
-      testGrpcApi(astraClient);
-   }
+  try (AstraClient astraClient = configureAtraClient()) {
+
+    // Devops
+    testDevopsStreamingApi(astraClient);
+    testDevopsOrganizationApi(astraClient);
+    testDevopsDatabaseApi(astraClient);
+    
+    // Stargate
+    testCqlApi(astraClient);
+    testRestApi(astraClient);
+    testDocumentaApi(astraClient);
+    testGraphQLApi(astraClient);
+    testGrpcApi(astraClient);
+  }
 }
 ```
-
-
 
 **Congratulations:** you are ready to explore each Api leveraging the fluent api.
 
