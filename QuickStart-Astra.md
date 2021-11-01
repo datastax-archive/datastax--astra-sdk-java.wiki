@@ -193,7 +193,7 @@ Optional<Database> db = astraClient.apiDevopsDatabases().databaseByName("quickst
 
 #### ✅ Step 5c: Update configuration for `AstraClient.builder`
 
-Please find below the core attributes to use to initialize the client (there are more describe in [Configuring AstraClient](#) but for now let us keep it straight forward.
+Please find below the core attributes to use to initialize the client (there are more describe in [Configuring AstraClient](https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Astra) but for now let us keep it straight forward.
 
 | Param Name  | DevOps API | REST and Docs API | GraphQL API | CqlSession API | Pulsar Client
 |---|---|---|---|---|---|
@@ -253,7 +253,7 @@ Notice that now all Apis are enabled. Let us create small methods to illustrate 
 
 ## 6. Test All Apis
 
-#### ✅ Step 5a: Check you can invoke each Api. Add the following utilities methods in `QuickStartAstra.java`
+#### ✅ Step 6a: Check you can invoke each Api. Add the following utilities methods in `QuickStartAstra.java`
 
 ```java
 public static void testDevopsOrganizationApi(AstraClient astraClient) {
