@@ -338,6 +338,37 @@ public static void main(String[] args) {
 }
 ```
 
+**👁️ Expected Output**
+
+```bash
+[DEVOPS/STREAMING]
++ Available Clouds to create tenants={aws=[useast2, useast1, uswest2], azure=[westus2], gcp=[useast4, europewest1]}
+
+[DEVOPS/ORGANIZATION]
++ Organization Administrator Role id=ad0566b5-2a67-49de-89e8-92258c2f2c98
+
+[DEVOPS/DATABASE]
++ databaseId=d7d49808-9f08-403b-84e5-19ae47d1da69
++ databaseRegion=eu-central-1
++ keyspace=quickstart
+
+[STARGATE/CQL]
++ Cql Version (cql)   : 3.4.5
+
+[STARGATE/DATA]
++ Keyspaces (rest)    : [data_endpoint_auth, datastax_sla, quickstart, system_traces, system_auth, system, system_schema]
+
+[STARGATE/DOCUMENT]
++ Namespaces (doc)    : [data_endpoint_auth, datastax_sla, quickstart, system_traces, system_auth, system, system_schema]
+
+[STARGATE/GRAPHQL]
+{ keyspaces { name } }
++ Keyspaces (graphQL) : {"data":{"keyspaces":[{"name":"data_endpoint_auth"},{"name":"datastax_sla"},{"name":"quickstart"},{"name":"system_traces"},{"name":"system_auth"},{"name":"system"},{"name":"system_schema"}]}}
+
+[STARGATE/GRPC]
++ Cql Version (grpc)  : 3.4.5
+```
+
 **Congratulations:** you are ready to explore each Api leveraging the fluent api.
 
 - [API Cql](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)
