@@ -1,4 +1,4 @@
-<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-sdk-logo.png?raw/true" height="80"  align="right"/>
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-sdk-logo.png?raw/true" height="70"  align="right"/>
 
 <b><u><a href="https://github.com/datastax/astra-sdk-java/wiki/">Home</a></u></b><span>
 
