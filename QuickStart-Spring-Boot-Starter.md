@@ -45,8 +45,8 @@ To create a spring boot project, the go to is Spring Initializr available here [
 
 I already defined the properties for you:
 * **groupId**=`com.datastax.tutorial`
-* **artifactId**=s`dk-quickstart-spring`
-* **dependencies**=`Spring Boot Web` and `Spring Boot Data Cassandra`
+* **artifactId**=`sdk-quickstart-spring`
+* **dependencies**=`Spring Web` and `Spring Data for Cassandra`
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/spring-initializr.png?raw=true" />
 
@@ -54,7 +54,7 @@ I already defined the properties for you:
 
 #### ✅ Step 3a. Import the application in your favorite IDE.
 
-Do not try to start the application immediately, you did not tell it how to connect to Cassandra.
+*Do not try to start the application immediately, it would fail. We did not tell how to connect to Cassandra yet.*
 
 #### ✅ Step 3b. Fix your application
 
@@ -103,7 +103,7 @@ mvn clean install spring-boot:run
 
 You should have a sample `OK` in your webpage.
 
-** ℹ️ Informations**
+**ℹ️ Informations**
 
 - We use `exclude` to avoid Spring-Data-Cassandra to try to connect to Cassandra for now.
 
@@ -113,10 +113,66 @@ You should have a sample `OK` in your webpage.
 
 ## 4. Configuration
 
+#### ✅ Step 4a. Add the starter dependency
 
+- Add the latest version [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-spring-boot-starter/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-spring-boot-starter/) of `astra-spring-boot-starter` in the project.
+
+```xml
+<dependency>
+  <groupId>com.datastax.astra</groupId>
+  <artifactId>astra-spring-boot-starter</artifactId>
+  <version>0.2.1-SNAPSHOT</version>
+</dependency>
 ```
 
+#### ✅ Step 4b. Configure the starter in `application.yaml`
+
+The purpose of a starter is to initialize the expected beans based on values in `application.yaml` (or `application.properties`), eventually with custom keys. The starter introduce a set of keys prefixed with `astra.*`.
+
+- Rename `application.properties` to `application.yaml`. This step is not mandatory but ease the configuration with hierarchical keys.
+
+- Populate `application.yaml` with the following content and replace the values with expected values (how to retrieve the values are explained in the [Quickstart Astra](https://github.com/datastax/astra-sdk-java/wiki/QuickStart-Astra)
+
+```yaml
+astra:
+  application-token: <token>
+  database-id: <your_db_id>
+  database-region: <your_db_region>
+  keyspace: <your_keyspace>
+```
+
+#### ✅ Step 4c. Change the controller
+
+- Edit the method `hello()` to display something telling the `AstraClient` is initialized
+
+```java
+  @Autowired
+  private AstraClient astraClient;
+  
+  @GetMapping("/")
+  public String hello() { 
+    return astraClient.apiDevopsOrganizations().organizationId(); 
+  }
+```
+
+- You can now restart the application
+
+```bash
+mvn clean install spring-boot:run
+```
+
+**👁️ Expected output**
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/spring-start-log-2.png?raw=true" />
+
+**ℹ️ Informations**
+
+- Note that we did not provide any secret cloud bundle (zip file) to initialize the component. It as been downloaded for us under the hood.
+
+- In your IDE, when you edit the file `application.yaml` you should have some autocompletion to edit the values.
+
 ## 5. Spring Data Cassandra
+
+
 
 ## 6. Spring Boot
 
