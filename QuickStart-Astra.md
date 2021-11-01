@@ -5,10 +5,11 @@ This tutorial will guide through the steps to start coding with the java Astra S
 ## Table of content
 
 1. [Prerequisites](#1-prerequisites)
-1. [Create your Astra Instance](#1-prerequisites)
-2. [Create a token](#2-start-stargate)
-3. [Setup your project](#3-setup-your-project)
-4. [Configuration](#4-configuration)
+2. [Create your Astra Instance](#2-create-an-astra-instance)
+3. [Create a token](#3-create-an-astra-token)
+4. [Setup your project](#4-setup-your-project)
+5. [Configuration](#5-configuration)
+6. [Test All Apis](#6-test-all-apis)
 
 ## 1. Prerequisites
 
@@ -102,9 +103,9 @@ mvn archetype:generate \
   -DinteractiveMode=false
 ```
 
-#### ✅ Step 4b: Import the project favorite IDE and replace the `pom.xml` with the XML below.
+#### ✅ Step 4b: Delete folder `src/test/java`, we will experiment with a main class.
 
-Latest Astra SDK version on : [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/)
+#### ✅ Step 4c: Import the project favorite IDE, and replace the `pom.xml` with the following XML.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -129,21 +130,15 @@ Latest Astra SDK version on : [![Maven Central](https://maven-badges.herokuapp.c
   </dependencies>
 </project>
 ```
-**Maven dependency in `pom.xml`**
 
-```xml
-<dependency>
-  <groupId>com.datastax.astra</groupId>
-  <artifactId>astra-sdk</artifactId>
-  <version>${SDK-version}</version>
-</dependency>
-```
+ℹ️**Informations:**
 
-#### ✅ Step 4c: Delete folder `src/test/java`, we will experiment with a main class.
+- We removed the Junit as we will work a main class.
+- We added the latest version [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/) of dependency to the `astra-sdk`.
 
 ## 5. Configuration
 
-#### ✅ Step 5a: Initialize Astra client
+#### ✅ Step 5a: Initializing Astra client
 
 `AstraClient` is the only class you will have to work with, you should then leverage on the fluent api. 
 
@@ -152,42 +147,113 @@ Rename `App.java` to `QuickstartAstra.java` and update the class accordingly.
 ```java
 public static void main(String[] args) {
   try (AstraClient astraClient = configureAstraClient()) {
-    // work with Stargate
+    Optional<Database> db = astraClient.apiDevopsDatabases().databaseByName("quickstart").find();
+    System.out.println("databaseId=" + db.get().getId());
+    System.out.println("databaseRegion=" +db.get().getInfo().getRegion());
+    System.out.println("keyspace=" +db.get().getInfo().getKeyspace());
   }
 }
 public static AstraClient configureAstraClient() {
   return AstraClient.builder()
+    // Provide the value of your token
+    .withToken("AstraCS:BWuMi...")
     .build();
 }
 ```
 
-ℹ️ **Informations**
+#### ✅ Step 5b: Execute the main class `QuickstartAstra.java`
 
+**👁️ Expected output**
 
-* Based on parameters provided in the builder: the 5 apis *(cql,rest,doc,graphQL,grpc)* , the devops apis and the pulsar apis will be enabled of not
+```bash
+09:31:33.124 com.datastax.astra.sdk.config.AstraClientConfig : Initializing [AstraClient]
+09:31:33.521 com.datastax.astra.sdk.AstraClient               : + API(s) Devops     [ENABLED]
+09:31:33.524 com.datastax.astra.sdk.AstraClient              : + API(s) CqlSession [DISABLED]
+09:31:33.524 com.datastax.astra.sdk.AstraClient              : + API(s) Document   [DISABLED]
+09:31:33.524 com.datastax.astra.sdk.AstraClient              : + API(s) Rest       [DISABLED]
+09:31:33.524 com.datastax.astra.sdk.AstraClient              : + API(s) gRPC       [DISABLED]
+09:31:33.524 com.datastax.astra.sdk.AstraClient              : AstraClient has been initialized.
+
+databaseId=d7d49808-9f08-403b-84e5-19ae47d1da69
+databaseRegion=eu-central-1
+keyspace=quickstart
+```
+
+ℹ️**Informations:**
+
+* Look at the output above. As we provided *ONLY* the token not all apis are available. `[DISABLED]` vs `[ENABLED]` We have used the devops databases API to retrieve some meta data of the database we created just before and want to use.
+
+```java
+Optional<Database> db = astraClient.apiDevopsDatabases().databaseByName("quickstart").find();
+```
+
+* Based on parameters provided in the builder: the 5 stargate apis *(cql,rest,doc,graphQL,grpc)* and 3 devops apis *(databases, organizations, streaming)* will be enabled or not.
 
 * As `CqlSession` is stateful you need to close it at the application shutdown. `AstraClient` is no different, if you enable Cql api, you need to close it at the application shutdown. To cope with this constraint the class is `Autocloseable`.
 
-* Overview of parameters for `AstraClient.builder`**
+#### ✅ Step 5c: Update configuration for `AstraClient.builder`
+
+Please find below the core attributes to use to initialize the client (there are more describe in [Configuring AstraClient](#) but for now let us keep it straight forward.
 
 | Param Name  | DevOps API | REST and Docs API | GraphQL API | CqlSession API | Pulsar Client
 |---|---|---|---|---|---|
 | `withToken` (part of token) | `required` | `required` | `required` | -- | `required` |
-| `withClientId` (part of token) | `optional` |  -- |  -- |`required` | -- | 
-| `withClientSecret` (part of token) | `optional` | -- |  -- |`required` | -- | 
+| `withClientId` (part of token) | `optional` |  -- |  -- |`optional` | -- | 
+| `withClientSecret` (part of token) | `optional` | -- |  -- |`optional` | -- | 
 | `withDatabaseId` | -- | `required` |  `required` | `required` | -- | 
 | `withDatabaseRegion` | -- | `required` |  `required` |`required` | -- | 
 | `withKeyspace` | -- |  -- |  -- |`optional` | -- | 
 | `withSecureConnectBundleFolder` | -- | -- |  -- | `optional` | -- | 
 
-✅ **Step 4b:** Execute the main class `QuickstartAstra.java`
+All the 3 parameters `databaseId`, `databaseRegion` and `keyspace` in your configuration. They have been displayed in **Step 5b**. 
+*(change the code below with your values).* The 3 values can all be picked from the dashboard screens on Astra UI.
+
+*DatabaseId* in main Dashboard
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-config-1.png?raw=true" />
+
+*DatabaseRegion* and *Keyspace*  in DB dashboard
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-config-2.png?raw=true" />
+
+```java
+public static AstraClient configureAtraClient() {
+  return AstraClient.builder()
+    .withToken("AstraCS:BWuM...")
+    .withDatabaseId("d7d49808-9f08-403b-84e5-19ae47d1da69")
+    .withDatabaseRegion("eu-central-1")
+    .withKeyspace("quickstart")
+    .build();
+}
+```
+
+Now if you reexecute the code, all Apis are enabled.
 
 **👁️ Expected output**
 ```bash
+com.datastax.astra.sdk.config.AstraClientConfig: Initializing [AstraClient]
+com.datastax.astra.sdk.AstraClient             : + API(s) Devops [ENABLED]
+com.datastax.astra.sdk.AstraClient             : + Using db with id [d7d49808-9f08-403b-84e5-19ae47d1da69] and region [eu-central-1]
+com.datastax.astra.sdk.AstraClient             : + Downloading bundles in: [/Users/cedricklunven/.astra]
+com.datastax.astra.sdk.AstraClient             : + Credentials used for Cql clientId/clientSecret
+com.datastax.stargate.sdk.StargateClient       : Initializing [StargateClient]
+com.datastax.stargate.sdk.StargateClient       : + Stargate nodes #[[1] in [[eu-central-1]
+com.datastax.stargate.sdk.StargateClient       : + CqlSession   :[ENABLED] with keyspace [quickstart]
+com.datastax.stargate.sdk.rest.ApiDataClient   : + API Data     :[ENABLED]
+com.datastax.stargate.sdk.doc.ApiDocumentClient: + API Document :[ENABLED]
+com.datastax.stargate.sdk.gql.ApiGraphQLClient : + API GraphQL  :[ENABLED]
+com.datastax.stargate.sdk.grpc.ApiGrpcClient   : + API Grpc     :[ENABLED]
+com.datastax.astra.sdk.AstraClient             : [AstraClient] has been initialized.
 
+databaseId=d7d49808-9f08-403b-84e5-19ae47d1da69
+databaseRegion=eu-central-1
+keyspace=quickstart
+com.datastax.stargate.sdk.StargateClient       [0;39m : Closing CqlSession.
 ```
 
-✅ **Step 4c:** Check you can invoke each Api. Add the following utilities methods in `QuickStartAstra.java`
+Notice that now all Apis are enabled. Let us create small methods to illustrate each of those.
+
+## 6. Test All Apis
+
+#### ✅ Step 5a: Check you can invoke each Api. Add the following utilities methods in `QuickStartAstra.java`
 
 ```java
 public static void testCqlApi(AstraClient astraClient) {
@@ -224,7 +290,7 @@ public static void testGrpcApi(AstraClient astraClient) {
 }
 ```
 
-✅ **Step 4d:** Update the `main` method accordingly:
+#### ✅ Step 6b: Update the `main` method accordingly:
 
 ```java
 public static void main(String[] args) {
@@ -238,12 +304,7 @@ public static void main(String[] args) {
 }
 ```
 
-✅ **Step 4e:** Execute the main class `QuickstartAstra.java` again
 
-**👁️ Expected output**
-```bash
-
-```
 
 **Congratulations:** you are ready to explore each Api leveraging the fluent api.
 
