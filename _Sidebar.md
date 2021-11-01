@@ -1,3 +1,5 @@
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-sdk-logo.png?raw/true" height="80"/>
+
 <b><u><a href="https://github.com/datastax/astra-sdk-java/wiki/">Home</a></u></b><span>
 
 <details>
@@ -21,10 +23,18 @@
 <b><u><a href="https://github.com/datastax/astra-sdk-java/wiki/">Apis Stargate</a></u></b><span>
 
 <details>
+<summary><b>Api CQL</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers">Overview</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#initialization-and-closing">Cql Session</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Object Mapper</a>
+</ol>
+</details>
+
+<details>
 <summary><b>Api Rest </b></summary>
 <ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Overview</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Keyspaces</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-tables">Tables</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns">Columns</a>
@@ -37,8 +47,7 @@
 <details>
 <summary><b>Api Document</b></summary>
 <ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API">Intro</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#apidocumentclient-initialization">Initialization</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API">Overview</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-namespaces">Namespaces</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-collections">Collections</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Document-API#working-with-documents">Documents</a>
@@ -49,37 +58,23 @@
 <details>
 <summary><b>Api GraphQL</b></summary>
 <ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">CQL First DDL</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-tables">CQL First DML</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns">Deploy Schema</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-indexes">Federation</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API">Overview</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API">Cql First Schema</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API">Cql First Data</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API">Schema First</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API">Federation</a>
 </details>
 
 <details>
 <summary><b>Api Grpc</b></summary>
 <ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Intro</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#apidataclient-initialization">Initialization</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Keyspaces</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-tables">Tables</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-columns">Columns</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-indexes">Indexes</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-user-defined-types">User Defined Type</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-data">Data</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">Overview</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">BlockingStub</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">FutureStub</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">ReactiveStub</a>
 </ol>
 </details>
 
-<details>
-<summary><b>Api CQL</b></summary>
-<ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers">Intro</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#initialization-and-closing">Initialization</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API#working-with-keyspaces">Accessing CqlSession</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Object Mapper</a>
-</ol>
-</details>
 
 <b><u><a href="https://github.com/datastax/astra-sdk-java/wiki/">Apis Astra</a></u></b><span>
 
@@ -87,7 +82,7 @@
 <summary><b>Api Devops Databases</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">Overview</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">Databases CRUD</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">Databases</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">Regions</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">Operations</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">AccessList</a>
@@ -99,7 +94,7 @@
 <summary><b>Api Devops Organizations</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations">Overview</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations">Roles/a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations">Roles</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations">Users</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations">Tokens</a>
 </ol>
@@ -118,7 +113,3 @@
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Subscriptions</a>
 </ol>
 </details>
-
-
-
-
