@@ -41,7 +41,7 @@ mvn -version
 
 ## 2. Create your project with Spring Initializr
 
-To create a spring boot project, the go to is Spring Initializr available here [start.spring.io](start.spring.io). There you define the dependencies you need and configuration values. We did the work for you, simply use this [TEMPLATE LINK](https://start.spring.io/#!type=maven-project&language=java&platformVersion=2.5.6&packaging=jar&jvmVersion=1.8&groupId=com.datastax.tutorial&artifactId=sdk-quickstart-spring&name=sdk-quickstart-spring&description=Use%20Astra%20Spring%20Boot%20Starter&packageName=com.datastax.tutorial.sdk-quickstart-spring&dependencies=web,data-cassandra)
+To create a spring boot project, the go to is Spring Initializr available here [start.spring.io](start.spring.io). There you define the dependencies you need and configuration values. We did the work for you, simply use this [TEMPLATE LINK](https://start.spring.io/#!type=maven-project&language=java&platformVersion=2.5.6&packaging=jar&jvmVersion=1.8&groupId=com.datastax.tutorial&artifactId=sdk-quickstart-spring&name=sdk-quickstart-spring&description=Use%20Astra%20Spring%20Boot%20Starter&packageName=com.datastax.tutorial&dependencies=web,data-cassandra)
 
 I already defined the properties for you:
 * **groupId**=`com.datastax.tutorial`
@@ -56,14 +56,16 @@ I already defined the properties for you:
 
 *Do not try to start the application immediately, it would fail. We did not tell how to connect to Cassandra yet.*
 
+- Rename class `SdkQuickstartSpringApplication` to `QuickStartSpring` 
+
 #### ✅ Step 3b. Fix your application
 
-With dependencies introduced by Spring Data Cassandra, Spring Boot wants to create beans to connect to Cassandra but, as of now we don't have any backend. We will fix it soon but for now let's add a couple of lines in the main class.  In order to remove  **autoconfigurations**  we use exclude clauses in the annotation `SpringBootApplication` for class `SdkQuickstartSpringApplication`.
+With dependencies introduced by Spring Data Cassandra, Spring Boot wants to create beans to connect to Cassandra but, as of now we don't have any backend. We will fix it soon but for now let's add a couple of lines in the main class.  In order to remove  **autoconfigurations**  we use exclude clauses in the annotation `SpringBootApplication` for class `QuickStartSpring`.
 
 - Edit the to match the code below
 
 ```java
-package com.datastax.tutorial.sdkquickstartspring;
+package com.datastax.tutorial;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -77,10 +79,10 @@ import org.springframework.web.bind.annotation.RestController;
   CassandraDataAutoConfiguration.class, 
   CassandraAutoConfiguration.class 
 })
-public class SdkQuickstartSpringApplication {
+public class QuickStartSpring {
 
   public static void main(String[] args) {
-    SpringApplication.run(SdkQuickstartSpringApplication.class, args);
+    SpringApplication.run(QuickStartSpring.class, args);
   }
   
   @GetMapping("/")
@@ -171,6 +173,116 @@ mvn clean install spring-boot:run
 - In your IDE, when you edit the file `application.yaml` you should have some autocompletion to edit the values.
 
 ## 5. Spring Data Cassandra
+
+As describe in the [Spring documentation](https://docs.spring.io/spring-data/cassandra/docs/current/reference/html/#cassandra.choose-style), there are multiple ways to interact with Cassandra. In this tutorial we will show you how to use all of them
+
+- `CqlTemplate` and `ReactiveCqlTemplate` are the classic Spring CQL approach and the most popular.
+
+- `CassandraTemplate` wraps a `CqlTemplate` to provide query result-to-object mapping and the use of SELECT, INSERT, UPDATE, and DELETE methods instead of writing CQL statements. This approach provides better documentation and ease of use.
+
+- **Repository Abstraction** lets you create repository declarations in your data access layer. The goal of Spring Data’s repository abstraction is to significantly reduce the amount of boilerplate code required to implement data access layers for various persistence stores.
+
+#### How to connect Spring Data Cassandra to Astra
+
+Spring Data Cassandra leverages on a `CqlSession` bean, all the time. To build the `CqlSession` there area again multiple ways described in the [documentation](https://docs.spring.io/spring-data/cassandra/docs/current/reference/html/#cassandra.connectors) from custom code to `AbstractCassandraConfiguration`. **FORGET ABOUT IT.**
+
+> ℹ️ The Astra Spring Boot Starter create the `CqlSession` bean for you using the keys previously listed as such you do not need to use configuration keys like `spring.data.cassandra` (*or very very few for special behaviour*)
+
+✅ Step 5a. Spring Data Cassandra Connectivity
+
+This one is straight forward. Remove the `exclude` in `@SpringBootApplication`
+
+```
+@SpringBootApplication
+```
+
+You can restart the application, spring data is connected to Astra.
+
+✅ Step 5b. Working with `CassandraRepository<BEAN,KEY>`
+
+- Create a bean `Todos` in the same package `com.datastax.tutorial`
+
+```java
+@Table
+public class Todos {
+ @PrimaryKey
+ @CassandraType(type = Name.UUID)
+ private UUID uid = UUID.randomUUID();
+    
+ private String title;
+    
+ private boolean completed = false;
+    
+ public Todos() {}
+    
+ public Todos(String title) { this.title = title; }
+ 
+ //_getters and setters have been omitted here
+```
+
+- Create an **interface** `TodosRepository` in the same package `com.datastax.tutorial`
+
+```java
+package com.datastax.tutorial;
+import org.springframework.data.cassandra.repository.CassandraRepository;
+
+public interface TodosRepository extends CassandraRepository<Todos, String> {}
+```
+
+- Edit the `QuickStartSpring` to add the following:
+
+```java
+  @Autowired
+  private TodosRepository todoRepository;
+    
+  @PostConstruct
+  public void insertTodos() {
+    todoRepository.save(new Todos("Create Spring Project"));
+    todoRepository.save(new Todos("Setup Astra Starter"));
+    todoRepository.save(new Todos("Setup Spring Starter"));
+  }
+    
+  @GetMapping("/todos")
+  public List<Todos> todos() {
+    return todoRepository.findAll(CassandraPageRequest.first(10)).toList();
+  }
+```
+
+- Finally tells Spring Data to create for us the tables with configuration. (not for CqlSession, only for this). In `application.yaml` add the following:
+
+```yaml
+spring:
+  data:
+    cassandra:
+      schema-action: CREATE_IF_NOT_EXISTS
+```
+
+- This is it you can restart your application and access [http://localhost:8080/todos](http://localhost:8080/todos)
+
+```json
+[
+ {
+  uid: "83d7a60d-1f24-42c5-aa16-9275f36dc312",
+  title: "Setup Spring Starter",
+  completed: false
+ },
+ {
+  uid: "95e8a502-786d-4dd2-983a-b451a12877fe",
+  title: "Setup Astra Starter",
+  completed: false
+ },
+ {
+  uid: "44da79c3-73a6-46d0-84cb-3afa2a96d99e",
+  title: "Create Spring Project",
+  completed: false
+ }
+]
+```
+
+*ℹ️ Note: Each time you restart the application you will get 3 new tasks as the primary is an generated UUID.*
+
+✅ Step 5c. Working with `CqlTemplate` and `CassandraTemplate`
+
 
 
 
