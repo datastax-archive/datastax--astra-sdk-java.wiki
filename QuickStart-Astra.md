@@ -2,7 +2,7 @@ This tutorial will guide through the steps to start coding with the java Astra S
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-astra.png?raw=true" />
 
-> code is available here 📥  https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra
+> You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra)
 
 ## Table of content
 
