@@ -1,6 +1,6 @@
 This tutorial will guide through the steps to start coding with the java Astra SDK. 
 
-> You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra)
+> ℹ️ You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra)
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-astra.png?raw=true" />
 
