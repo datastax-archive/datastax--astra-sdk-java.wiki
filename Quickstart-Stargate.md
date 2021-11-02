@@ -1,6 +1,6 @@
 This tutorial will guide through the steps to start coding with the java Stargate SDK. Stargate will be started in Docker.
 
-> ℹ️ You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-stargate)
+> ℹ️ **You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-stargate)**
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-stargate.png?raw/true" />
 
