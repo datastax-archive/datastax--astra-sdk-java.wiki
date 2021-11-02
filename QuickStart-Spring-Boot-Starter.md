@@ -177,19 +177,17 @@ mvn clean install spring-boot:run
 
 As describe in the [Spring documentation](https://docs.spring.io/spring-data/cassandra/docs/current/reference/html/#cassandra.choose-style), there are multiple ways to interact with Cassandra. In this tutorial we will show you how to use all of them
 
-- `CqlTemplate` and `ReactiveCqlTemplate` are the classic Spring CQL approach and the most popular.
-
-- `CassandraTemplate` wraps a `CqlTemplate` to provide query result-to-object mapping and the use of SELECT, INSERT, UPDATE, and DELETE methods instead of writing CQL statements. This approach provides better documentation and ease of use.
-
 - **Repository Abstraction** lets you create repository declarations in your data access layer. The goal of Spring Data’s repository abstraction is to significantly reduce the amount of boilerplate code required to implement data access layers for various persistence stores.
 
-#### How to connect Spring Data Cassandra to Astra
+- **`CassandraTemplate` wraps a `CqlTemplate`** to provide query result-to-object mapping and the use of SELECT, INSERT, UPDATE, and DELETE methods instead of writing CQL statements. This approach provides better documentation and ease of use.
+
+**ℹ️ Connecting Spring Data Cassandra to Astra**
 
 Spring Data Cassandra leverages on a `CqlSession` bean, all the time. To build the `CqlSession` there area again multiple ways described in the [documentation](https://docs.spring.io/spring-data/cassandra/docs/current/reference/html/#cassandra.connectors) from custom code to `AbstractCassandraConfiguration`. **FORGET ABOUT IT.**
 
-> ℹ️ The Astra Spring Boot Starter create the `CqlSession` bean for you using the keys previously listed as such you do not need to use configuration keys like `spring.data.cassandra` (*or very very few for special behaviour*)
+Astra Spring Boot Starter creates the `CqlSession` bean for you using the keys previously listed as such you do not need to use configuration keys like `spring.data.cassandra` (*or very very few for special behaviour*)
 
-✅ Step 5a. Spring Data Cassandra Connectivity
+#### ✅ Step 5a. Spring Data Cassandra Connectivity
 
 This one is straight forward. Remove the `exclude` in `@SpringBootApplication`
 
@@ -199,7 +197,7 @@ This one is straight forward. Remove the `exclude` in `@SpringBootApplication`
 
 You can restart the application, spring data is connected to Astra.
 
-✅ Step 5b. Working with `CassandraRepository<BEAN,KEY>`
+#### ✅ Step 5b. Working with `CassandraRepository<BEAN,KEY>`
 
 - Create a bean `Todos` in the same package `com.datastax.tutorial`
 
