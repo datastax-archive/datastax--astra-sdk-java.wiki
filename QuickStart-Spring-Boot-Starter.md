@@ -5,11 +5,10 @@ This tutorial will guide through the steps to start coding with the java Astra S
 ## Table of content
 
 1. [Prerequisites](#1-prerequisites)
-2. [Create your project with Initializr](#2-create-an-astra-instance)
-3. [Setup your project](#4-setup-your-project)
-4. [Configuration](#5-configuration)
-5. [Spring Data Integration](#6-test-all-apis)
-6. [Spring Boot Integration](#6-test-all-apis)
+2. [Create your project with Initializr](#2-create-your-project-with-spring-initializr)
+3. [Setup your project](Starter#3-setup-your-project)
+4. [Configuration](#4-configuration)
+5. [Spring Data Integration](#5-spring-data-cassandra)
 
 ## 1. Prerequisites
 
@@ -281,10 +280,20 @@ spring:
 
 *ℹ️ Note: Each time you restart the application you will get 3 new tasks as the primary is an generated UUID.*
 
-✅ Step 5c. Working with `CqlTemplate` and `CassandraTemplate`
+#### ✅ Step 5c. Working with `CqlTemplate` and `CassandraTemplate`
 
+`CassandraTemplate` is the bean initialized by Spring-Data. It embeds the `CqlTemplate` = `CqlOperations`.
 
+- Add the following to your main class
 
+```java
+@Autowired
+private CassandraTemplate cassandraTemplate;
+	
+@GetMapping("/datacenter")
+public String datacenter() {
+  return cassandraTemplate.getCqlOperations().queryForObject("SELECT data_center FROM system.local", String.class);
+}
+```
 
-## 6. Spring Boot
-
+> ℹ️ You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-spring)
