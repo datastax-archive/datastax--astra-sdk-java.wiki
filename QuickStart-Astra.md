@@ -1,6 +1,8 @@
-This tutorial will guide through the steps to start coding with the java Astra SDK. The code is a standalone java class, the project is available [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra).
+This tutorial will guide through the steps to start coding with the java Astra SDK. 
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-astra.png?raw=true" />
+
+> code is available here 📥  https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra
 
 ## Table of content
 
@@ -369,7 +371,9 @@ public static void main(String[] args) {
 + Cql Version (grpc)  : 3.4.5
 ```
 
-**Congratulations:** you are ready to explore each Api leveraging the fluent api.
+The code is available as 📥  https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra
+
+**Congratulations:** , you are ready to explore each Api leveraging the fluent api.
 
 - [API Cql](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)
 - [API Rest](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)
