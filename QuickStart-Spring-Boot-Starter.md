@@ -256,7 +256,7 @@ spring:
       schema-action: CREATE_IF_NOT_EXISTS
 ```
 
-- This is it you can restart your application and access [http://localhost:8080/todos](http://localhost:8080/todos)
+- You can restart your application and access [http://localhost:8080/todos](http://localhost:8080/todos)
 
 ```json
 [
@@ -292,8 +292,12 @@ private CassandraTemplate cassandraTemplate;
 	
 @GetMapping("/datacenter")
 public String datacenter() {
-  return cassandraTemplate.getCqlOperations().queryForObject("SELECT data_center FROM system.local", String.class);
+  return cassandraTemplate
+     .getCqlOperations()
+     .queryForObject("SELECT data_center FROM system.local", String.class);
 }
 ```
+
+- You can restart your application and access [http://localhost:8080/datacenter](http://localhost:8080/datacenter)
 
 > ℹ️ You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-spring)
