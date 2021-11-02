@@ -1,4 +1,6 @@
-This tutorial will guide through the steps to start coding with the java Astra SDK. The code is a spring boot and spring data project in order to demonstrate how the SDK can be leveraged on existing application. The code is available [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-spring).
+This tutorial will guide through the steps to start coding with the java Astra SDK. The code is a spring boot and spring data project in order to demonstrate how the SDK can be leveraged on existing application.
+
+> ℹ️ **You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-spring)**
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-spring.png?raw=true" />
 
@@ -261,19 +263,19 @@ spring:
 ```json
 [
  {
-  uid: "83d7a60d-1f24-42c5-aa16-9275f36dc312",
-  title: "Setup Spring Starter",
-  completed: false
+  "uid": "83d7a60d-1f24-42c5-aa16-9275f36dc312",
+  "title": "Setup Spring Starter",
+  "completed": false
  },
  {
-  uid: "95e8a502-786d-4dd2-983a-b451a12877fe",
-  title: "Setup Astra Starter",
-  completed: false
+  "uid": "95e8a502-786d-4dd2-983a-b451a12877fe",
+  "title": "Setup Astra Starter",
+  "completed": false
  },
  {
-  uid: "44da79c3-73a6-46d0-84cb-3afa2a96d99e",
-  title: "Create Spring Project",
-  completed: false
+  "uid": "44da79c3-73a6-46d0-84cb-3afa2a96d99e",
+  "title": "Create Spring Project",
+  "completed": false
  }
 ]
 ```
