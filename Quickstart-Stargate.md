@@ -1,4 +1,6 @@
-This tutorial will guide through the steps to start coding with the java Stargate SDK. Stargate will be started in Docker. The code is a standalone java class, the project is available [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-stargate). 
+This tutorial will guide through the steps to start coding with the java Stargate SDK. Stargate will be started in Docker.
+
+> ℹ️ You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-stargate)
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-stargate.png?raw/true" />
 
@@ -252,6 +254,8 @@ Keyspaces (graphQL) : {"data":{"keyspaces":[{"name":"system_distributed"},{"name
 Cql Version (grpc)  : 3.4.4
 INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
 ```
+
+> ℹ️ **Reminder:** You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-stargate)
 
 **Congratulations:** you are ready to explore each Api leveraging the fluent api.
 
