@@ -11,6 +11,7 @@ This tutorial will guide through the steps to start coding with the java Astra S
 3. [Setup your project](Starter#3-setup-your-project)
 4. [Configuration](#4-configuration)
 5. [Spring Data Integration](#5-spring-data-cassandra)
+6. [Spring Actuator Integration](#6-spring-actuator-integration)
 
 ## 1. Prerequisites
 
@@ -100,6 +101,7 @@ mvn clean install spring-boot:run
 ```
 
 **👁️ Expected output**
+
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/spring-start-log.png?raw=true" />
 
 - Access the default URL [http://localhost:8080/](http://localhost:8080)
@@ -302,13 +304,20 @@ public String datacenter() {
 
 ## 6. Spring Actuator integration
 
-The native java Cassandra driver can expose some metrics using a metrics Registry. The configuration could be found [here](https://docs.datastax.com/en/developer/java-driver/4.13/manual/core/metrics/). 
+The native java Cassandra driver can expose some metrics using a metrics Registry. The configuration could be found [here](https://docs.datastax.com/en/developer/java-driver/4.13/manual/core/metrics/). The SDK leverage on this configuration to provide the metrics in `Spring Actuator` :
 
-The SDK leverage on this configuration to provide the metrics in `Spring Actuator` :
+#### ✅ Step 6a. Enabled Metrics Support
 
-- If Micrometer is in the classpath (provided by `spring-boot-starter-actuator`)
+Micrometer needs to be in the classpath (provided by `spring-boot-starter-actuator`)
 
-- If you enabled the metrics part in the `application.yaml`
+```xml
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+```
+
+Enabled metrics flag in `application.yaml` fir `astra` and set up actuator in `management`.
 
 ```yaml
 management:
@@ -330,6 +339,8 @@ astra:
 ```
 
 The Cassandra metrics will now be available at `http://localhost:9001/actuactor/metrics` and http://localhost:9001/actuactor/metrics/{metricsName}.
+
+#### ✅ Step 6b. Prometheus Integration
 
 - To have the prometheus endpoint you need to add the prometheus dependency in the `pom.xml`
 
