@@ -300,4 +300,65 @@ public String datacenter() {
 
 - You can restart your application and access [http://localhost:8080/datacenter](http://localhost:8080/datacenter)
 
+## 6. Spring Actuator integration
+
+The native java Cassandra driver can expose some metrics using a metrics Registry. The configuration could be found [here](https://docs.datastax.com/en/developer/java-driver/4.13/manual/core/metrics/). 
+
+The SDK leverage on this configuration to provide the metrics in `Spring Actuator` :
+
+- If Micrometer is in the classpath (provided by `spring-boot-starter-actuator`)
+
+- If you enabled the metrics part in the `application.yaml`
+
+```yaml
+management:
+  server:
+    port: 9001
+    address: 127.0.0.1
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+astra:
+  application-token: <token>
+  database-id: <dbid>
+  database-region: <dbRegion>
+  keyspace: <keyspace>
+  metrics:
+    enabled: true
+```
+
+The Cassandra metrics will now be available at `http://localhost:9001/actuactor/metrics` and http://localhost:9001/actuactor/metrics/{metricsName}.
+
+- To have the prometheus endpoint you need to add the prometheus dependency in the `pom.xml`
+
+```xml
+<dependency>
+  <groupId>io.micrometer</groupId>
+  <artifactId>micrometer-registry-prometheus</artifactId>
+</dependency>
+```
+
+- And update `application.yaml` to expose prometheus:
+
+```yaml
+management:
+  server:
+    port: 9001
+    address: 127.0.0.1
+  metrics:
+    export:
+       prometheus:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+```
+
+The Cassandra metrics will now be available at `http://localhost:9001/actuactor/prometheus`
+
 > ℹ️ You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-spring)
+
+
