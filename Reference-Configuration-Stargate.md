@@ -15,12 +15,18 @@ This page will cover the different options and configurations available to work 
 
 ## 1. Architecture
 
-Apache Cassandra™ is a distributed database where you can expect the clusters to have multiple datacenters (DC) and, in each one, multiple nodes. In the following document we will illustrate the configurations with a 2 DC, 3 nodes each cluster as shown in the image below. In the sample code a docker-compose is provided to you.
+Apache Cassandra™ is a distributed database where you can expect the clusters to have multiple datacenters (DC) and, in each one, multiple nodes. In the following document we will illustrate the configurations with a 2 DC, 3 nodes each cluster as shown in the image below. In the sample code a `docker-compose.yml` is provided to you.
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-cassandra.png?raw/true" />
 
-A Stargate Node is a similar to a  n Apache Cassandra™ node with the option `-Dcassandra.join_ring=false`
+ℹ️. **Informations:**
+- Not all gossiping links have been represented on the schema for clarity reason
+- Every node has a cql Endpoint, still only `dcn1` and `dc1n2` have been mapped to the host.
+- Color of the endpoint represent the format of the interface.
 
+A Stargate Node is a similar to an Apache Cassandra™ node with the option `-Dcassandra.join_ring=false`, it will not store data. The client can stay stateless for the different api(s). Tokens are shared accross the Stargate node through a keyspace named `data_endpoint_auth`. The token are valid for `1800` seconds by default. The SDK will renew a token when one will be detected as outdated.
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-stargate.png?raw/true" />
 
 Stargate NODE
 Multi NODE
@@ -191,7 +197,7 @@ sdk-stargate-full_dc2n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7
 docker exec -it $dc1n1 nodetool status
 ```
 
-*Expected output all nodes up (U) and normal (N)*
+*👁️  Expected output all nodes up (U) and normal (N)*
 ```
 Datacenter: DC1
 ===============
@@ -235,8 +241,14 @@ Note that if you want to work with your cluster, you need to wotk with port `906
 
 ### 3. Start Stargate Nodes
 
+#### ✅ Step 3a: Start nodes for dc1
+
 ```bash
-docker-compose up -d dc1s1 dc1s2 dc1s3
+docker-compose up -d dc1s1 dc1s2
 ```
 
+#### ✅ Step 3b: Start nodes for dc2
 
+```bash
+docker-compose up -d dc2s1 dc2s2
+```
