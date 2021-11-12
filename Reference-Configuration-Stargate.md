@@ -74,18 +74,19 @@ StargateClient client = StargateClient.builder()
 | keyspace | -- |  -- | `optional` |
 
 
-## Start the full cluster
+## Start the Cluster
 
 ### 1. Start DC1
 
-#### ✅ Step 1a: Start the seed and 2 nodes `dc1n1`, `dc1n2`, `dc1n3`
+#### ✅ Step 1a: Start nodes in DC1 `dc1n1`, `dc1n2`, `dc1n3`
+
+The seed node `dc1n1` will start first, `dc1n2` will wait for 30s and `dc1n3` for 80s for each node to bootstrap one after the other.
 
 ```bash
 docker-compose up -d dc1n1 dc1n2 dc1n3
 ```
 
 *Expected output*
-
 ```
 Creating sdk-stargate-full_dc1n1_1 ... done
 Creating sdk-stargate-full_dc1n2_1 ... done
@@ -94,12 +95,13 @@ Creating sdk-stargate-full_dc1n3_1 ... done
 
 #### ✅ Step 1b: Control your containers
 
+All containers will start right away but the nodes will follow the boostrapping sequence.
+
 ```bash
 docker-compose ps
 ```
 
 *Expected output*
-
 ```
           Name                         Command               State                                        Ports                                      
 -----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -111,41 +113,34 @@ sdk-stargate-full_dc1n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7
 #### ✅ Step 1c: Control your Cassandra Nodes
 
 ```bash
-export dc1n1_container_id=`docker ps | grep dc1n1 | cut -b 1-12`
-docker exec -it $dc1n1_container_id nodetool status
+export dc1n1=`docker ps | grep dc1n1 | cut -b 1-12`
+docker exec -it $dc1n1 nodetool status
 ```
 
-*Expected output all nodes up (U) and normal (N)*
+*Expected output*: All nodes up (U) and normal (N), the datacenter of those first 3 nodes is `DC1`.
 ```
-Datacenter: datacenter1
-=======================
+Datacenter: DC1
+===============
 Status=Up/Down
 |/ State=Normal/Leaving/Joining/Moving
 --  Address     Load       Tokens       Owns (effective)  Host ID                               Rack
-UN  172.18.0.2  75.9 KiB   256          67.8%             c6a1ac34-2da2-49bc-98f9-79b3339dbb5c  rack1
-UN  172.18.0.3  70.9 KiB   256          67.0%             9b9c6468-d358-4bc5-b162-d17421623faa  rack1
-UN  172.18.0.4  70.84 KiB  256          65.2%             fcb8ec40-2c34-4382-b96c-82cbb567a487  rack1
+UN  172.21.0.4  177.81 KiB  256          34.8%             976ad0fb-2d55-4b2c-b5d8-17a9e8ddc7f3  rack1
+UN  172.21.0.3  187.74 KiB  256          33.0%             ae778688-b146-43db-a1e1-44a689eea042  rack1
+UN  172.21.0.2  161.77 KiB  256          30.1%             d1d702ca-efd7-4f09-a192-4c5283cd20d1  rack1
 ```
 
-#### ✅ Step 1d: Export IP and containerId of your seed
-
-Get IP of seed node and CQLSH
-```
-export dc1n1_ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $dc1n1_container_id)
-echo "Seed[dc1n1]: ContainerId[$dc1n1_container_id] ip[$dc1n1_ip]"
-```
-
-#### ✅ Step 1e: Change system_auth keyspace
+#### ✅ Step 1d: Change system_auth keyspace
 
 ```bash
-docker exec -it $dc1n1_container_id \
+export dc1n1_ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $dc1n1)
+docker exec -it $dc1n1 \
  cqlsh $dc1n1_ip \
    -u cassandra \
    -p cassandra \
    -e "ALTER KEYSPACE system_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3};"
 ```
 
-#### ✅ Step 1f: Create keyspace `data_endpoint_auth` 
+#### ✅ Step 1e: Create keyspace `data_endpoint_auth` for Stargate
 
 ```bash
 docker exec -it $dc1n1_container_id \
@@ -155,9 +150,11 @@ docker exec -it $dc1n1_container_id \
    -e "DROP KEYSPACE IF EXISTS data_endpoint_auth;CREATE KEYSPACE data_endpoint_auth WITH replication = {'class':'NetworkTopologyStrategy', 'DC1': '3'} AND durable_writes = true;DESCRIBE KEYSPACE data_endpoint_auth;"
 ```
 
+Note that if you want to work with your cluster, you need to wotk with port `9052` for `DC1`.
+
 ### 2. Start DC2 (optional)
 
-#### ✅ Step 2a: Start the seed and 2 nodes `dc1n1`, `dc1n2`, `dc1n3`
+#### ✅ Step 2a: Start the seed and 2 nodes `dc2n1`, `dc2n2`, `dc2n3`
 
 ```bash
 docker-compose up -d dc2n1 dc2n2 dc2n3
@@ -177,7 +174,6 @@ docker-compose ps
 ```
 
 *Expected output*
-
 ```bash
           Name                         Command               State                                        Ports                                      
 -----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -189,24 +185,58 @@ sdk-stargate-full_dc2n2_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7
 sdk-stargate-full_dc2n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp    
 ```
 
-#### ✅ Step 1c: Control your Cassandra Nodes
+#### ✅ Step 2c: Control your Cassandra Nodes
 
 ```bash
-export dc2n1_container_id=`docker ps | grep dc2n1 | cut -b 1-12`
-docker exec -it $dc2n1_container_id nodetool status
+docker exec -it $dc1n1 nodetool status
 ```
 
 *Expected output all nodes up (U) and normal (N)*
 ```
-Datacenter: datacenter1
-=======================
+Datacenter: DC1
+===============
 Status=Up/Down
 |/ State=Normal/Leaving/Joining/Moving
 --  Address     Load       Tokens       Owns (effective)  Host ID                               Rack
-UN  172.18.0.2  75.9 KiB   256          67.8%             c6a1ac34-2da2-49bc-98f9-79b3339dbb5c  rack1
-UN  172.18.0.3  70.9 KiB   256          67.0%             9b9c6468-d358-4bc5-b162-d17421623faa  rack1
-UN  172.18.0.4  70.84 KiB  256          65.2%             fcb8ec40-2c34-4382-b96c-82cbb567a487  rack1
+UN  172.21.0.4  177.81 KiB  256          34.8%             976ad0fb-2d55-4b2c-b5d8-17a9e8ddc7f3  rack1
+UN  172.21.0.3  187.74 KiB  256          33.0%             ae778688-b146-43db-a1e1-44a689eea042  rack1
+UN  172.21.0.2  161.77 KiB  256          30.1%             d1d702ca-efd7-4f09-a192-4c5283cd20d1  rack1
+Datacenter: DC2
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens       Owns (effective)  Host ID                               Rack
+UN  172.21.0.5  157.31 KiB  256          33.7%             4957b5ff-4cac-4d90-b4f1-dfb1404c4908  rack1
+UN  172.21.0.7  183.05 KiB  256          34.1%             f942486f-3cea-4c69-aa10-46eb430012de  rack1
+UN  172.21.0.6  182.55 KiB  256          34.3%             2856108c-ac76-404e-ad6d-8818810c5b12  rack1
 ```
 
+#### ✅ Step 2d: Change system_auth keyspace
+
+```bash
+docker exec -it $dc1n1 \
+ cqlsh $dc1n1_ip \
+   -u cassandra \
+   -p cassandra \
+   -e "ALTER KEYSPACE system_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3, 'DC2' : 3};"
+```
+
+#### ✅ Step 2e: Create keyspace `data_endpoint_auth` for Stargate
+
+```bash
+docker exec -it $dc1n1 \
+ cqlsh $dc1n1_ip \
+   -u cassandra \
+   -p cassandra \
+   -e "ALTER KEYSPACE data_endpoint_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3, 'DC2' : 3};"
+```
+
+Note that if you want to work with your cluster, you need to wotk with port `9062` for `DC1`.
+
+### 3. Start Stargate Nodes
+
+```bash
+docker-compose up -d dc1s1 dc1s2 dc1s3
+```
 
 
