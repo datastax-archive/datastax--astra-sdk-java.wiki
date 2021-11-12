@@ -81,7 +81,7 @@ StargateClient client = StargateClient.builder()
 #### ✅ Step 1a: Start the seed and 2 nodes `dc1n1`, `dc1n2`, `dc1n3`
 
 ```bash
-docker-compose -f docker-compose-dc1.yml up -d
+docker-compose up -d dc1n1 dc1n2 dc1n3
 ```
 
 *Expected output*
@@ -95,7 +95,7 @@ Creating sdk-stargate-full_dc1n3_1 ... done
 #### ✅ Step 1b: Control your containers
 
 ```bash
-docker-compose -f ./docker-compose-dc1.yml ps
+docker-compose ps
 ```
 
 *Expected output*
@@ -111,7 +111,8 @@ sdk-stargate-full_dc1n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7
 #### ✅ Step 1c: Control your Cassandra Nodes
 
 ```bash
-docker exec -it `docker ps | grep dc1n1 | cut -b 1-12` nodetool status
+export dc1n1_container_id=`docker ps | grep dc1n1 | cut -b 1-12`
+docker exec -it $dc1n1_container_id nodetool status
 ```
 
 *Expected output all nodes up (U) and normal (N)*
@@ -126,18 +127,34 @@ UN  172.18.0.3  70.9 KiB   256          67.0%             9b9c6468-d358-4bc5-b16
 UN  172.18.0.4  70.84 KiB  256          65.2%             fcb8ec40-2c34-4382-b96c-82cbb567a487  rack1
 ```
 
+#### ✅ Step 1d: Export IP and containerId of your seed
+
 Get IP of seed node and CQLSH
 ```
-export dc1n1_container_id=`docker ps | grep dc1n1 | cut -b 1-12`
 export dc1n1_ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $dc1n1_container_id)
 echo "Seed[dc1n1]: ContainerId[$dc1n1_container_id] ip[$dc1n1_ip]"
 ```
 
-CREATE KEYSPACE
+#### ✅ Step 1e: Change system_auth keyspace
+
+```bash
+docker exec -it $dc1n1_container_id \
+ cqlsh $dc1n1_ip \
+   -u cassandra \
+   -p cassandra \
+   -e "ALTER KEYSPACE system_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3};"
 ```
+
+ALTER KEYSPACE "system_auth" WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3};
+
+#### ✅ Step 1f: Change system_auth keyspace
+
+```bash
 docker exec -it $dc1n1_container_id \
  cqlsh $dc1n1_ip \
    -u cassandra \
    -p cassandra \
    -e "DROP KEYSPACE IF EXISTS data_endpoint_auth;CREATE KEYSPACE data_endpoint_auth WITH replication = {'class':'NetworkTopologyStrategy', 'DC1': '3'} AND durable_writes = true;DESCRIBE KEYSPACE data_endpoint_auth;"
 ```
+
+
