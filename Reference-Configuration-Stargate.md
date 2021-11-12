@@ -15,6 +15,13 @@ This page will cover the different options and configurations available to work 
 
 ## 1. Architecture
 
+Apache Cassandra™ is a distributed database where you can expect the clusters to have multiple datacenters (DC) and, in each one, multiple nodes. In the following document we will illustrate the configurations with a 2 DC, 3 nodes each cluster as shown in the image below. In the sample code a docker-compose is provided to you.
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-cassandra.png?raw/true" />
+
+A Stargate Node is a similar to a  n Apache Cassandra™ node with the option `-Dcassandra.join_ring=false`
+
+
 Stargate NODE
 Multi NODE
 Multi DC
@@ -65,3 +72,72 @@ StargateClient client = StargateClient.builder()
 | Contact Points | -- | -- | `required` |
 | Local DataCenter Name (`localDc`)| -- | -- | `required` |
 | keyspace | -- |  -- | `optional` |
+
+
+## Start the full cluster
+
+### 1. Start DC1
+
+#### ✅ Step 1a: Start the seed and 2 nodes `dc1n1`, `dc1n2`, `dc1n3`
+
+```bash
+docker-compose -f docker-compose-dc1.yml up -d
+```
+
+*Expected output*
+
+```
+Creating sdk-stargate-full_dc1n1_1 ... done
+Creating sdk-stargate-full_dc1n2_1 ... done
+Creating sdk-stargate-full_dc1n3_1 ... done
+```
+
+#### ✅ Step 1b: Control your containers
+
+```bash
+docker-compose -f ./docker-compose-dc1.yml ps
+```
+
+*Expected output*
+
+```
+          Name                         Command               State                                        Ports                                      
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+sdk-stargate-full_dc1n1_1   docker-entrypoint.sh cassa ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 0.0.0.0:9052->9042/tcp,:::9052->9042/tcp, 9160/tcp
+sdk-stargate-full_dc1n2_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp                                
+sdk-stargate-full_dc1n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp     
+```
+
+#### ✅ Step 1c: Control your Cassandra Nodes
+
+```bash
+docker exec -it `docker ps | grep dc1n1 | cut -b 1-12` nodetool status
+```
+
+*Expected output all nodes up (U) and normal (N)*
+```
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens       Owns (effective)  Host ID                               Rack
+UN  172.18.0.2  75.9 KiB   256          67.8%             c6a1ac34-2da2-49bc-98f9-79b3339dbb5c  rack1
+UN  172.18.0.3  70.9 KiB   256          67.0%             9b9c6468-d358-4bc5-b162-d17421623faa  rack1
+UN  172.18.0.4  70.84 KiB  256          65.2%             fcb8ec40-2c34-4382-b96c-82cbb567a487  rack1
+```
+
+Get IP of seed node and CQLSH
+```
+export dc1n1_container_id=`docker ps | grep dc1n1 | cut -b 1-12`
+export dc1n1_ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $dc1n1_container_id)
+echo "Seed[dc1n1]: ContainerId[$dc1n1_container_id] ip[$dc1n1_ip]"
+```
+
+CREATE KEYSPACE
+```
+docker exec -it $dc1n1_container_id \
+ cqlsh $dc1n1_ip \
+   -u cassandra \
+   -p cassandra \
+   -e "DROP KEYSPACE IF EXISTS data_endpoint_auth;CREATE KEYSPACE data_endpoint_auth WITH replication = {'class':'NetworkTopologyStrategy', 'DC1': '3'} AND durable_writes = true;DESCRIBE KEYSPACE data_endpoint_auth;"
+```
