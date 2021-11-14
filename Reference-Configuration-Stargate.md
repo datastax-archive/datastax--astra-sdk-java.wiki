@@ -1,12 +1,9 @@
-```diff
--This page is still work in progress, please be patient. Open Issue for support
-```
-
 This page will cover the different options and configurations available to work with Stargate SDK. To get more information regarding one API in particular please refer to the proper chapter in the menu on the left.
 
-> ℹ️ **You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-stargate-full). To run it make sure your completed the [Prerequisites](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#1-prerequisites)**
+:information_source: **Informations**
+> *Code of the chapter 4 demonstration is available for download :inbox_tray: [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-stargate-full).*
 
-## Table of content
+## :clipboard: Table of content
 
 1. [Architecture](#1-architecture)
 2. [Stargate Client Design Principles](#2-stargate-client-design-principles)
@@ -21,8 +18,6 @@ Apache Cassandra™ is a distributed database where you can expect the clusters 
 
 ℹ️. **More Informations on the schema**
 - *Not all gossiping links have been represented on the schema for clarity reason*
-- *Every node has a cql Endpoint, still only `dcn1` and `dc1n2` have been mapped to the host.*
-- *Endpoint colors represent the format of the interfaces.*
 
 A Stargate node is a similar to an Apache Cassandra™ node with the option `-Dcassandra.join_ring=false` as it will not store data but will join the cluster. You can use the cqlEndpoint in the same way as a Cassandra node. For the differents APIs (rest, graphql, grpc) you need a security token that you will pass through the headers. Tokens are shared across Stargate nodes with a keyspace named `data_endpoint_auth`. The token are valid for `1800` seconds by default. The replication factor of this keyspace should match the topology of your cluster (*same as `system_auth`*)
 
@@ -364,8 +359,9 @@ public StargateClient setupStargate() {
 }
 ```
 
-
 ## 4. Load-Balancing and Failover
+
+#### 📘 Recommended Architectures
 
 - It is **recommended** to delegate load-balancing and failover cross Stargate nodes to infrastructure components. When Stargate is deployed in [K8ssandra](k8ssandra.io) or [AstraDB](astra.datastax.com) load-balancing is done for your through Kubernetes Services (*ingreess*)
 
@@ -373,9 +369,31 @@ public StargateClient setupStargate() {
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/loadbalancing-recommended.png?raw/true" />
 
+#### 📘 Client-Side Fail over and load balancing
+
 Still, the failover and load balancing can be implemented at client side within the SDK and this section describe how to do it. We will use the following architecture 
 
-<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-stargate.png?raw/true" />
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-cassandra-lb.png?raw/true" />
+
+ℹ️. **More Informations on the schema**
+- *Not all gossiping links have been represented on the schema for clarity reason*
+- *Every node has a cql Endpoint, still only `dcn1` and `dc1n2` have been mapped to the host.*
+- *Endpoint colors represent the format of the interfaces.*
+
+The `StargateClient` will perform:
+- X retries on http request if its fails
+- Distribute the requests among the **STARGATE NODES OF THE CURRENT DATACENTER** default is round-robin but you can define your own policy (weight, random).
+- Failover on other Stargate nodes of the same datacenter is one goes down
+- Failover on other Datacenter if all nodes go down in current datacenter.
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/stargate-lb.png?raw/true" />
+
+**In the following walkthrough we will illustrate how the load-balancing and failover works.**
+
+:warning: *Prerequisite*
+  >Having [Docker](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-docker), [Java](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-java-development-kit-jdk-8), [Maven](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-apache-maven) and an IDE installed as detailed in Quickstart.
+
+  >Allocate **`12 GB`** of memory to Docker (we will launch 10 containers)
 
 ### 4a. Start DC1
 
