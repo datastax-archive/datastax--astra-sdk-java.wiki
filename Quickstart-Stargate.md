@@ -46,10 +46,10 @@ mvn -version
 #### ✅ Step 2a: Pull the docker image
 
 Download [Stargate docker image](https://hub.docker.com/r/stargateio/stargate-3_11/tags) : 
-![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/stargateio/stargate-3_11/v1.0.40)
+![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/stargateio/stargate-3_11/v1.0.41)
 
 ```bash
-docker pull stargateio/stargate-3_11:v1.0.40
+docker pull stargateio/stargate-3_11:v1.0.41
 ```
 
 #### ✅ Step 2b: Start stargate container in *development* mode.
@@ -65,7 +65,7 @@ docker run --name stargate \
   -e CLUSTER_NAME=stargate \
   -e CLUSTER_VERSION=3.11 \
   -e DEVELOPER_MODE=true \
-  stargateio/stargate-3_11:v1.0.40
+  stargateio/stargate-3_11:v1.0.41
 ```
 
 With Development mode Stargate also the role of a data node, you do not need an extra Cassandra container.
