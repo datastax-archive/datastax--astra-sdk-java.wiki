@@ -133,9 +133,17 @@ config.withAuthCredentials("username", "password")
 config.withApiToken("token")
 ```
 
-                .withApiTokenProvider("url1", "url2") // enforce some node to to the auth in current DC
-                .withApiTokenProviderDC("DC2", "url1", "url2") // enforce some node to to the auth in current DC
-                .withApiTokenProviderDC("DC1", new ApiTokenProviderSimple("", "", ""))
+```java
+config.withApiTokenProvider("url1", "url2")
+```
+
+
+```java
+config.withApiTokenProviderDC("DC2", "url1", "url2")
+```
+
+```java
+config.withApiTokenProviderDC("DC1", new ApiTokenProviderSimple("", "", ""))
                 
                 .withApplicationName("appp")
                 
