@@ -46,7 +46,7 @@ A Stargate node exposes multiple API(s) with multiple technologies and format (r
 
 There is **nothing wrong** picking one of those to work with Stargate based on your needs. So why a SDK ? The purpose is to simplify configuration and usage. It also brings some additional features like Object Mapping, findAll, load balancing, failover, monitoring... 
 
-#### Design principles :
+#### 📘 Design principles
 
 1. Users need a **single class to setup** the SDK [StargateClientConfig](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/config/StargateClientConfig.java) with multiple ways to load the configuration (builders, yaml) and extension points to create your own.
 
