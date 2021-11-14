@@ -306,6 +306,8 @@ config.withoutCqlSession()
 
 ## 4. Sample Code
 
+ℹ️ *Information explaining each line and more is in previous [chapter 3](#3-reference-configuration-for-stargateclient)*
+
 ```java
 public StargateClient setupStargate() {
  return StargateClient.builder()
