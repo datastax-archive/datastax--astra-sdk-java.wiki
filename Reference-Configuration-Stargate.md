@@ -103,13 +103,13 @@ In the following table we will decribe the different parameters in the Builder
 StargateClientConfig config = StargateClient.builder();
 ```
 
-#### Local Datacenter 
+#### 📘 Local Datacenter 
 *This parameter is always required. Define what should the current datacenter. Since driver 4x the parameter is required for the cql native drivers and it will also desing on which set of stargate nodes to start with for the different apis.*
 ```java
 config.withLocalDatacenter("<dcName>")
 ```
 
-#### Stargate Node for current local datacenter
+#### 📘 Stargate Node for current local datacenter
 *Define a stargate node for the stateless APIs. It will be part of local datacenter *
 ```java
 config.withApiNode(
@@ -117,7 +117,7 @@ config.withApiNode(
       port_graphql, port_rest, port_grpc))
 ```
 
-#### Stargate Node for current specified Datacenter
+#### 📘 Stargate Node for current Datacenter
 *Define a stargate node for the stateless APIs. It will be part of datacenter `DCname`*
 ```java
 config.withApiNodeDC("DCname", 
@@ -125,44 +125,47 @@ config.withApiNodeDC("DCname",
       port_graphql, port_rest, port_grpc))
 ```
 
-#### Credentials
+#### 📘 Credentials
 *This parameter is always required. It will be used to create a token from the authentication endpoints and used to sign for `Cqlsession`*
 ```java
 config.withAuthCredentials("username", "password")
 ```
 
-#### Provide a static token
+#### 📘 Provide a static token
 *If provided, the token will override any token provider. This is how Astra token are passed to the component.*
 ```java
 config.withApiToken("token")
 ```
 
-#### Provide a Token provider
+#### 📘 Provide a Token provider
+*A token provider will try to generate a token against some authentication url. You can specify dedicated token provider to avoid stargate nodes to be used for the authentication. As no datacenter provided it will use the current datacenter.*
 ```java
 config.withApiTokenProvider("url1", "url2")
 ```
 
-
+#### 📘 Provide a Token provider
+*A token provider will try to generate a token against some authentication url. You can specify dedicated token provider to avoid stargate nodes to be used for the authentication. As no datacenter provided it will the specified datacenter.*
 ```java
 config.withApiTokenProviderDC("DC2", "url1", "url2")
 ```
-
-```java
-config.withApiTokenProviderDC("DC1", new ApiTokenProviderSimple("", "", ""))
-```
-                
+     
+#### 📘 Application Name
+**
 ```java
 config.withApplicationName("appp")
 ```                
 
+#### 📘 Cloud Secure Bundle
 ```java
 config.withCqlCloudSecureConnectBundle(null) // path  of SCB for current DC
 ```
 
+#### 📘 Cloud Secure Bundle
 ```java
 config.withCqlCloudSecureConnectBundleDC("DC1", null) // path  of SCB for current a DC
 ```                
 
+#### 📘 Consistency Level
 ```java
 config.withCqlConsistencyLevel(ConsistencyLevel.LOCAL_QUORUM)
 ```
@@ -170,64 +173,88 @@ config.withCqlConsistencyLevel(ConsistencyLevel.LOCAL_QUORUM)
 ```java
 config.withCqlConsistencyLevelDC("DC1", ConsistencyLevel.LOCAL_QUORUM)
 ```
-                
+
+#### 📘 Contact Points
 ```java
 config.withCqlContactPoints("localhost:9052")
 ```
 
+#### 📘 Contact Points
+
 ```java
 config.withCqlContactPointsDC("DC2", "localhost:9062")
 ```
-                
+        
+#### 📘 Driver Configuration
 ```java
 config.withCqlDriverConfigurationFile(null)
 ```
-                
+   
+#### 📘 Driver Configuration Loader
+             
 ```java
 config.withCqlDriverConfigurationLoader(null)
 ```
                 
+#### 📘 Driver Cql Option
+
 ```java
 config.withCqlDriverOption(null, null)
 ```
-                
+       
+#### 📘 Driver Cql Option
+         
 ```java
 config.withCqlDriverOptionDC("DC2", null, null)
 ```
+
+#### 📘 Cql Keyspace
                 
 ```java
 config.withCqlKeyspace(null)
 ```
                 
+#### 📘 Cql Metrics Registry
+
 ```java
 config.withCqlMetricsRegistry(null)
 ```
+
+#### 📘 Cql Request tracker
                 
 ```java
 config.withCqlRequestTracker(null)
 ```
-                
+   
+#### 📘 Cql Session builder customizer
+             
 ```java
 config.withCqlSessionBuilderCustomizer(null)
 ```
+
+#### 📘 Http request configurations
                 
 ```java
 config.withHttpRequestConfig(null)
 ```
+
+#### 📘 Http retry configurations
                 
 ```java
 config.withHttpRetryConfig(null)
 ```
-                
+  
+#### 📘 Http Observers
+              
 ```java
 config.withHttpObservers(null)
 ```
-                
+ 
+#### 📘 Disable Cql Session
+           
 ```java
 config.withoutCqlSession()
 ```
-
-
 
 
 
