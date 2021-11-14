@@ -386,9 +386,7 @@ Still, the failover and load balancing can be implemented at client side within 
 
 ### 5a. Start DC1
 
-:warning: **Prerequisites**: *[Docker](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-docker), [Java](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-java-development-kit-jdk-8), [Maven](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-apache-maven) and an IDE installed as detailed in Quickstart + Allocate **`12 GB`** of memory to Docker (we will launch 10 containers)
-
-:information_source: *Code of this demonstration is available for download :inbox_tray: [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-stargate-full).*
+:warning: **Prerequisites**: *[Docker](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-docker), [Java](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-java-development-kit-jdk-8), [Maven](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-apache-maven) and an IDE installed as detailed in Quickstart + Allocate **`12 GB`** of memory to Docker (we will launch 10 containers)*
 
 #### ✅ Start nodes in DC1 `dc1n1`, `dc1n2`, `dc1n3`
 
@@ -597,3 +595,5 @@ Expecting no change, the DC are not autodetected
 ```
 expect switch
 ```
+
+ℹ️  *Code of this demonstration is available for download :inbox_tray: [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-stargate-full).*
