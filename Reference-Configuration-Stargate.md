@@ -9,8 +9,8 @@ This page will cover the different options and configurations available to work 
 ## Table of content
 
 1. [Architecture](#1-architecture)
-2. [Understanding the stargate SDK Client](#Understanding-the-stargate-SDK-Client)
-3. [Setup your project](#3-setup-your-project)
+2. [Stargate Client Design Principles](#2-stargate-client-design-principles)
+3. [Load-Balancing and Failover](#3-load-balancing-and-failover)
 4. [Configuration](#4-configuration)
 
 ## 1. Architecture
@@ -19,24 +19,85 @@ Apache Cassandra™ is a distributed database where you can expect the clusters 
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-cassandra.png?raw/true" />
 
-ℹ️. **Informations:**
+ℹ️. **More Informations on the schema**
 - *Not all gossiping links have been represented on the schema for clarity reason*
 - *Every node has a cql Endpoint, still only `dcn1` and `dc1n2` have been mapped to the host.*
-- *Color of the endpoint represent the format of the interface.*
+- *Endpoint colors represent the format of the interfaces.*
 
-A Stargate node is a similar to an Apache Cassandra™ node with the option `-Dcassandra.join_ring=false` as it will not store data but will join the cluster. You can use the cqlEndpoint in the same way as a Cassandra node. For the differents APIs (rest, graphql, grpc) you need a security token that you will pass through the headers. Tokens are shared across Stargate nodes with a keyspace named `data_endpoint_auth`. The token are valid for `1800` seconds by default. The replication factor of this keyspace should match the topology of your cluster (*same as you will do with a system_auth*)
+A Stargate node is a similar to an Apache Cassandra™ node with the option `-Dcassandra.join_ring=false` as it will not store data but will join the cluster. You can use the cqlEndpoint in the same way as a Cassandra node. For the differents APIs (rest, graphql, grpc) you need a security token that you will pass through the headers. Tokens are shared across Stargate nodes with a keyspace named `data_endpoint_auth`. The token are valid for `1800` seconds by default. The replication factor of this keyspace should match the topology of your cluster (*same as `system_auth`*)
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-stargate.png?raw/true" />
 
-## 2. Understanding the stargate SDK Client
+ℹ️. **More Informations on the schema**
+- *Not all gossiping links have been represented on the schema for clarity reason*
+- *Endpoint colors represent the format of the interfaces.*
+- *Names of the nodes are the one used in the sample `docker-compose` and should be read as follow: `dc1s1` stargate node 1 of dc1, `dc1n2`, cassandra node 2 of dc1...*
 
-Client can stay stateless for the different api(s).The SDK will renew a token when one will be detected as outdated.Client can stay 
+## 2. Stargate Client Design Principles
 
-http
-grpc
-cqlSession
+A Stargate node exposes multiple API(s) with multiple technologies and format (rest, graphql, grpc, cql..). Clients already in Java exist for each of theose technology.
+- **For CqlSession**: [DataStax java drivers](https://docs.datastax.com/en/developer/java-driver/) have been developed for ages 
+- **For Rest**: There are multiple http clients available: [JDK11](https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpClient.html), [RestEasy](https://resteasy.github.io/), [Spring Rest Template](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/client/RestTemplate.html), [Apache Http Components](https://hc.apache.org/httpcomponents-client-5.1.x/index.html)....
+- **For GraphQL**: All of the http client listed above, [Netflix DGS](https://netflix.github.io/dgs/getting-started/), [GraphqQL Java](https://www.graphql-java.com/), [Spring GraphQL](https://spring.io/projects/spring-graphql)
+- **For gRPC**: The [core grpc client](https://www.grpc.io/docs/languages/java/basics/), the [Stargate gRPC client](https://github.com/stargate/stargate/tree/master/grpc-proto)...
 
-## 3. Configuration
+There is **nothing wrong** picking one of those to work with Stargate based on your needs. So why a SDK ? The purpose is to simplify configuration and usage. It also brings some additional features like Object Mapping, findAll, load balancing, failover, monitoring... 
+
+#### Here are the design principles :
+
+1. Users should need a single class to setup the SDK [StargateClientConfig](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/config/StargateClientConfig.java) with multiple ways to load the configuration (builders, yaml) and extension points to create your own.
+
+2. Users should need a single class to use the SDK [StargateClient](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/StargateClient.java).
+
+```java
+StargateClient sdk = StargateClient.builder().build();
+ApiDocumentClient apiDocument    = sdk.apiDocument();
+ApiDataClient apiDataRest        = sdk.apiRest();
+ApiGrpcClient apiGrpc.           = sdk.apiGrpc();
+ApiGraphQLClient apiGraphClient  = sdk.apiGraphQL();         
+```
+
+3. Keep it Simple Stupid (KISS). A fluent Api is a great way to guide developers in the usage of the different functions available. As an example, try to find what this code is doing without any other further documentation:
+
+```java
+// 
+Stream <Document<String>> familyDoe = sdk
+  .apiDocument()           // Use Document API
+  .namespace("foo")        // Work in namespace (keyspace) 'foo'
+  .collection("bar")       // Work with collection (table) 'bar'
+  .findAll(SearchDocumentQuery.builder()
+     .select("firstname")
+     .where("lastname").isEqualsTo("Doe")
+     .build(), String.class);
+```
+
+4. Do not reinvent the wheel. 
+
+- **For CqlSession**: Wrap DataStax java driver **without hiding any possible customizations** 
+- **For Rest**: We pick [Apache Http Components](https://hc.apache.org/httpcomponents-client-5.1.x/index.html) to limit dependencies to third-party and backward compatibility with JDK8.
+- **For GraphQL**: We pick [Apache Http Components](https://hc.apache.org/httpcomponents-client-5.1.x/index.html) to limit dependencies to third-party and backward compatibility with JDK8. Also the dynamic nature of graphQL endpoint does not schema introspection.
+- **For Grpc**: Wrap the [Stargate gRPC client](https://github.com/stargate/stargate/tree/master/grpc-proto) provided by the Stargate team itself.
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/design-principles.png?raw/true" />
+
+5. Initialize clients for Api(s) that can be used with no errors message for others:
+
+```bash
+Initializing [StargateClient]
++ Stargate nodes #[1] in [DC1]
++ CqlSession   :[ENABLED] with keyspace [quickstart]
++ API Data     :[ENABLED]
++ API Document :[ENABLED]
++ API GraphQL  :[ENABLED]
++ API Grpc     :[ENABLED]
+```
+
+## 3. Load-Balancing and Failover
+
+It is **recommended** to delegate load balancing and failover to infrastructure components. When Stargate is deployed in [K8ssandra](k8ssandra.io) or [AstraDB](astra.datastax.com) load-balancing is done for your through Kubernetes Services (*ingreess*)
+
+
+
 
 Astra is not required to work with the SDK. A standalone installation of Stargate exposes Rest,Document, Graph Apis but also the `CqlSession`. 
 
