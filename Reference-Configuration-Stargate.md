@@ -10,8 +10,8 @@ This page will cover the different options and configurations available to work 
 
 1. [Architecture](#1-architecture)
 2. [Stargate Client Design Principles](#2-stargate-client-design-principles)
-3. [Load-Balancing and Failover](#3-load-balancing-and-failover)
-4. [Configuration](#4-configuration)
+3. [Reference Configuration](#3-reference-configuration-for-stargateclient)
+4. [Load-Balancing and Failover](#4-load-balancing-and-failover)
 
 ## 1. Architecture
 
@@ -95,15 +95,98 @@ Initializing [StargateClient]
 + API Grpc     :[ENABLED]
 ```
 
-## 3. Reference Configuration for StargateClient
+## 3. Reference Configuration for `StargateClient`
 
-**📘 (a) Setup Stargate Instance**
+In the following table we will decribe the different parameters in the Builder
 
-To install `Stargate` on your environment please check out the [following guide](https://stargate.io/docs/stargate/1.0/developers-guide/install/install_cass_3x.html)
+```java
+StargateClientConfig config = StargateClient.builder();
+```
 
-Instead of the token shown for Astra, you will use a `user` and a `password` and will authenticate against a dedicated `authenticationUrl`. Make sure to create a user at the Cassandra level and enable RBAC.
+#### Local Datacenter 
+*This parameter is always required. Define what should the current datacenter. Since driver 4x the parameter is required for the cql native drivers and it will also desing on which set of stargate nodes to start with for the different apis.*
+```java
+config.withLocalDatacenter("<dcName>")
+```
 
-**📘 (b) Setup `StargateClient` wrapper**
+#### Stargate Node for current local datacenter
+*Define a stargate node for the stateless APIs. It will be part of local datacenter *
+```java
+config.withApiNode(new StargateNodeConfig("name", "host", port_auth, port_graphql, port_rest, port_grpc))
+```
+
+#### Stargate Node for current specified Datacenter
+*Define a stargate node for the stateless APIs. It will be part of datacenter `DCname`*
+```java
+config.withApiNodeDC("DCname", new StargateNodeConfig("name", "host", port_auth, port_graphql, port_rest, port_grpc))
+```
+
+#### Credentials
+*This parameter is always required. It will be used to create a token from the authentication endpoints and used to sign for `Cqlsession`*
+```java
+config.withAuthCredentials("username", "password")
+```
+
+#### Provide a static token
+*If provided, the token will override any token provider. This is how Astra token are passed to the component.*
+```java
+config.withApiToken("token")
+```
+
+                .withApiTokenProvider("url1", "url2") // enforce some node to to the auth in current DC
+                .withApiTokenProviderDC("DC2", "url1", "url2") // enforce some node to to the auth in current DC
+                .withApiTokenProviderDC("DC1", new ApiTokenProviderSimple("", "", ""))
+                
+                .withApplicationName("appp")
+                
+                .withCqlCloudSecureConnectBundle(null) // path  of SCB for current DC
+                .withCqlCloudSecureConnectBundleDC("DC1", null) // path  of SCB for current a DC
+                
+                .withCqlConsistencyLevel(ConsistencyLevel.LOCAL_QUORUM)
+                .withCqlConsistencyLevelDC("DC1", ConsistencyLevel.LOCAL_QUORUM)
+                
+                .withCqlContactPoints("localhost:9052")
+                .withCqlContactPointsDC("DC2", "localhost:9062")
+                
+                .withCqlDriverConfigurationFile(null)
+                
+                .withCqlDriverConfigurationLoader(null)
+                
+                .withCqlDriverOption(null, null)
+                
+                .withCqlDriverOptionDC("DC2", null, null)
+                
+                .withCqlKeyspace(null)
+                
+                .withCqlMetricsRegistry(null)
+                
+                .withCqlRequestTracker(null)
+                
+                .withCqlSessionBuilderCustomizer(null)
+                
+                .withHttpRequestConfig(null)
+                
+                .withHttpRetryConfig(null)
+                
+                .withHttpObservers(null)
+                
+                .withoutCqlSession()
+
+**📘 (c) Overview of parameters for `StargateClient.builder`**
+
+| Param Name  | REST and Doc APIs | GraphQL API | CqlSession API |
+|---|---|---|---|
+| username | `required` | `required` | `required` |
+| password | `required` | `required` |  `required` |
+| Authentication endpoint | `required` | `required` | -- |
+| Rest Api endpoint | `required` | -- | -- |
+| GraphQL Api endpoint | -- | `required` | -- |
+| Contact Points | -- | -- | `required` |
+| Local DataCenter Name (`localDc`)| -- | -- | `required` |
+| keyspace | -- |  -- | `optional` |
+
+
+
 
 ```java
 StargateClient client = StargateClient.builder()
@@ -120,18 +203,6 @@ StargateClient client = StargateClient.builder()
   .build();
 ```
 
-**📘 (c) Overview of parameters for `StargateClient.builder`**
-
-| Param Name  | REST and Doc APIs | GraphQL API | CqlSession API |
-|---|---|---|---|
-| username | `required` | `required` | `required` |
-| password | `required` | `required` |  `required` |
-| Authentication endpoint | `required` | `required` | -- |
-| Rest Api endpoint | `required` | -- | -- |
-| GraphQL Api endpoint | -- | `required` | -- |
-| Contact Points | -- | -- | `required` |
-| Local DataCenter Name (`localDc`)| -- | -- | `required` |
-| keyspace | -- |  -- | `optional` |
 
 
 ## 4. Load-Balancing and Failover
