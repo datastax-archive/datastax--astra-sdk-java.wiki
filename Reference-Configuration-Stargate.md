@@ -9,31 +9,28 @@ This page will cover the different options and configurations available to work 
 ## Table of content
 
 1. [Architecture](#1-architecture)
-2. [Understanding the stargate SDK Client](#Understanding the stargate SDK Client)
+2. [Understanding the stargate SDK Client](#Understanding-the-stargate-SDK-Client)
 3. [Setup your project](#3-setup-your-project)
 4. [Configuration](#4-configuration)
 
 ## 1. Architecture
 
-Apache Cassandra™ is a distributed database where you can expect the clusters to have multiple datacenters (DC) and, in each one, multiple nodes. In the following document we will illustrate the configurations with a 2 DC, 3 nodes each cluster as shown in the image below. In the sample code a `docker-compose.yml` is provided to you.
+Apache Cassandra™ is a distributed database where you can expect the clusters to have multiple datacenters (DC) and, in each one, multiple nodes. In the following sample we illustrate configurations with a 2 DC, 3 nodes each cluster as shown in the image below. The name of the nodes are the one used in the `docker-compose.yml`.
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-cassandra.png?raw/true" />
 
 ℹ️. **Informations:**
-- Not all gossiping links have been represented on the schema for clarity reason
-- Every node has a cql Endpoint, still only `dcn1` and `dc1n2` have been mapped to the host.
-- Color of the endpoint represent the format of the interface.
+- *Not all gossiping links have been represented on the schema for clarity reason*
+- *Every node has a cql Endpoint, still only `dcn1` and `dc1n2` have been mapped to the host.*
+- *Color of the endpoint represent the format of the interface.*
 
-A Stargate Node is a similar to an Apache Cassandra™ node with the option `-Dcassandra.join_ring=false`, it will not store data. The client can stay stateless for the different api(s). Tokens are shared accross the Stargate node through a keyspace named `data_endpoint_auth`. The token are valid for `1800` seconds by default. The SDK will renew a token when one will be detected as outdated.
+A Stargate node is a similar to an Apache Cassandra™ node with the option `-Dcassandra.join_ring=false` as it will not store data but will join the cluster. You can use the cqlEndpoint in the same way as a Cassandra node. For the differents APIs (rest, graphql, grpc) you need a security token that you will pass through the headers. Tokens are shared across Stargate nodes with a keyspace named `data_endpoint_auth`. The token are valid for `1800` seconds by default. The replication factor of this keyspace should match the topology of your cluster (*same as you will do with a system_auth*)
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-stargate.png?raw/true" />
 
-Stargate NODE
-Multi NODE
-Multi DC
-A word on Astra
-
 ## 2. Understanding the stargate SDK Client
+
+Client can stay stateless for the different api(s).The SDK will renew a token when one will be detected as outdated.Client can stay 
 
 http
 grpc
