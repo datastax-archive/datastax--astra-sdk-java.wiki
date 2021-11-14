@@ -106,10 +106,10 @@ StargateClientConfig config = StargateClient.builder();
 #### 📘 Local Datacenter 
 *This parameter is always required. Define what should the current datacenter. Since driver 4x the parameter is required for the cql native drivers and it will also desing on which set of stargate nodes to start with for the different apis.*
 ```java
-config.withLocalDatacenter("<dcName>")
+config.withLocalDatacenter("<datacenter_name>")
 ```
 
-#### 📘 Stargate Node for current local datacenter
+#### 📘 Stargate Node for local datacenter
 *Define a stargate node for the stateless APIs. It will be part of local datacenter *
 ```java
 config.withApiNode(
@@ -117,7 +117,7 @@ config.withApiNode(
       port_graphql, port_rest, port_grpc))
 ```
 
-#### 📘 Stargate Node for current Datacenter
+#### 📘 Stargate Node for specified Datacenter
 *Define a stargate node for the stateless APIs. It will be part of datacenter `DCname`*
 ```java
 config.withApiNodeDC("DCname", 
@@ -131,61 +131,67 @@ config.withApiNodeDC("DCname",
 config.withAuthCredentials("username", "password")
 ```
 
-#### 📘 Provide a static token
+#### 📘 Static token
 *If provided, the token will override any token provider. This is how Astra token are passed to the component.*
 ```java
 config.withApiToken("token")
 ```
 
-#### 📘 Provide a Token provider
+#### 📘 Token provider for current datacenter
 *A token provider will try to generate a token against some authentication url. You can specify dedicated token provider to avoid stargate nodes to be used for the authentication. As no datacenter provided it will use the current datacenter.*
 ```java
 config.withApiTokenProvider("url1", "url2")
 ```
 
-#### 📘 Provide a Token provider
+#### 📘  Token provider for specified datacenter
 *A token provider will try to generate a token against some authentication url. You can specify dedicated token provider to avoid stargate nodes to be used for the authentication. As no datacenter provided it will the specified datacenter.*
 ```java
-config.withApiTokenProviderDC("DC2", "url1", "url2")
+config.withApiTokenProviderDC("<datacenter_name>", "url1", "url2")
 ```
      
 #### 📘 Application Name
-**
+*Populate application name field in CqlSession.*
 ```java
 config.withApplicationName("appp")
 ```                
 
 #### 📘 Cloud Secure Bundle
+*Cloud Secure Bundle File used with Astra deployment. The localDatacenter should match the region name.*
 ```java
-config.withCqlCloudSecureConnectBundle(null) // path  of SCB for current DC
+config.withCqlCloudSecureConnectBundle("/tmp/scb")
 ```
 
 #### 📘 Cloud Secure Bundle
+*Cloud Secure Bundle File used with Astra deployment. The DCname should match the target astra region.
 ```java
-config.withCqlCloudSecureConnectBundleDC("DC1", null) // path  of SCB for current a DC
+config.withCqlCloudSecureConnectBundleDC("<datacenter_name>", "/tmp/scb")
 ```                
 
-#### 📘 Consistency Level
+#### 📘 Consistency Level for current datacenter
+*Override the default consistency level (`LOCAL_QUORUM`). The consistency level can be changed at each request.*
 ```java
 config.withCqlConsistencyLevel(ConsistencyLevel.LOCAL_QUORUM)
 ```
 
+#### 📘 Consistency Level for target Datacenter
+*Override the default consistency level (`LOCAL_QUORUM`) for a specified datacenter. The consistency level can be changed at each request.*
 ```java
-config.withCqlConsistencyLevelDC("DC1", ConsistencyLevel.LOCAL_QUORUM)
+config.withCqlConsistencyLevelDC("<datacenter_name>", ConsistencyLevel.LOCAL_QUORUM)
 ```
 
-#### 📘 Contact Points
+#### 📘 Cql Contact Points
+* 
 ```java
 config.withCqlContactPoints("localhost:9052")
 ```
 
-#### 📘 Contact Points
+#### 📘 Cql Contact Points for a specified datacenter
 
 ```java
-config.withCqlContactPointsDC("DC2", "localhost:9062")
+config.withCqlContactPointsDC("<datacenter_name>", "localhost:9062")
 ```
         
-#### 📘 Driver Configuration
+#### 📘 Cql Driver Configuration
 ```java
 config.withCqlDriverConfigurationFile(null)
 ```
@@ -196,16 +202,16 @@ config.withCqlDriverConfigurationFile(null)
 config.withCqlDriverConfigurationLoader(null)
 ```
                 
-#### 📘 Driver Cql Option
+#### 📘 Driver Cql Option for local datacenter
 
 ```java
 config.withCqlDriverOption(null, null)
 ```
        
-#### 📘 Driver Cql Option
+#### 📘 Driver Cql Option for a specified datacenter
          
 ```java
-config.withCqlDriverOptionDC("DC2", null, null)
+config.withCqlDriverOptionDC("<datacenter_name>", null, null)
 ```
 
 #### 📘 Cql Keyspace
