@@ -285,8 +285,7 @@ The seed node `dc1n1` will start first, `dc1n2` will wait for 30s and `dc1n3` fo
 ```bash
 docker-compose up -d dc1n1 dc1n2 dc1n3
 ```
-
-*Expected output*
+🖥️
 ```
 Creating sdk-stargate-full_dc1n1_1 ... done
 Creating sdk-stargate-full_dc1n2_1 ... done
@@ -300,8 +299,7 @@ All containers will start right away but the nodes will follow the boostrapping 
 ```bash
 docker-compose ps
 ```
-
-*Expected output*
+🖥️
 ```
           Name                         Command               State                                        Ports                                      
 -----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -316,8 +314,7 @@ sdk-stargate-full_dc1n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7
 export dc1n1=`docker ps | grep dc1n1 | cut -b 1-12`
 docker exec -it $dc1n1 nodetool status
 ```
-
-*Expected output*: All nodes up (U) and normal (N), the datacenter of those first 3 nodes is `DC1`.
+🖥️ All nodes up (U) and normal (N), the datacenter of those first 3 nodes is `DC1`.
 ```
 Datacenter: DC1
 ===============
@@ -359,8 +356,7 @@ Note that if you want to work with your cluster, you need to wotk with port `905
 ```bash
 docker-compose up -d dc2n1 dc2n2 dc2n3
 ```
-
-*Expected output*
+🖥️
 ```
 Creating sdk-stargate-full_dc2n1_1 ... done
 Creating sdk-stargate-full_dc2n2_1 ... done
