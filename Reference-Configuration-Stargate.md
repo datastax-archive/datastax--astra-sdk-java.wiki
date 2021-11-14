@@ -36,18 +36,21 @@ A Stargate node is a similar to an Apache Cassandra™ node with the option `-Dc
 ## 2. Stargate Client Design Principles
 
 A Stargate node exposes multiple API(s) with multiple technologies and format (rest, graphql, grpc, cql..). Clients already in Java exist for each of theose technology.
-- **For CqlSession**: [DataStax java drivers](https://docs.datastax.com/en/developer/java-driver/) have been developed for ages 
-- **For Rest**: There are multiple http clients available: [JDK11](https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpClient.html), [RestEasy](https://resteasy.github.io/), [Spring Rest Template](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/client/RestTemplate.html), [Apache Http Components](https://hc.apache.org/httpcomponents-client-5.1.x/index.html)....
-- **For GraphQL**: All of the http client listed above, [Netflix DGS](https://netflix.github.io/dgs/getting-started/), [GraphqQL Java](https://www.graphql-java.com/), [Spring GraphQL](https://spring.io/projects/spring-graphql)
-- **For gRPC**: The [core grpc client](https://www.grpc.io/docs/languages/java/basics/), the [Stargate gRPC client](https://github.com/stargate/stargate/tree/master/grpc-proto)...
+
+| Interface  | Rational |
+|---|---|
+| **CqlSession** | [DataStax java drivers](https://docs.datastax.com/en/developer/java-driver/) have been developed for ages  |
+| **Rest** | There are multiple http clients available: [JDK11](https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpClient.html), [RestEasy](https://resteasy.github.io/), [Spring Rest Template](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/client/RestTemplate.html), [Apache Http Components](https://hc.apache.org/httpcomponents-client-5.1.x/index.html).... |
+| **GraphQL** | All of the http client listed above, [Netflix DGS](https://netflix.github.io/dgs/getting-started/), [GraphqQL Java](https://www.graphql-java.com/), [Spring GraphQL](https://spring.io/projects/spring-graphql) |
+| **gRPC** | The [core grpc client](https://www.grpc.io/docs/languages/java/basics/), the [Stargate gRPC client](https://github.com/stargate/stargate/tree/master/grpc-proto)... |
 
 There is **nothing wrong** picking one of those to work with Stargate based on your needs. So why a SDK ? The purpose is to simplify configuration and usage. It also brings some additional features like Object Mapping, findAll, load balancing, failover, monitoring... 
 
-#### Here are the design principles :
+#### Design principles :
 
-1. Users should need a single class to setup the SDK [StargateClientConfig](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/config/StargateClientConfig.java) with multiple ways to load the configuration (builders, yaml) and extension points to create your own.
+1. Users need a **single class to setup** the SDK [StargateClientConfig](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/config/StargateClientConfig.java) with multiple ways to load the configuration (builders, yaml) and extension points to create your own.
 
-2. Users should need a single class to use the SDK [StargateClient](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/StargateClient.java).
+2. Users need a **single class to use** the SDK [StargateClient](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/StargateClient.java).
 
 ```java
 StargateClient sdk = StargateClient.builder().build();
@@ -57,7 +60,7 @@ ApiGrpcClient apiGrpc.           = sdk.apiGrpc();
 ApiGraphQLClient apiGraphClient  = sdk.apiGraphQL();         
 ```
 
-3. Keep it Simple Stupid (KISS). A fluent Api is a great way to guide developers in the usage of the different functions available. As an example, try to find what this code is doing without any other further documentation:
+3. **Keep it Simple Stupid (KISS)**. A fluent Api is a great way to guide developers in the usage of the different functions available. As an example, try to find what this code is doing without any other further documentation:
 
 ```java
 // 
@@ -71,7 +74,7 @@ Stream <Document<String>> familyDoe = sdk
      .build(), String.class);
 ```
 
-4. Do not reinvent the wheel. 
+4. **Do not reinvent the wheel** Reuse existing client and integrate them.
 
 - **For CqlSession**: Wrap DataStax java driver **without hiding any possible customizations** 
 - **For Rest**: We pick [Apache Http Components](https://hc.apache.org/httpcomponents-client-5.1.x/index.html) to limit dependencies to third-party and backward compatibility with JDK8.
@@ -80,7 +83,7 @@ Stream <Document<String>> familyDoe = sdk
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/design-principles.png?raw/true" />
 
-5. Initialize clients for Api(s) that can be used with no errors message for others:
+5. Initialize **only clients that can be used** with no errors message for others:
 
 ```bash
 Initializing [StargateClient]
