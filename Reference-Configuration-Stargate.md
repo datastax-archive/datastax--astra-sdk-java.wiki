@@ -103,13 +103,13 @@ In the following table we will decribe the different parameters in the Builder
 StargateClientConfig config = StargateClient.builder();
 ```
 
-#### 📘 Local Datacenter 
+#### 📘 `LocalDatacenter`
 *This parameter is always required. Define what should the current datacenter. Since driver 4x the parameter is required for the cql native drivers and it will also desing on which set of stargate nodes to start with for the different apis.*
 ```java
 config.withLocalDatacenter("<datacenter_name>")
 ```
 
-#### 📘 Stargate Node for local datacenter
+#### 📘 `ApiNode`: Stargate Node for local datacenter
 *Define a stargate node for the stateless APIs. It will be part of local datacenter *
 ```java
 config.withApiNode(
@@ -117,12 +117,18 @@ config.withApiNode(
       port_graphql, port_rest, port_grpc))
 ```
 
-#### 📘 Stargate Node for specified Datacenter
+#### 📘 `ApiNodeDC`: Stargate Node for specified Datacenter
 *Define a stargate node for the stateless APIs. It will be part of datacenter `DCname`*
 ```java
 config.withApiNodeDC("DCname", 
    new StargateNodeConfig("name", "host", port_auth, 
       port_graphql, port_rest, port_grpc))
+```
+
+#### 📘 `ApplicationName`
+*Populate application name field in CqlSession.*
+```java
+config.withApplicationName("appp")
 ```
 
 #### 📘 Credentials
@@ -131,137 +137,232 @@ config.withApiNodeDC("DCname",
 config.withAuthCredentials("username", "password")
 ```
 
-#### 📘 Static token
+#### 📘 `ApiToken`: Static token
 *If provided, the token will override any token provider. This is how Astra token are passed to the component.*
 ```java
 config.withApiToken("token")
 ```
 
-#### 📘 Token provider for current datacenter
+#### 📘 `ApiTokenProvider`: Token provider for current datacenter
 *A token provider will try to generate a token against some authentication url. You can specify dedicated token provider to avoid stargate nodes to be used for the authentication. As no datacenter provided it will use the current datacenter.*
 ```java
 config.withApiTokenProvider("url1", "url2")
 ```
 
-#### 📘  Token provider for specified datacenter
+#### 📘 `ApiTokenProviderDC`: Token provider for specified datacenter
 *A token provider will try to generate a token against some authentication url. You can specify dedicated token provider to avoid stargate nodes to be used for the authentication. As no datacenter provided it will the specified datacenter.*
 ```java
 config.withApiTokenProviderDC("<datacenter_name>", "url1", "url2")
-```
-     
-#### 📘 Application Name
-*Populate application name field in CqlSession.*
-```java
-config.withApplicationName("appp")
-```                
+```            
 
-#### 📘 Cloud Secure Bundle
+#### 📘 `CloudSecureBundle`: SCB for current Astra region
 *Cloud Secure Bundle File used with Astra deployment. The localDatacenter should match the region name.*
 ```java
 config.withCqlCloudSecureConnectBundle("/tmp/scb")
 ```
 
-#### 📘 Cloud Secure Bundle
+#### 📘 `CloudSecureBundleDC`: SCB for target Astra region
 *Cloud Secure Bundle File used with Astra deployment. The DCname should match the target astra region.
 ```java
 config.withCqlCloudSecureConnectBundleDC("<datacenter_name>", "/tmp/scb")
 ```                
 
-#### 📘 Consistency Level for current datacenter
+#### 📘 `ConsistencyLevel`: for current datacenter
 *Override the default consistency level (`LOCAL_QUORUM`). The consistency level can be changed at each request.*
 ```java
 config.withCqlConsistencyLevel(ConsistencyLevel.LOCAL_QUORUM)
 ```
 
-#### 📘 Consistency Level for target Datacenter
+#### 📘 `Consistency Level`: for target Datacenter
 *Override the default consistency level (`LOCAL_QUORUM`) for a specified datacenter. The consistency level can be changed at each request.*
 ```java
 config.withCqlConsistencyLevelDC("<datacenter_name>", ConsistencyLevel.LOCAL_QUORUM)
 ```
 
-#### 📘 Cql Contact Points
-* 
+#### 📘 `CqlContactPoints`: For current datacenter
+*Needed to initiate connection to Cassandra nodes on current datacenter, one is enough, 2 is recommended if first is not available. (try to spot the seeds if possible)*
 ```java
 config.withCqlContactPoints("localhost:9052")
 ```
 
-#### 📘 Cql Contact Points for a specified datacenter
-
+#### 📘 `CqlContactPointsDC`: For target datacenter
+*Needed to initiate connection to Cassandra nodes on targate datacenter, one is enough, 2 is recommended if first is not available. (try to spot the seeds if possible)*
 ```java
 config.withCqlContactPointsDC("<datacenter_name>", "localhost:9062")
 ```
         
-#### 📘 Cql Driver Configuration
+#### 📘 `DriverConfigurationFile`: load configuration for driver file
+*If `application.conf` is part of your classpath it would be loaded but you may want to provide your own external file.*
 ```java
 config.withCqlDriverConfigurationFile(null)
 ```
    
-#### 📘 Driver Configuration Loader
-             
+#### 📘 `DriverConfigurationLoader`: load configuration for driver programmatically
+*Allow configuration through programmatic configuration loader*
 ```java
 config.withCqlDriverConfigurationLoader(null)
 ```
                 
-#### 📘 Driver Cql Option for local datacenter
+#### 📘 `CqlDriverOption`: Driver Cql Option for local datacenter
+*Each property in `application.conf` is identified by a key. Sometimes you want those keys to be set programmatically. Here the `OptionsMap` will be updated with this property.
 
 ```java
 config.withCqlDriverOption(null, null)
 ```
        
-#### 📘 Driver Cql Option for a specified datacenter
-         
+#### 📘 `CqlDriverOptionDC`: Driver Cql Option for target datacenter
+*Each property in `application.conf` is identified by a key. Sometimes you want those keys to be set programmatically. Here the `OptionsMap` will be updated with this property. This key will be defined in an execution profile of name `<datacenter_name>`. Each DC will have its own execution profile.
+
 ```java
 config.withCqlDriverOptionDC("<datacenter_name>", null, null)
 ```
 
-#### 📘 Cql Keyspace
-                
+#### 📘 `CqlKeyspace`: working Keyspace
+*Set current keyspace in the cqlSession.*
 ```java
 config.withCqlKeyspace(null)
 ```
                 
-#### 📘 Cql Metrics Registry
-
+#### 📘 `CqlMetricsRegistry`: Cql Metrics Registry
+*Setup metrics (Dropwizard) at Cql driver level.*
 ```java
 config.withCqlMetricsRegistry(null)
 ```
 
-#### 📘 Cql Request tracker
-                
+#### 📘 `CqlRequestTracker`: Cql drivers request tracker 
+*Setup request tracker at Cql driver level.*            
 ```java
 config.withCqlRequestTracker(null)
 ```
    
-#### 📘 Cql Session builder customizer
-             
+#### 📘 `CqlSessionBuilderCustomizer` Cql Session builder customizer
+*Allow programmatic external configuration before creating `CqlSession`
 ```java
 config.withCqlSessionBuilderCustomizer(null)
 ```
 
-#### 📘 Http request configurations
-                
+#### 📘 `HttpRequestConfig`: Http request configurations
+*Fine tuning HTTP requests with [ClientConfiguration](https://github.com/apache/httpcomponents-client/blob/5.1.x/httpclient5/src/test/java/org/apache/hc/client5/http/examples/ClientConfiguration.java) (timeouts, keepalive, pooling...). Default are `20` seconds for timeouts.
 ```java
-config.withHttpRequestConfig(null)
+config.withHttpRequestConfig(RequestConfig.custom()
+   .setCookieSpec(StandardCookieSpec.STRICT)
+   .setExpectContinueEnabled(true)
+   .setConnectionRequestTimeout(Timeout.ofSeconds(5))
+   .setConnectTimeout(Timeout.ofSeconds(5))
+   .setTargetPreferredAuthSchemes(Arrays.asList(StandardAuthScheme.NTLM, StandardAuthScheme.DIGEST))
+   .build())
 ```
 
-#### 📘 Http retry configurations
-                
+#### 📘 `HttpRetryConfig`: Http retry configurations
+*Fine tuning for Http retries. But default a call is retried 3 times before the resources is considered unavailable by the internal load balancer. The retries are done in exponential backoff, after 100 millis, 200 millis and 400 millis.
 ```java
-config.withHttpRetryConfig(null)
+config.withHttpRetryConfig(new RetryConfigBuilder()
+   .retryOnAnyException()
+   .withDelayBetweenTries(Duration.ofMillis(100))
+   .withExponentialBackoff()
+   .withMaxNumberOfTries(3)
+   .build();)
 ```
   
-#### 📘 Http Observers
-              
+#### 📘 `HttpObservers`: Monitoring Observers
+
+*Define your observer and get notified for each request and retry. The class should implement `ApiInvocationObserver`.*
+
 ```java
-config.withHttpObservers(null)
+public class SampleHttpObserver implements ApiInvocationObserver {
+
+    /** {@inheritDoc} */
+    @Override
+    public void onCall(ApiInvocationEvent event) {
+        System.out.println(event.getHost());
+    }
+    /** {@inheritDoc} */
+    @Override
+    public void onHttpSuccess(Status<String> s) {}
+
+    /** {@inheritDoc} */
+    @Override
+    public void onHttpCompletion(Status<String> s) {}
+
+    /** {@inheritDoc} */
+    @Override
+    public void onHttpFailure(Status<String> s) {}
+
+    /** {@inheritDoc} */
+    @Override
+    public void onHttpFailedTry(Status<String> s) {}
+}
 ```
+*You can register an observer by its name*
+```java
+config.addHttpObserver("sample", new SampleHttpObserver());
+```
+
+*You can register all observer by providing a Map*
+```java
+Map<String, ApiInvocationObserver> observers = new HashMap<>();
+observers.put("sample", new SampleHttpObserver());
+observers.put("log", new AnsiLoggerObserver());
+config.withHttpObservers(observers)
+```
+
+2 observers are provided out of the box `AnsiLoggerObserver` and `AnsiLoggerObserverLight`.
  
-#### 📘 Disable Cql Session
+#### 📘 `withoutCqlSession`: Disable Cql Session
+*To enforce a stateless client with no usage of the cqlSession you can disable CQL with this flag*
            
 ```java
 config.withoutCqlSession()
 ```
 
+#### FullSample
+
+```java
+public StargateClient setupStargate() {
+ return StargateClient.builder()
+  .withApplicationName("FullSample")
+    
+  // Setup DC1
+  .withLocalDatacenter("DC1")
+  .withAuthCredentials("cassandra", "cassandra")
+  .withCqlContactPoints("localhost:9052")
+  .withCqlKeyspace("system")
+  .withCqlConsistencyLevel(ConsistencyLevel.LOCAL_QUORUM)
+  .withCqlDriverOption(TypedDriverOption.CONNECTION_CONNECT_TIMEOUT, Duration.ofSeconds(10))
+  .withCqlDriverOption(TypedDriverOption.CONNECTION_INIT_QUERY_TIMEOUT, Duration.ofSeconds(10))
+  .withCqlDriverOption(TypedDriverOption.CONNECTION_SET_KEYSPACE_TIMEOUT, Duration.ofSeconds(10))
+  .withCqlDriverOption(TypedDriverOption.CONTROL_CONNECTION_TIMEOUT, Duration.ofSeconds(10))
+  .withApiNode(new StargateNodeConfig("dc1s1", "localhost", 8081, 8082, 8080, 8083))
+  .withApiNode(new StargateNodeConfig("dc1s2", "localhost", 9091, 9092, 9090, 9093))
+                
+  // Setup DC2
+  .withApiNodeDC("DC2", new StargateNodeConfig("dc2s1", "localhost", 6061, 6062, 6060, 6063))
+  .withApiNodeDC("DC2", new StargateNodeConfig("dc2s2", "localhost", 7071, 7072, 7070, 7073))
+  .withCqlContactPointsDC("DC2", "localhost:9062")
+  .withCqlDriverOptionDC("DC2",TypedDriverOption.CONNECTION_CONNECT_TIMEOUT, Duration.ofSeconds(10))
+  .withCqlDriverOptionDC("DC2",TypedDriverOption.CONNECTION_INIT_QUERY_TIMEOUT, Duration.ofSeconds(10))
+  .withCqlDriverOptionDC("DC2",TypedDriverOption.CONNECTION_SET_KEYSPACE_TIMEOUT, Duration.ofSeconds(10))
+  .withCqlDriverOptionDC("DC2",TypedDriverOption.CONTROL_CONNECTION_TIMEOUT, Duration.ofSeconds(10))
+                
+  // Setup HTTP
+  .withHttpRequestConfig(RequestConfig.custom()
+    .setCookieSpec(StandardCookieSpec.STRICT)
+    .setExpectContinueEnabled(true)
+    .setConnectionRequestTimeout(Timeout.ofSeconds(5))
+    .setConnectTimeout(Timeout.ofSeconds(5))
+    .setTargetPreferredAuthSchemes(Arrays.asList(StandardAuthScheme.NTLM, StandardAuthScheme.DIGEST))
+    .build())
+  .withHttpRetryConfig(new RetryConfigBuilder()
+    .retryOnAnyException()
+    .withDelayBetweenTries( Duration.ofMillis(100))
+    .withExponentialBackoff()
+    .withMaxNumberOfTries(10)
+    .build())
+  .addHttpObserver("logger_light", new AnsiLoggerObserver())
+  .addHttpObserver("logger_full", new AnsiLoggerObserverLight())
+  .build();
+}
+```
 
 
 ## 4. Load-Balancing and Failover
