@@ -112,13 +112,17 @@ config.withLocalDatacenter("<dcName>")
 #### Stargate Node for current local datacenter
 *Define a stargate node for the stateless APIs. It will be part of local datacenter *
 ```java
-config.withApiNode(new StargateNodeConfig("name", "host", port_auth, port_graphql, port_rest, port_grpc))
+config.withApiNode(
+  new StargateNodeConfig("name", "host", port_auth, 
+      port_graphql, port_rest, port_grpc))
 ```
 
 #### Stargate Node for current specified Datacenter
 *Define a stargate node for the stateless APIs. It will be part of datacenter `DCname`*
 ```java
-config.withApiNodeDC("DCname", new StargateNodeConfig("name", "host", port_auth, port_graphql, port_rest, port_grpc))
+config.withApiNodeDC("DCname", 
+   new StargateNodeConfig("name", "host", port_auth, 
+      port_graphql, port_rest, port_grpc))
 ```
 
 #### Credentials
@@ -133,6 +137,7 @@ config.withAuthCredentials("username", "password")
 config.withApiToken("token")
 ```
 
+#### Provide a Token provider
 ```java
 config.withApiTokenProvider("url1", "url2")
 ```
@@ -144,72 +149,85 @@ config.withApiTokenProviderDC("DC2", "url1", "url2")
 
 ```java
 config.withApiTokenProviderDC("DC1", new ApiTokenProviderSimple("", "", ""))
+```
                 
-                .withApplicationName("appp")
-                
-                .withCqlCloudSecureConnectBundle(null) // path  of SCB for current DC
-                .withCqlCloudSecureConnectBundleDC("DC1", null) // path  of SCB for current a DC
-                
-                .withCqlConsistencyLevel(ConsistencyLevel.LOCAL_QUORUM)
-                .withCqlConsistencyLevelDC("DC1", ConsistencyLevel.LOCAL_QUORUM)
-                
-                .withCqlContactPoints("localhost:9052")
-                .withCqlContactPointsDC("DC2", "localhost:9062")
-                
-                .withCqlDriverConfigurationFile(null)
-                
-                .withCqlDriverConfigurationLoader(null)
-                
-                .withCqlDriverOption(null, null)
-                
-                .withCqlDriverOptionDC("DC2", null, null)
-                
-                .withCqlKeyspace(null)
-                
-                .withCqlMetricsRegistry(null)
-                
-                .withCqlRequestTracker(null)
-                
-                .withCqlSessionBuilderCustomizer(null)
-                
-                .withHttpRequestConfig(null)
-                
-                .withHttpRetryConfig(null)
-                
-                .withHttpObservers(null)
-                
-                .withoutCqlSession()
-
-**📘 (c) Overview of parameters for `StargateClient.builder`**
-
-| Param Name  | REST and Doc APIs | GraphQL API | CqlSession API |
-|---|---|---|---|
-| username | `required` | `required` | `required` |
-| password | `required` | `required` |  `required` |
-| Authentication endpoint | `required` | `required` | -- |
-| Rest Api endpoint | `required` | -- | -- |
-| GraphQL Api endpoint | -- | `required` | -- |
-| Contact Points | -- | -- | `required` |
-| Local DataCenter Name (`localDc`)| -- | -- | `required` |
-| keyspace | -- |  -- | `optional` |
-
-
-
+```java
+config.withApplicationName("appp")
+```                
 
 ```java
-StargateClient client = StargateClient.builder()
-  .username("k8ssandra-superuser")           // Mandatory username
-  .password("JxzrPOnvDGqfEOQ0EySQ")          // Mandatory password
-  .endPointAuth("http://localhost:8081")     // Mandatory authencation url, defaulting to http://localhost:8081
-  .endPointRest("http://localhost:8082")     // Rest and Document Apis
-  .endPointGraphQL("http://localhost:8080")  // GraphQL Api
-  
-  // Cqlsession Only
-  .addCqlContactPoint("127.0.0.", 9042)      // Contact Point
-  .localDc("dc1")                            // Local Datacenter is mandatory driver 4x+
-  .keypace("ks1")                            // (optional) Set your keyspace
-  .build();
+config.withCqlCloudSecureConnectBundle(null) // path  of SCB for current DC
 ```
+
+```java
+config.withCqlCloudSecureConnectBundleDC("DC1", null) // path  of SCB for current a DC
+```                
+
+```java
+config.withCqlConsistencyLevel(ConsistencyLevel.LOCAL_QUORUM)
+```
+
+```java
+config.withCqlConsistencyLevelDC("DC1", ConsistencyLevel.LOCAL_QUORUM)
+```
+                
+```java
+config.withCqlContactPoints("localhost:9052")
+```
+
+```java
+config.withCqlContactPointsDC("DC2", "localhost:9062")
+```
+                
+```java
+config.withCqlDriverConfigurationFile(null)
+```
+                
+```java
+config.withCqlDriverConfigurationLoader(null)
+```
+                
+```java
+config.withCqlDriverOption(null, null)
+```
+                
+```java
+config.withCqlDriverOptionDC("DC2", null, null)
+```
+                
+```java
+config.withCqlKeyspace(null)
+```
+                
+```java
+config.withCqlMetricsRegistry(null)
+```
+                
+```java
+config.withCqlRequestTracker(null)
+```
+                
+```java
+config.withCqlSessionBuilderCustomizer(null)
+```
+                
+```java
+config.withHttpRequestConfig(null)
+```
+                
+```java
+config.withHttpRetryConfig(null)
+```
+                
+```java
+config.withHttpObservers(null)
+```
+                
+```java
+config.withoutCqlSession()
+```
+
+
 
 
 
