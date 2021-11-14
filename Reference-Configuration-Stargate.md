@@ -14,17 +14,13 @@ Apache Cassandra™ is a distributed database where you can expect the clusters 
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-cassandra.png?raw/true" />
 
-:information_source:
-> *Not all gossiping links have been represented on the schema for clarity reason*
+:information_source: *Not all gossiping links have been represented on the schema for clarity reason*
 
 A Stargate node is a similar to an Apache Cassandra™ node with the option `-Dcassandra.join_ring=false` as it will not store data but will join the cluster. You can use the cqlEndpoint in the same way as a Cassandra node. For the differents APIs (rest, graphql, grpc) you need a security token that you will pass through the headers. Tokens are shared across Stargate nodes with a keyspace named `data_endpoint_auth`. The token are valid for `1800` seconds by default. The replication factor of this keyspace should match the topology of your cluster (*same as `system_auth`*)
 
-<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-stargate.png?raw/true" />
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-stargate.png?raw/true" width="600px"/>
 
-ℹ️. **More Informations on the schema**
-- *Not all gossiping links have been represented on the schema for clarity reason*
-- *Endpoint colors represent the format of the interfaces.*
-- *Names of the nodes are the one used in the sample `docker-compose` and should be read as follow: `dc1s1` stargate node 1 of dc1, `dc1n2`, cassandra node 2 of dc1...*
+:information_source: *Names of nodes are used in the chapter 5 to illustrate load-balancing and provided to you in the [`docker-compose.yml`](https://github.com/datastax/astra-sdk-java/blob/main/docs/samples/sdk-stargate-full/docker-compose.yml). It should be read as follow: `dc1s1` stargate node 1 of dc1, `dc1n2`, cassandra node 2 of dc1...*
 
 ## 2. Stargate Client Design Principles
 
@@ -388,15 +384,13 @@ The `StargateClient` will perform:
 
 **In the following walkthrough we will illustrate how the load-balancing and failover works.**
 
-:warning: *Prerequisite*
-  >Having [Docker](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-docker), [Java](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-java-development-kit-jdk-8), [Maven](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-apache-maven) and an IDE installed as detailed in Quickstart.
+:warning: **Prerequisites**
+  >Having [Docker](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-docker), [Java](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-java-development-kit-jdk-8), [Maven](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate#-apache-maven) and an IDE installed as detailed in Quickstart + Allocate **`12 GB`** of memory to Docker (we will launch 10 containers)
 
-  >Allocate **`12 GB`** of memory to Docker (we will launch 10 containers)
+### 5a. Start DC1
 
 :information_source:
 > *Code of this demonstration is available for download :inbox_tray: [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-stargate-full).*
-
-### 4a. Start DC1
 
 #### ✅ Start nodes in DC1 `dc1n1`, `dc1n2`, `dc1n3`
 
@@ -405,7 +399,7 @@ The seed node `dc1n1` will start first, `dc1n2` will wait for 30s and `dc1n3` fo
 ```bash
 docker-compose up -d dc1n1 dc1n2 dc1n3
 ```
-🖥️
+> 🖥️ Expected output
 ```
 Creating sdk-stargate-full_dc1n1_1 ... done
 Creating sdk-stargate-full_dc1n2_1 ... done
@@ -419,7 +413,7 @@ All containers will start right away but the nodes will follow the boostrapping 
 ```bash
 docker-compose ps
 ```
-🖥️
+> 🖥️ Expected output
 ```
           Name                         Command               State                                        Ports                                      
 -----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -434,7 +428,7 @@ sdk-stargate-full_dc1n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7
 export dc1n1=`docker ps | grep dc1n1 | cut -b 1-12`
 docker exec -it $dc1n1 nodetool status
 ```
-🖥️ All nodes up (U) and normal (N), the datacenter of those first 3 nodes is `DC1`.
+> 🖥️ Expected output: Nodes are up (U) and normal (N), datacenter is `DC1`.
 ```
 Datacenter: DC1
 ===============
@@ -446,7 +440,7 @@ UN  172.21.0.3  187.74 KiB  256          33.0%             ae778688-b146-43db-a1
 UN  172.21.0.2  161.77 KiB  256          30.1%             d1d702ca-efd7-4f09-a192-4c5283cd20d1  rack1
 ```
 
-#### ✅ Change system_auth keyspace
+#### ✅ Alter keyspace `system_auth`
 
 ```bash
 export dc1n1_ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $dc1n1)
@@ -457,7 +451,9 @@ docker exec -it $dc1n1 \
    -e "ALTER KEYSPACE system_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3};"
 ```
 
-#### ✅ Create keyspace `data_endpoint_auth` for Stargate
+#### ✅ Create keyspace `data_endpoint_auth`
+
+ℹ️ *This keyspace is used by Stargate to store the authentication tokens.*
 
 ```bash
 docker exec -it $dc1n1_container_id \
@@ -467,16 +463,14 @@ docker exec -it $dc1n1_container_id \
    -e "DROP KEYSPACE IF EXISTS data_endpoint_auth;CREATE KEYSPACE data_endpoint_auth WITH replication = {'class':'NetworkTopologyStrategy', 'DC1': '3'} AND durable_writes = true;DESCRIBE KEYSPACE data_endpoint_auth;"
 ```
 
-Note that if you want to work with your cluster, you need to wotk with port `9052` for `DC1`.
+### 5b. Start DC2 (optional)
 
-### 4b. Start DC2 (optional)
-
-#### ✅ Start the seed and 2 nodes `dc2n1`, `dc2n2`, `dc2n3`
+#### ✅ Start seed and 2 nodes `dc2n1`, `dc2n2`, `dc2n3`
 
 ```bash
 docker-compose up -d dc2n1 dc2n2 dc2n3
 ```
-🖥️
+> 🖥️ Expected output
 ```
 Creating sdk-stargate-full_dc2n1_1 ... done
 Creating sdk-stargate-full_dc2n2_1 ... done
@@ -488,8 +482,7 @@ Creating sdk-stargate-full_dc2n3_1 ... done
 ```bash
 docker-compose ps
 ```
-
-*Expected output*
+> 🖥️ Expected output
 ```bash
           Name                         Command               State                                        Ports                                      
 -----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -507,7 +500,7 @@ sdk-stargate-full_dc2n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7
 docker exec -it $dc1n1 nodetool status
 ```
 
-*👁️  Expected output all nodes up (U) and normal (N)*
+> 🖥️ Expected output : nodes up (U) and normal (N)*
 ```
 Datacenter: DC1
 ===============
@@ -527,7 +520,7 @@ UN  172.21.0.7  183.05 KiB  256          34.1%             f942486f-3cea-4c69-aa
 UN  172.21.0.6  182.55 KiB  256          34.3%             2856108c-ac76-404e-ad6d-8818810c5b12  rack1
 ```
 
-#### ✅ Change system_auth keyspace
+#### ✅ Alter keysspace `system_auth`
 
 ```bash
 docker exec -it $dc1n1 \
@@ -537,7 +530,7 @@ docker exec -it $dc1n1 \
    -e "ALTER KEYSPACE system_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3, 'DC2' : 3};"
 ```
 
-#### ✅ Create keyspace `data_endpoint_auth` for Stargate
+#### ✅ Alter keyspace `data_endpoint_auth`
 
 ```bash
 docker exec -it $dc1n1 \
@@ -547,9 +540,7 @@ docker exec -it $dc1n1 \
    -e "ALTER KEYSPACE data_endpoint_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3, 'DC2' : 3};"
 ```
 
-Note that if you want to work with your cluster, you need to wotk with port `9062` for `DC1`.
-
-### $c. Start Stargate Nodes
+### 5c. Start Stargate Nodes
 
 #### ✅ Start nodes for `dc1`
 
@@ -563,5 +554,48 @@ docker-compose up -d dc1s1 dc1s2
 docker-compose up -d dc2s1 dc2s2
 ```
 
-### 4d. Configuration
+### 5d. Configuration
 
+Let us create a code that will loop forever interacting with each API and see how the project behave on errors
+
+```java
+
+```
+
+### 5e. Experimentations
+
+#### ✅ Start
+
+```
+Expecting LB in dc1s1 and dc1s2
+```
+
+#### ✅ Kill 1 stargate node in DC1
+
+```
+Expecting dc1s1 still up and running
+```
+
+#### ✅ Restart the stargate node in DC1
+
+```
+Expecting dc1s2 detection and  LB in dc1s1 and dc1s2
+```
+
+#### ✅ Kill both stargate node in DC1
+
+```
+Expecting failover on DC2
+```
+
+#### ✅ Restart nodes on DC1
+
+```
+Expecting no change, the DC are not autodetected
+```
+
+#### ✅ Force failover programmatically
+
+```
+expect switch
+```
