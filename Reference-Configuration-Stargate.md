@@ -95,14 +95,7 @@ Initializing [StargateClient]
 + API Grpc     :[ENABLED]
 ```
 
-## 3. Load-Balancing and Failover
-
-It is **recommended** to delegate load balancing and failover to infrastructure components. When Stargate is deployed in [K8ssandra](k8ssandra.io) or [AstraDB](astra.datastax.com) load-balancing is done for your through Kubernetes Services (*ingreess*)
-
-
-
-
-Astra is not required to work with the SDK. A standalone installation of Stargate exposes Rest,Document, Graph Apis but also the `CqlSession`. 
+## 3. Reference Configuration for StargateClient
 
 **📘 (a) Setup Stargate Instance**
 
@@ -141,11 +134,21 @@ StargateClient client = StargateClient.builder()
 | keyspace | -- |  -- | `optional` |
 
 
-## Start the Cluster
+## 4. Load-Balancing and Failover
 
-### 1. Start DC1
+- It is **recommended** to delegate load-balancing and failover cross Stargate nodes to infrastructure components. When Stargate is deployed in [K8ssandra](k8ssandra.io) or [AstraDB](astra.datastax.com) load-balancing is done for your through Kubernetes Services (*ingreess*)
 
-#### ✅ Step 1a: Start nodes in DC1 `dc1n1`, `dc1n2`, `dc1n3`
+- It is **recommended** to perform failover across regions/datacenters at application level with DNS based routing. Indeed if the failover is implemented at data layer we can see some spikes in the latencies (from 25ms to 150 ms in our tests on Astra).
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/loadbalancing-recommended.png?raw/true" />
+
+Still, the failover and load balancing can be implemented at client side within the SDK and this section describe how to do it. We will use the following architecture 
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-stargate.png?raw/true" />
+
+### 4a. Start DC1
+
+#### ✅ Start nodes in DC1 `dc1n1`, `dc1n2`, `dc1n3`
 
 The seed node `dc1n1` will start first, `dc1n2` will wait for 30s and `dc1n3` for 80s for each node to bootstrap one after the other.
 
@@ -160,7 +163,7 @@ Creating sdk-stargate-full_dc1n2_1 ... done
 Creating sdk-stargate-full_dc1n3_1 ... done
 ```
 
-#### ✅ Step 1b: Control your containers
+#### ✅ Control your containers
 
 All containers will start right away but the nodes will follow the boostrapping sequence.
 
@@ -177,7 +180,7 @@ sdk-stargate-full_dc1n2_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7
 sdk-stargate-full_dc1n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp     
 ```
 
-#### ✅ Step 1c: Control your Cassandra Nodes
+#### ✅ Control your Cassandra Nodes
 
 ```bash
 export dc1n1=`docker ps | grep dc1n1 | cut -b 1-12`
@@ -196,7 +199,7 @@ UN  172.21.0.3  187.74 KiB  256          33.0%             ae778688-b146-43db-a1
 UN  172.21.0.2  161.77 KiB  256          30.1%             d1d702ca-efd7-4f09-a192-4c5283cd20d1  rack1
 ```
 
-#### ✅ Step 1d: Change system_auth keyspace
+#### ✅ Change system_auth keyspace
 
 ```bash
 export dc1n1_ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $dc1n1)
@@ -207,7 +210,7 @@ docker exec -it $dc1n1 \
    -e "ALTER KEYSPACE system_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3};"
 ```
 
-#### ✅ Step 1e: Create keyspace `data_endpoint_auth` for Stargate
+#### ✅ Create keyspace `data_endpoint_auth` for Stargate
 
 ```bash
 docker exec -it $dc1n1_container_id \
@@ -219,9 +222,9 @@ docker exec -it $dc1n1_container_id \
 
 Note that if you want to work with your cluster, you need to wotk with port `9052` for `DC1`.
 
-### 2. Start DC2 (optional)
+### 4b. Start DC2 (optional)
 
-#### ✅ Step 2a: Start the seed and 2 nodes `dc2n1`, `dc2n2`, `dc2n3`
+#### ✅ Start the seed and 2 nodes `dc2n1`, `dc2n2`, `dc2n3`
 
 ```bash
 docker-compose up -d dc2n1 dc2n2 dc2n3
@@ -234,7 +237,7 @@ Creating sdk-stargate-full_dc2n2_1 ... done
 Creating sdk-stargate-full_dc2n3_1 ... done
 ```
 
-#### ✅ Step 1b: Control your containers
+#### ✅ Control your containers
 
 ```bash
 docker-compose ps
@@ -252,7 +255,7 @@ sdk-stargate-full_dc2n2_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7
 sdk-stargate-full_dc2n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp    
 ```
 
-#### ✅ Step 2c: Control your Cassandra Nodes
+#### ✅ Control your Cassandra Nodes
 
 ```bash
 docker exec -it $dc1n1 nodetool status
@@ -278,7 +281,7 @@ UN  172.21.0.7  183.05 KiB  256          34.1%             f942486f-3cea-4c69-aa
 UN  172.21.0.6  182.55 KiB  256          34.3%             2856108c-ac76-404e-ad6d-8818810c5b12  rack1
 ```
 
-#### ✅ Step 2d: Change system_auth keyspace
+#### ✅ Change system_auth keyspace
 
 ```bash
 docker exec -it $dc1n1 \
@@ -288,7 +291,7 @@ docker exec -it $dc1n1 \
    -e "ALTER KEYSPACE system_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3, 'DC2' : 3};"
 ```
 
-#### ✅ Step 2e: Create keyspace `data_endpoint_auth` for Stargate
+#### ✅ Create keyspace `data_endpoint_auth` for Stargate
 
 ```bash
 docker exec -it $dc1n1 \
@@ -300,16 +303,19 @@ docker exec -it $dc1n1 \
 
 Note that if you want to work with your cluster, you need to wotk with port `9062` for `DC1`.
 
-### 3. Start Stargate Nodes
+### $c. Start Stargate Nodes
 
-#### ✅ Step 3a: Start nodes for dc1
+#### ✅ Start nodes for `dc1`
 
 ```bash
 docker-compose up -d dc1s1 dc1s2
 ```
 
-#### ✅ Step 3b: Start nodes for dc2
+#### ✅ Start nodes for `dc2`
 
 ```bash
 docker-compose up -d dc2s1 dc2s2
 ```
+
+### 4d. Configuration
+
