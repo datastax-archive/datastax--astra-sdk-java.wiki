@@ -674,9 +674,40 @@ Http (200) on http://localhost:8082/v2/schemas/namespaces
 
 #### ✅ Kill both stargate node in DC1
 
-Expecting failover on DC2
+*As before if one node is down falling back to node 2, when both are unavailable fail over cross DC.*.
 ```
-
+DataCenter Name (cql) : DC1
+Http (200) on http://localhost:9090/graphql-schema
+Http (200) on http://localhost:9092/v2/schemas/keyspaces
+Http (200) on http://localhost:9092/v2/schemas/namespaces
+---
+Http (200) on http://localhost:9090/graphql-schema
+DataCenter Name (cql) : DC1
+org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec: Recoverable I/O exception (org.apache.hc.core5.http.NoHttpResponseException) caught when processing request to {}->http://localhost:9092
+com.datastax.stargate.sdk.utils.HttpApisClient : Failure on attempt 1/3 
+com.datastax.stargate.sdk.utils.HttpApisClient : Failed request GET on http://localhost:9092/v2/schemas/keyspaces/v2/schemas/keyspaces
+com.datastax.stargate.sdk.utils.HttpApisClient : Failure on attempt 2/3 
+com.datastax.stargate.sdk.utils.HttpApisClient : Failed request GET on http://localhost:9092/v2/schemas/keyspaces/v2/schemas/keyspaces
+com.datastax.stargate.sdk.utils.HttpApisClient : Failure on attempt 3/3 
+com.datastax.stargate.sdk.utils.HttpApisClient : Failed request GET on http://localhost:9092/v2/schemas/keyspaces/v2/schemas/keyspaces
+com.datastax.stargate.sdk.utils.HttpApisClient : Calls failed after 3 retries
+com.datastax.stargate.sdk.utils.HttpApisClient : Error for request [83e5afe0-6330-4502-8eb7-03b70bb3a0c1], url=http://localhost:9092/v2/schemas/keyspaces, method=GET, code=503, body=Response is empty, cannot contact endpoint, please check url
+com.datastax.stargate.sdk.StargateClient : A stargate node is down [dc1s2], falling back to another node...
+Http (503) on http://localhost:9092/v2/schemas/keyspaces
+com.datastax.stargate.sdk.loadbalancer.Loadbalancer[0;39m : Resources status after weight computation:
+com.datastax.stargate.sdk.loadbalancer.Loadbalancer[0;39m :  + dc1s1: 0.0
+com.datastax.stargate.sdk.loadbalancer.Loadbalancer[0;39m :  + dc1s2: 0.0
+com.datastax.stargate.sdk.StargateClient : No node available is localDc [DC1], falling back to another DC if available ...
+com.datastax.stargate.sdk.StargateClient : Fall back from DC1 to DC2
+Http (201) on http://localhost:7071/v1/auth
+Http (200) on http://localhost:6062/v2/schemas/keyspaces
+Http (200) on http://localhost:6062/v2/schemas/namespaces
+---
+Http (200) on http://localhost:7070/graphql-schema
+DataCenter Name (cql) : DC1
+Http (200) on http://localhost:6062/v2/schemas/keyspaces
+Http (200) on http://localhost:7072/v2/schemas/namespaces
+---
 ```
 
 #### ✅ Restart nodes on DC1
