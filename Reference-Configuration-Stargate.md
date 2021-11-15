@@ -516,11 +516,14 @@ UN  172.21.0.7  183.05 KiB  256          34.1%             f942486f-3cea-4c69-aa
 UN  172.21.0.6  182.55 KiB  256          34.3%             2856108c-ac76-404e-ad6d-8818810c5b12  rack1
 ```
 
-#### ✅ Alter keysspace `system_auth`
+#### ✅ Alter keyspace `system_auth`
 
 ```bash
-docker exec -it $dc1n1 \
- cqlsh $dc1n1_ip \
+export dc2n1=`docker ps | grep dc2n1 | cut -b 1-12`
+export dc2n1_ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $dc2n1)
+
+docker exec -it $dc2n1 \
+ cqlsh $dc2n1_ip \
    -u cassandra \
    -p cassandra \
    -e "ALTER KEYSPACE system_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3, 'DC2' : 3};"
@@ -529,8 +532,8 @@ docker exec -it $dc1n1 \
 #### ✅ Alter keyspace `data_endpoint_auth`
 
 ```bash
-docker exec -it $dc1n1 \
- cqlsh $dc1n1_ip \
+docker exec -it $dc2n1 \
+ cqlsh $dc2n1_ip \
    -u cassandra \
    -p cassandra \
    -e "ALTER KEYSPACE data_endpoint_auth WITH REPLICATION = {'class' : 'NetworkTopologyStrategy', 'DC1' : 3, 'DC2' : 3};"
@@ -551,6 +554,22 @@ docker-compose up -d dc2s1 dc2s2
 ```
 
 #### ✅ Control Cluster
+
+```
+docker exec -it $dc2n1 \
+ cqlsh $dc2n1_ip \
+   -u cassandra \
+   -p cassandra \
+   -e "SELECT data_center from system.local"
+```
+
+```
+ data_center
+-------------
+         DC2
+(1 rows)
+```
+
 ```
 docker-compose ps
 ```
@@ -621,8 +640,8 @@ docker-compose stop dc1s2
 Http (200) on http://localhost:8080/graphql-schema
 DataCenter Name (cql) : DC1
 org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec : Recoverable I/O exception (org.apache.hc.core5.http.NoHttpResponseException) caught when processing request to {}->http://localhost:9092
-com.datastax.stargate.sdk.utils.HttpApisClient [0;39m : Failure on attempt 1/3 
-com.datastax.stargate.sdk.utils.HttpApisClient [0;39m : Failure on attempt 2/3 
+com.datastax.stargate.sdk.utils.HttpApisClient : Failure on attempt 1/3 
+com.datastax.stargate.sdk.utils.HttpApisClient : Failure on attempt 2/3 
 com.datastax.stargate.sdk.utils.HttpApisClient [0;39m : Failure on attempt 3/3 
 com.datastax.stargate.sdk.utils.HttpApisClient [0;39m : Calls failed after 3 retries
 com.datastax.stargate.sdk.utils.HttpApisClient [0;39m : Error for request [a9fa5eea-9a07-4846-9c94-192b47bceddb], url=http://localhost:9092/v2/schemas/keyspaces, method=GET, code=503, body=Response is empty, cannot contact endpoint, please check url
