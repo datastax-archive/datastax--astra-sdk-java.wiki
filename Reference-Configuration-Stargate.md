@@ -672,7 +672,7 @@ Http (200) on http://localhost:9092/v2/schemas/keyspaces
 Http (200) on http://localhost:8082/v2/schemas/namespaces
 ```
 
-#### ✅ Kill both stargate node in DC1
+#### ✅  Kill both stargate node in DC1
 
 *As before if one node is down falling back to node 2, when both are unavailable fail over cross DC.*.
 ```
@@ -704,7 +704,7 @@ Http (200) on http://localhost:6062/v2/schemas/keyspaces
 Http (200) on http://localhost:6062/v2/schemas/namespaces
 ---
 Http (200) on http://localhost:7070/graphql-schema
-DataCenter Name (cql) : DC1
+DataCenter Name (cql) : DC2
 Http (200) on http://localhost:6062/v2/schemas/keyspaces
 Http (200) on http://localhost:7072/v2/schemas/namespaces
 ---
