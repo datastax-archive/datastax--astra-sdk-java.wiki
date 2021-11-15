@@ -717,7 +717,9 @@ com.datastax.stargate.sdk.loadbalancer.Loadbalancer[0;39m : Resources status af
 com.datastax.stargate.sdk.loadbalancer.Loadbalancer[0;39m :  + dc1s1: 0.0
 com.datastax.stargate.sdk.loadbalancer.Loadbalancer[0;39m :  + dc1s2: 0.0
 com.datastax.stargate.sdk.StargateClient : No node available is localDc [DC1], falling back to another DC if available ...
-com.datastax.stargate.sdk.StargateClient : Fall back from DC1 to DC2
+com.datastax.stargate.sdk.StargateClient : Using DataCenter [DC2]
+com.datastax.stargate.sdk.StargateClient : + CqlSession   :[ ENABLED] with keyspace [system] and dc [DC2 ]
+com.datastax.stargate.sdk.StargateClient : Failover from DC1 to DC2
 Http (201) on http://localhost:7071/v1/auth
 Http (200) on http://localhost:6062/v2/schemas/keyspaces
 Http (200) on http://localhost:6062/v2/schemas/namespaces
@@ -726,19 +728,6 @@ Http (200) on http://localhost:7070/graphql-schema
 DataCenter Name (cql) : DC2
 Http (200) on http://localhost:6062/v2/schemas/keyspaces
 Http (200) on http://localhost:7072/v2/schemas/namespaces
----
-```
-
-#### ✅ Restart nodes on DC1
-
-```
-Expecting no change, the DC are not autodetected
-```
-
-#### ✅ Force failover programmatically
-
-```
-expect switch
 ```
 
 ℹ️  *Code of this demonstration is available for download :inbox_tray: [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-stargate-full).*
