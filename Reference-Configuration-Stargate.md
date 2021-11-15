@@ -590,26 +590,93 @@ Let us create a code that will loop forever interacting with each API and see ho
 
 #### ✅ Start
 
+*Expecting LB in dc1s1 and dc1s2* (`9090,9092` and `8080,8082`)
 ```
-Expecting LB in dc1s1 and dc1s2
+DataCenter Name (cql) : DC1
+Http (201) on http://localhost:9091/v1/auth
+Http (200) on http://localhost:8082/v2/schemas/keyspaces
+Http (200) on http://localhost:8082/v2/schemas/namespaces
+---
+DataCenter Name (cql) : DC1
+Http (200) on http://localhost:9090/graphql-schema
+Http (200) on http://localhost:8082/v2/schemas/keyspaces
+Http (200) on http://localhost:9092/v2/schemas/namespaces
+---
+DataCenter Name (cql) : DC1
+Http (200) on http://localhost:8080/graphql-schema
+Http (200) on http://localhost:9092/v2/schemas/keyspaces
+Http (200) on http://localhost:8082/v2/schemas/namespaces
+---
 ```
 
-#### ✅ Kill 1 stargate node in DC1
+#### ✅ Kill stargate node dc1s2
 
 ```
-Expecting dc1s1 still up and running
+docker-compose stop dc1s2
+```
+
+*Detect failure, balance load, expecting `dc1s1` still up and running (8080)*
+```
+---
+Http (200) on http://localhost:8080/graphql-schema
+DataCenter Name (cql) : DC1
+org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec : Recoverable I/O exception (org.apache.hc.core5.http.NoHttpResponseException) caught when processing request to {}->http://localhost:9092
+com.datastax.stargate.sdk.utils.HttpApisClient [0;39m : Failure on attempt 1/3 
+com.datastax.stargate.sdk.utils.HttpApisClient [0;39m : Failure on attempt 2/3 
+com.datastax.stargate.sdk.utils.HttpApisClient [0;39m : Failure on attempt 3/3 
+com.datastax.stargate.sdk.utils.HttpApisClient [0;39m : Calls failed after 3 retries
+com.datastax.stargate.sdk.utils.HttpApisClient [0;39m : Error for request [a9fa5eea-9a07-4846-9c94-192b47bceddb], url=http://localhost:9092/v2/schemas/keyspaces, method=GET, code=503, body=Response is empty, cannot contact endpoint, please check url
+Http (503) on http://localhost:9092/v2/schemas/keyspaces
+com.datastax.stargate.sdk.StargateClient : A stargate node is down [dc1s2], falling back to another node...
+Disabling... dc1s2
+com.datastax.stargate.sdk.loadbalancer.Loadbalancer: Resources status after weight computation:
+com.datastax.stargate.sdk.loadbalancer.Loadbalancer:  + dc1s2: 0.0
+com.datastax.stargate.sdk.loadbalancer.Loadbalancer:  + dc1s1: 100.0
+Http (200) on http://localhost:8082/v2/schemas/keyspaces
+Http (200) on http://localhost:8082/v2/schemas/namespaces
+---
+Http (200) on http://localhost:8080/graphql-schema
+DataCenter Name (cql) : DC1
+Http (200) on http://localhost:8082/v2/schemas/keyspaces
+Http (200) on http://localhost:8082/v2/schemas/namespaces
+---
 ```
 
 #### ✅ Restart the stargate node in DC1
 
 ```
-Expecting dc1s2 detection and  LB in dc1s1 and dc1s2
+docker-compose up -d
+```
+
+*Expecting dc1s2 detection and  LB in dc1s1 and dc1s2.*: Please check the logs as `dc1s2` can take while to be up, in between you can get `404` (node is not yet detected) and then `503` (node is starting). In the log the attempt `#3`. Now before this every 10s it tried and failed. 
+```
+[..] Using only node dc1s1
+Http (200) on http://localhost:8080/graphql-schema
+DataCenter Name (cql) : DC1
+com.datastax.stargate.sdk.loadbalancer.Loadbalancer: dc1s2 has reached ends of its unavailability period, putting it back in the pool
+com.datastax.stargate.sdk.loadbalancer.Loadbalancer : Resources status after weight computation:
+com.datastax.stargate.sdk.loadbalancer.Loadbalancer :  + dc1s2: 50.0
+com.datastax.stargate.sdk.loadbalancer.Loadbalancer:  + dc1s1: 50.0
+org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec[0;39m : Recoverable I/O exception (org.apache.hc.core5.http.NoHttpResponseException) caught when processing request to {}->http://localhost:9092
+com.datastax.stargate.sdk.utils.HttpApisClient : Failure on attempt 1/3 
+com.datastax.stargate.sdk.utils.HttpApisClient : Failed request GET on http://localhost:9092/v2/schemas/keyspaces/v2/schemas/keyspaces
+org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec[0;39m : Recoverable I/O exception (org.apache.hc.core5.http.NoHttpResponseException) caught when processing request to {}->http://localhost:9092
+com.datastax.stargate.sdk.utils.HttpApisClient : Failure on attempt 2/3 
+com.datastax.stargate.sdk.utils.HttpApisClient : Failed request GET on http://localhost:9092/v2/schemas/keyspaces/v2/schemas/keyspaces
+Http (200) on http://localhost:9092/v2/schemas/keyspaces
+Http (200) on http://localhost:9092/v2/schemas/namespaces
+---
+Http (200) on http://localhost:8080/graphql-schema
+DataCenter Name (cql) : DC1
+Http (200) on http://localhost:9092/v2/schemas/keyspaces
+Http (200) on http://localhost:8082/v2/schemas/namespaces
 ```
 
 #### ✅ Kill both stargate node in DC1
 
-```
 Expecting failover on DC2
+```
+
 ```
 
 #### ✅ Restart nodes on DC1
