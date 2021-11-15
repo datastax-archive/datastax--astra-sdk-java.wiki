@@ -452,7 +452,7 @@ docker exec -it $dc1n1 \
 ℹ️ *This keyspace is used by Stargate to store the authentication tokens.*
 
 ```bash
-docker exec -it $dc1n1_container_id \
+docker exec -it $dc1n1 \
  cqlsh $dc1n1_ip \
    -u cassandra \
    -p cassandra \
