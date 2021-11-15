@@ -550,6 +550,34 @@ docker-compose up -d dc1s1 dc1s2
 docker-compose up -d dc2s1 dc2s2
 ```
 
+#### ✅ Control Cluster
+```
+docker-compose ps
+```
+> 🖥️ Expected output
+```
+          Name                         Command               State                                                      Ports                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+sdk-stargate-full_dc1n1_1   docker-entrypoint.sh cassa ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 0.0.0.0:9052->9042/tcp,:::9052->9042/tcp, 9160/tcp                           
+sdk-stargate-full_dc1n2_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp                                                           
+sdk-stargate-full_dc1n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp                                                           
+sdk-stargate-full_dc1s1_1   ./starctl                        Up      0.0.0.0:8080->8080/tcp,:::8080->8080/tcp, 0.0.0.0:8081->8081/tcp,:::8081->8081/tcp,                        
+                                                                     0.0.0.0:8082->8082/tcp,:::8082->8082/tcp, 0.0.0.0:8083->8090/tcp,:::8083->8090/tcp,                        
+                                                                     0.0.0.0:9053->9042/tcp,:::9053->9042/tcp                                                                   
+sdk-stargate-full_dc1s2_1   ./starctl                        Up      0.0.0.0:9090->8080/tcp,:::9090->8080/tcp, 0.0.0.0:9091->8081/tcp,:::9091->8081/tcp,                        
+                                                                     0.0.0.0:9092->8082/tcp,:::9092->8082/tcp, 0.0.0.0:9093->8090/tcp,:::9093->8090/tcp,                        
+                                                                     0.0.0.0:9054->9042/tcp,:::9054->9042/tcp                                                                   
+sdk-stargate-full_dc2n1_1   docker-entrypoint.sh cassa ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 0.0.0.0:9062->9042/tcp,:::9062->9042/tcp, 9160/tcp                           
+sdk-stargate-full_dc2n2_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp                                                           
+sdk-stargate-full_dc2n3_1   docker-entrypoint.sh /bin/ ...   Up      7000/tcp, 7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp                                                           
+sdk-stargate-full_dc2s1_1   ./starctl                        Up      0.0.0.0:6060->8080/tcp,:::6060->8080/tcp, 0.0.0.0:6061->8081/tcp,:::6061->8081/tcp,                        
+                                                                     0.0.0.0:6062->8082/tcp,:::6062->8082/tcp, 0.0.0.0:6063->8090/tcp,:::6063->8090/tcp,                        
+                                                                     0.0.0.0:9063->9042/tcp,:::9063->9042/tcp                                                                   
+sdk-stargate-full_dc2s2_1   ./starctl                        Up      0.0.0.0:7070->8080/tcp,:::7070->8080/tcp, 0.0.0.0:7071->8081/tcp,:::7071->8081/tcp,                        
+                                                                     0.0.0.0:7072->8082/tcp,:::7072->8082/tcp, 0.0.0.0:7073->8090/tcp,:::7073->8090/tcp,                        
+                                                                     0.0.0.0:9064->9042/tcp,:::9064->9042/tcp 
+```
+
 ### 5d. Configuration
 
 Let us create a code that will loop forever interacting with each API and see how the project behave on errors
