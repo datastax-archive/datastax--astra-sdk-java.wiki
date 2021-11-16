@@ -20,7 +20,7 @@ A Stargate node is a similar to an Apache Cassandra™ node with the option `-Dc
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-stargate.png?raw/true" width="600px"/>
 
-:information_source: *Names of nodes are used in the chapter 5 to illustrate load-balancing and provided to you in the [`docker-compose.yml`](https://github.com/datastax/astra-sdk-java/blob/main/docs/samples/sdk-stargate-full/docker-compose.yml). It should be read as follow: `dc1s1` stargate node 1 of dc1, `dc1n2`, cassandra node 2 of dc1...*
+ℹ️ *Names of nodes are used in the chapter 5 to illustrate load-balancing and provided to you in the [`docker-compose.yml`](https://github.com/datastax/astra-sdk-java/blob/main/docs/samples/sdk-stargate-full/docker-compose.yml). It should be read as follow: `dc1s1` stargate node 1 of dc1, `dc1n2`, cassandra node 2 of dc1...*
 
 ## 2. Stargate Client Design Principles
 
