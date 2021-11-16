@@ -1,4 +1,18 @@
-Reference Configuration Astra
+This page will cover the different options and configurations available to work with Astra SDK. To get more information regarding one API in particular please refer to the proper chapter in the menu on the left.
+
+In the following tutorial we expect you to already have a database running and a token. If it not the case get in the instructions in the [quickstart](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Astra)
+
+## :clipboard: Table of content
+
+1. [Architecture](#1-architecture)
+2. [SDK design principles](#2-sdk-design-principles)
+3. [Reference configuration](#3-reference-configuration-for-stargateclient)
+4. [Sample Code](#4-sample-code)
+5. [Load-Balancing and Failover](#5-load-balancing-and-failover)
+
+## 1. Architecture
+
+Astra is a DBAAS (*database as a service*) for Apache Cassandra™. It provides not only the databases but also a set of tools and interfaces to interact with.
 
 **Maven dependency in `pom.xml`**
 
