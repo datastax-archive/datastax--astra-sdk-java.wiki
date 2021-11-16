@@ -4,7 +4,7 @@ This tutorial will guide through the steps to start coding with the java Stargat
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-stargate.png?raw/true" />
 
-## Table of content
+## :clipboard: Table of content
 
 1. [Prerequisites](#1-prerequisites)
 2. [Start Stargate](#2-start-stargate)
