@@ -4,7 +4,7 @@ This tutorial will guide through the steps to start coding with the java Astra S
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-astra.png?raw=true" />
 
-## Table of content
+## :clipboard: Table of content
 
 1. [Prerequisites](#1-prerequisites)
 2. [Create your Astra Instance](#2-create-an-astra-instance)
