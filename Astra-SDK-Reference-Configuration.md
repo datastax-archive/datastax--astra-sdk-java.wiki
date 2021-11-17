@@ -6,8 +6,8 @@ In the following tutorial we expect you to already have **a database running** a
 
 1. [Architecture](#1-architecture)
 2. [SDK design principles](#2-sdk-design-principles)
-3. [Reference configuration](#3-reference-configuration)
-4. [Sample Code](#4-sample-code)
+3. [Configuration `AstraClient`](#3-configuration-astraclient)
+4. [Sample Code `AstraClient`](#4-sample-code-astraclient)
 5. [Load-Balancing and Failover](#5-load-balancing-and-failover)
 6. [Working with `AstraRC`](#5-load-balancing-and-failover)
 
@@ -31,15 +31,36 @@ As such, with Astra, there is **no need to perform any load balancing at client 
 
 The `Astra SDK` library leverage on the Stargate SDK. As such it will reuse the same technologies for Cql, Http, gRPC, and graphQL, those are detailed [here](https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Stargate#2-stargate-client-design-principles). 
 
-The `Astra SDK` adds some Http clients for the Devops Apis *(databases, organization, streaming)* reusing the same [Http Component](https://hc.apache.org/httpcomponents-client-5.1.x/index.html) but also the [`pulsar-client`](https://pulsar.apache.org/docs/en/client-libraries-java/) and `pulsar-admin` needed to interact with Astra Streaming.
+The `Astra SDK` adds some Http clients for the Devops Apis *(databases, organization, streaming)* reusing the same [Http Component](https://hc.apache.org/httpcomponents-client-5.1.x/index.html) but also the [`pulsar-client`](https://pulsar.apache.org/docs/en/client-libraries-java/) and [`pulsar-admin`](https://pulsar.apache.org/docs/en/admin-api-overview/) needed to interact with Astra Streaming.
 
-<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astrasdk-overview.png?raw=true" />
+<img src="https://github.com/datastax/astra-sdk-java/raw/main/docs/img/quickstart-astra.png?raw=true" />
 
-## 3. Reference configuration
+📘 Design principles
+
+- Users need a **single class** to setup the SDK, namely `AstraClientConfig`. There will be multiple ways to load the populate this object (builders, yaml) and an extension point is provided for you to create your own.
+
+- Users need a single class to use the SDK, namely `StargateClient`.
+
+- `AstraClient` will drive and reuse `StargateClient` class. As such the configuration will have a lot of similarities. Yet the Astra configuration is expected to be simpler as load-balancing is handle for us. Also the underlying `StargateClient` should not be hidden to developers.
+
+```java
+StargateClient stargateClient = astraClient.getStargateClient();
+```
+
+- **Keep it Simple Stupid (KISS).** A fluent Api is a great way to  guide developers in the usage of the different functions available. 
+
+```java
+DatabasesClient apiDevopsDatabases = astraClient.apiDevopsDatabases();
+OrganizationsClient apiDevopsOrganizations = astraClient.apiDevopsOrganizations();
+StreamingClient apiDevopsStreaming = astraClient.apiDevopsStreaming();
+```
+
+## 3. Configuration `AstraClient`
+
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-lb.png?raw=true" />
 
-## 4. Sample Code
+## 4. Sample Code `AstraClient`
 
 ## 5. Load-Balancing and Failover
 
