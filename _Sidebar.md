@@ -3,8 +3,8 @@
 <details>
 <summary><b>Getting Started</b></summary>
 <ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Stargate">QuickStart Stargate</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Astra">QuickStart Astra</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Quickstart">QuickStart Stargate</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Quickstart">QuickStart Astra</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/QuickStart-Spring-Boot-Starter">QuickStart Spring</a>
 </ol>
 </details>
