@@ -6,9 +6,10 @@ In the following tutorial we expect you to already have **a database running** a
 
 1. [Architecture](#1-architecture)
 2. [SDK design principles](#2-sdk-design-principles)
-3. [Reference configuration](#3-reference-configuration-for-stargateclient)
+3. [Reference configuration](#3-reference-configuration)
 4. [Sample Code](#4-sample-code)
 5. [Load-Balancing and Failover](#5-load-balancing-and-failover)
+6. [Working with `AstraRC`](#5-load-balancing-and-failover)
 
 ## 1. Architecture
 
@@ -20,76 +21,29 @@ Datastax ASTRA is a the cloud platform of Datastax. It provides AstraDB and Astr
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-overview.png?raw=true" />
 
-#### 📘 An Astra DB Databases contains:
+#### 📘 An Astra Database contains:
 - One to multiple region(s).
-- Each region will have 3 Cassandra nodes, 3 Stargate nodes, the CQL Console, Swagger-UI, GraphQL Playground and the **load balancer** to distribute the requests across the node. 
+- Each region will have 3 Cassandra nodes, 3 Stargate nodes, the CQL Console, Swagger-UI, GraphQL Playground and the **load balancer** to distribute the requests across the nodes. 
 
-As such, with Astra, there is no need to perform any load balancing at client side. What you can do eventually is a failover across astra regions.
+As such, with Astra, there is **no need to perform any load balancing at client side**. You can eventually perform a failover across astra regions.
 
 ## 2. SDK Design Principles
 
+The `Astra SDK` library leverage on the Stargate SDK. As such it will reuse the same technologies for Cql, Http, gRPC, and graphQL, those are detailed [here](https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Stargate#2-stargate-client-design-principles). 
+
+The `Astra SDK` adds some Http clients for the Devops Apis *(databases, organization, streaming)* reusing the same [Http Component](https://hc.apache.org/httpcomponents-client-5.1.x/index.html) but also the [`pulsar-client`](https://pulsar.apache.org/docs/en/client-libraries-java/) and `pulsar-admin` needed to interact with Astra Streaming.
+
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astrasdk-overview.png?raw=true" />
 
-
-**Maven dependency in `pom.xml`**
-
-```xml
-<dependency>
-  <groupId>com.datastax.astra</groupId>
-  <artifactId>astra-sdk</artifactId>
-  <version>${SDK-version}</version>
-</dependency>
-```
-
-**Gradle dependency in `build.gradle`**
-
-```yaml
-dependencies {
-    astra_sdk 'com.datastax.astra:astra-sdk:${sdk-version}'
-}
-```
-
-## Initialising SDK to work with [Astra](astra.datastax.com)
-
-**📘 (a) Prerequisite: Setup Astra your Instance**
-
-You will need an Astra account and some credentials (Astra Token). Based on the provided parameters the underlying Apis will be enabled or not. *(devops, rest data, rest document graphQL, pulsar client)*
-
-Please follow those 2 tutorials to set up your Astra instance:
-* [Create an Astra instance](https://docs.datastax.com/en/astra/docs/creating-your-astra-database.html)
-* [Create an Astra token](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
-
-**📘 (b) Setup `AstraClient` object**
-
-```java
-AstraClient client = AstraClient.builder()
- .databaseId("astra_cluster_id")           // Unique identifier for your database instance
- .cloudProviderRegion("astra_db_region")   // Cloud Provider region picked for you instance
- .keyspace("ks1")                          // (optional) Set your keyspace
-
- .appToken("AstraCS:......")               // App Token will be used as ApiKey for Devops, Docs and REST Api.
- .clientId("TWRvjlcrgfZYfhcxGZhUlAAA")     // Will be used as your username
- .clientSecret("7xKSrZPLbWxDJ0WXyj..")     // Will be used as your password
-
- .secureConnectBundle("/tmp/sec.zip")      // (optional) if not provided download in ~/.astra
- .build();
-```
-
-**📘 (c) Overview of parameters for `AstraClient.builder`**
-
-| Param Name  | DevOps API | REST and Docs API | GraphQL API | CqlSession API | Pulsar Client
-|---|---|---|---|---|---|
-| `appToken` (part of token) | `required` | `required` | `required` | -- | `required` |
-| `clientId` (part of token) | `optional` |  -- |  -- |`required` | -- | 
-| `clientSecret` (part of token) | `optional` | -- |  -- |`required` | -- | 
-| `databaseId` | -- | `required` |  `required` | `required` | -- | 
-| `database Cloud Region` | -- | `required` |  `required` |`required` | -- | 
-| `keyspace` | -- |  -- |  -- |`optional` | -- | 
-| Secure Connect Bundle | -- | -- |  -- | `optional` | -- | 
+## 3. Reference configuration
 
 
 
-## Working with `AstraRc`
+## 4. Sample Code
+
+## 5. Load-Balancing and Failover
+
+## 6. Working with `AstraRc`
 
 To setup the SDK you can provide values using the builder as listed above but not only you can save them locally in some configuration file (`.astrarc`).
 
