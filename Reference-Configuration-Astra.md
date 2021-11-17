@@ -1,6 +1,6 @@
 This page will cover the different options and configurations available to work with Astra SDK. To get more information regarding one API in particular please refer to the proper chapter in the menu on the left.
 
-In the following tutorial we expect you to already have a database running and a token. If it not the case get in the instructions in the [quickstart](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Astra)
+In the following tutorial we expect you to already have **a database running** and **a token**. If you need to create them have a look to the [quickstart](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Astra)
 
 ## :clipboard: Table of content
 
@@ -12,7 +12,24 @@ In the following tutorial we expect you to already have a database running and a
 
 ## 1. Architecture
 
-Astra is a DBAAS (*database as a service*) for Apache Cassandra™. It provides not only the databases but also a set of tools and interfaces to interact with.
+Datastax ASTRA is a the cloud platform of Datastax. It provides AstraDB and Astra Streaming services.
+
+- **AstraDB** is a DBAAS (*database as a service*) for Apache Cassandra™. You can start and run instances with a few clicks. The platform provides the databases nodes but also [Stargate](stargate.io) nodes with the tools to use the apis (swagger and graphQL playground).  
+
+- **Astra Streaming** is a SAAS (*software as a service*) for Apache Pulsar™. You can create tenants with a few clicks and use all components of the message broker: namespaces, topics, subscriptions, functions....
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-overview.png?raw=true" />
+
+#### 📘 An Astra DB Databases contains:
+- One to multiple region(s).
+- Each region will have 3 Cassandra nodes, 3 Stargate nodes, the CQL Console, Swagger-UI, GraphQL Playground and the **load balancer** to distribute the requests across the node. 
+
+As such, with Astra, there is no need to perform any load balancing at client side. What you can do eventually is a failover across astra regions.
+
+## 2. SDK Design Principles
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astrasdk-overview.png?raw=true" />
+
 
 **Maven dependency in `pom.xml`**
 
