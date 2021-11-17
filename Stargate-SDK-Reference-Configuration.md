@@ -4,7 +4,7 @@ This page will cover the different options and configurations available to work 
 
 1. [Architecture](#1-architecture)
 2. [SDK design principles](#2-stargate-client-design-principles)
-3. [Configuration `StargateClient`](#3-reference-configuration-for-stargateclient)
+3. [Configuration `StargateClient`](#3-configuration-stargateclient)
 4. [Sample Code `StargateClient`](#4-sample-code-stargateclient)
 5. [Load-Balancing and Failover](#5-load-balancing-and-failover)
 
