@@ -4,8 +4,8 @@ This page will cover the different options and configurations available to work 
 
 1. [Architecture](#1-architecture)
 2. [SDK design principles](#2-stargate-client-design-principles)
-3. [Reference configuration](#3-reference-configuration-for-stargateclient)
-4. [Sample Code](#4-sample-code)
+3. [Configuration `StargateClient`](#3-reference-configuration-for-stargateclient)
+4. [Sample Code `StargateClient`](#4-sample-code-stargateclient)
 5. [Load-Balancing and Failover](#5-load-balancing-and-failover)
 
 ## 1. Architecture
@@ -84,9 +84,9 @@ Initializing [StargateClient]
 + API Grpc     :[ENABLED]
 ```
 
-## 3. Reference Configuration for `StargateClient`
+## 3. Configuration `StargateClient`
 
-In the following table we will decribe the different parameters in the Builder
+In the following chapter we will describe the different parameters available for the Builder.
 
 ```java
 StargateClientConfig config = StargateClient.builder();
@@ -304,7 +304,7 @@ config.withHttpObservers(observers)
 config.withoutCqlSession()
 ```
 
-## 4. Sample Code
+## 4. Sample Code `StargateClient`
 
 ℹ️ *Explanation for each line of the following code (and more) have been detailed in previous chapter [3. Reference Configuration](#3-reference-configuration-for-stargateclient)*
 
