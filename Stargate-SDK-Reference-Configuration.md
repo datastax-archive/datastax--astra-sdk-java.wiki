@@ -52,7 +52,6 @@ ApiGraphQLClient apiGraphClient  = sdk.apiGraphQL();
 3. **Keep it Simple Stupid (KISS)**. A fluent Api is a great way to guide developers in the usage of the different functions available. As an example, try to find what this code is doing without any other further documentation:
 
 ```java
-// 
 Stream <Document<String>> familyDoe = sdk
   .apiDocument()           // Use Document API
   .namespace("foo")        // Work in namespace (keyspace) 'foo'
