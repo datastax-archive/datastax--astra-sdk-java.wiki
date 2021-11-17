@@ -5,16 +5,16 @@
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Quickstart">QuickStart Stargate</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Quickstart">QuickStart Astra</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/QuickStart-Spring-Boot-Starter">QuickStart Spring Boot</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Quickstart">QuickStart Spring Boot</a>
 </ol>
 </details>
 
 <details>
 <summary><b>Reference Configurations</b></summary>
 <ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Reference-Configuration">Stargate SDK</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Astra">Astra SDK</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Spring">Spring Boot Starter</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Reference-Configuration">Stargate SDK</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Reference-Configuration">Astra SDK</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Reference-Configuration">Spring Boot Starter</a>
 </ol>
 </details>
 
