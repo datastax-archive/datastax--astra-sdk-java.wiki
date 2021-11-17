@@ -37,7 +37,7 @@ The `Astra SDK` adds some Http clients for the Devops Apis *(databases, organiza
 
 ## 3. Reference configuration
 
-
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-lb.png?raw=true" />
 
 ## 4. Sample Code
 
