@@ -3,22 +3,22 @@
 <details>
 <summary><b>Getting Started</b></summary>
 <ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Quickstart">QuickStart StargateSDK</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Quickstart">QuickStart AstraSDK</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/QuickStart-Spring-Boot-Starter">QuickStart Spring Boot Starter</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Quickstart">QuickStart Stargate</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Quickstart">QuickStart Astra</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/QuickStart-Spring-Boot-Starter">QuickStart Spring Boot</a>
 </ol>
 </details>
 
 <details>
-<summary><b>Configurations</b></summary>
+<summary><b>Reference Configurations</b></summary>
 <ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Stargate">Config Stargate</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Astra">Config Astra</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Spring">Config Spring</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Reference-Configuration">Stargate SDK</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Astra">Astra SDK</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Spring">Spring Boot Starter</a>
 </ol>
 </details>
 
-<b><u><a href="https://github.com/datastax/astra-sdk-java/wiki/">Apis Stargate</a></u></b><span>
+<b><u><a href="#">Apis Stargate</a></u></b><span>
 
 <details>
 <summary><b>Api CQL</b></summary>
