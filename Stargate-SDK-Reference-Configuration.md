@@ -64,10 +64,10 @@ Stream <Document<String>> familyDoe = sdk
 
 4. **Do not reinvent the wheel** Reuse existing client and integrate them.
 
-- **For CqlSession**: Wrap DataStax java driver **without hiding any possible customizations** 
-- **For Rest**: We pick [Apache Http Components](https://hc.apache.org/httpcomponents-client-5.1.x/index.html) to limit dependencies to third-party and backward compatibility with JDK8.
-- **For GraphQL**: We pick [Apache Http Components](https://hc.apache.org/httpcomponents-client-5.1.x/index.html) to limit dependencies to third-party and backward compatibility with JDK8. Also the dynamic nature of graphQL endpoint does not schema introspection.
-- **For Grpc**: Wrap the [Stargate gRPC client](https://github.com/stargate/stargate/tree/master/grpc-proto) provided by the Stargate team itself.
+- **`For CqlSession`**: Wrap DataStax java driver **without hiding any possible customizations** 
+- **`For Rest`**: We pick [Apache Http Components](https://hc.apache.org/httpcomponents-client-5.1.x/index.html) to limit dependencies to third-party and backward compatibility with JDK8.
+- **`For GraphQL`**: We pick [Apache Http Components](https://hc.apache.org/httpcomponents-client-5.1.x/index.html) to limit dependencies to third-party and backward compatibility with JDK8. Also the dynamic nature of graphQL endpoint does not schema introspection.
+- **`For Grpc`**: Wrap the [Stargate gRPC client](https://github.com/stargate/stargate/tree/master/grpc-proto) provided by the Stargate team itself.
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/design-principles.png?raw/true" />
 
