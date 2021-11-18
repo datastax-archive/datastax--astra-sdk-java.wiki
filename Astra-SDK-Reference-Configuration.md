@@ -35,13 +35,13 @@ The `Astra SDK` adds some Http clients for the Devops Apis *(databases, organiza
 
 <img src="https://github.com/datastax/astra-sdk-java/raw/main/docs/img/quickstart-astra.png?raw=true" />
 
-📘 Design principles
+#### 📘 Design principles
 
 - Users need a **single class** to setup the SDK, namely `AstraClientConfig`. There will be multiple ways to load the populate this object (builders, yaml) and an extension point is provided for you to create your own.
 
-- Users need a single class to use the SDK, namely `StargateClient`.
+- Users need a **single class to use** the SDK, namely `AstraClient`.
 
-- `AstraClient` will drive and reuse `StargateClient` class. As such the configuration will have a lot of similarities. Yet the Astra configuration is expected to be simpler as load-balancing is handle for us. Also the underlying `StargateClient` should not be hidden to developers.
+- `AstraClient` will setup and reuse `StargateClient` class. As such the configuration will have a lot of similarities. Yet the Astra configuration is expected to be simpler as load-balancing is handle for us. Also the underlying `StargateClient` should not be hidden to developers.
 
 ```java
 StargateClient stargateClient = astraClient.getStargateClient();
@@ -51,9 +51,38 @@ StargateClient stargateClient = astraClient.getStargateClient();
 
 ```java
 DatabasesClient apiDevopsDatabases = astraClient.apiDevopsDatabases();
-OrganizationsClient apiDevopsOrganizations = astraClient.apiDevopsOrganizations();
+OrganizationsClient apiDevopsOrg   = astraClient.apiDevopsOrganizations();
 StreamingClient apiDevopsStreaming = astraClient.apiDevopsStreaming();
+ApiDataClient apiDataRest          = astraClient.apiStargateData();
+ApiDocumentClient apiDocument      = astraClient.apiStargateDocument();
+ApiGraphQLClient apiGraphClient    = astraClient.apiStargateGraphQL();
+ApiGrpcClient apiGrpc              = astraClient.apiStargateGrpc();
+CqlSession                         = astraClient.cqlSession();
 ```
+
+- Initialize only Api(s) that can be used and disable others with no errors.
+
+```java
+com.datastax.astra.sdk.config.AstraClientConfig : Initializing [AstraClient]
+com.datastax.astra.sdk.AstraClient              : + API(s) Devops     [ENABLED]
+com.datastax.astra.sdk.AstraClient              : + Using db with id [290eb696-c9ed-48b2-ac22-350f71baaee7] and region [us-east-1]
+com.datastax.astra.sdk.AstraClient              : + Downloading bundles in: [/Users/cedricklunven/.astra]
+com.datastax.astra.sdk.databases.DatabaseClient : + SecureBundle found : scb_290eb696-c9ed-48b2-ac22-350f71baaee7_us-east-1.zip
+com.datastax.astra.sdk.databases.DatabaseClient : + SecureBundle found : scb_290eb696-c9ed-48b2-ac22-350f71baaee7_eu-central-1.zip
+com.datastax.astra.sdk.AstraClient              : + Credentials used for Cql 'token' with ${token}
+com.datastax.stargate.sdk.StargateClient        : Initializing [StargateClient]
+com.datastax.stargate.sdk.StargateClient        : + Stargate nodes #[1] in [eu-central-1]
+com.datastax.stargate.sdk.StargateClient        : + Stargate nodes #[1] in [us-east-1]
+com.datastax.stargate.sdk.StargateClient        : + CqlSession   :[ ENABLED ]
+com.datastax.stargate.sdk.rest.ApiDataClient    : + API Data     :[ ENABLED ]
+com.datastax.stargate.sdk.doc.ApiDocumentClient : + API Document :[ ENABLED ]
+com.datastax.stargate.sdk.gql.ApiGraphQLClient  : + API GraphQL  :[ ENABLED ]
+com.datastax.stargate.sdk.grpc.ApiGrpcClient    : + API Grpc     :[ ENABLED ]
+com.datastax.astra.sdk.AstraClient              : [AstraClient has been initialized.
+```
+
+- Simplify user journey. To use the `CqlSession` with Astra you need to provide a zip file with the security certificates. This is file is called the `Secure Cloud Bundle` or `SCB`. The SDK will use the devops Api to download them for the user and save them by default in `~/.astra/scb_dbid_dbregion.zip`.
+
 
 ## 3. Configuration `AstraClient`
 
