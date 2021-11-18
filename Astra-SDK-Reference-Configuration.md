@@ -86,6 +86,32 @@ com.datastax.astra.sdk.AstraClient              : [AstraClient has been initia
 
 ## 3. Configuration `AstraClient`
 
+In the following chapter we will describe the different parameters available for the Builder.
+
+```java
+AstraClientConfig config = AstraClient.builder();
+```
+
+### 🔽 Loading Parameters
+
+In the builder there are 4 ways to retrieve configuration values and they will be loaded in the following order:
+
+1. **ENVIRONMENT VARIABLES**
+
+2. **JAVA PROPERTIES**
+
+3. **ASTRARC**
+
+4. **Explicit Configuration**
+ 
+
+### 📑 Parameters List
+
+#### 📘 `ApplicationName`
+*Populate application name field in CqlSession.*
+```java
+config.withApplicationName("appp")
+```
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-lb.png?raw=true" />
 
