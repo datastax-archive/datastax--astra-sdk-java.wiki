@@ -30,6 +30,7 @@ java --version
 ```bash
 mvn -version
 ```
+> [🏠 Back to Table of Contents](#clipboard-table-of-content)
 
 ## 2. Create an Astra Instance
 > The astra instance creation procedure is also described in the [reference documentation](https://docs.datastax.com/en/astra/docs/creating-your-astra-database.html)
@@ -66,6 +67,8 @@ You can use your `Github`, `Google` accounts or register with an `email`. With t
 
 - ℹ️ No need to wait for the database to be in active mode to create a token
 
+> [🏠 Back to Table of Contents](#clipboard-table-of-content)
+
 ## 3. Create an Astra Token
 
 > The Astra token creation procedure is also described in the [reference documentation](https://docs.datastax.com/en/astra/docs/manage-application-tokens.html)
@@ -89,6 +92,8 @@ On the new page, select `Token Management` in the menu. Then use the `Select Rol
 **👁️ Walkthrough**
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-create-token.gif?raw=true" />
+
+> [🏠 Back to Table of Contents](#clipboard-table-of-content)
 
 ## 4. Setup your project
 
@@ -137,6 +142,8 @@ mvn archetype:generate \
 
 - We removed the Junit as we will work a main class.
 - We added the latest version [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/) of dependency to the `astra-sdk`.
+
+> [🏠 Back to Table of Contents](#clipboard-table-of-content)
 
 ## 5. Configuration
 
@@ -252,6 +259,8 @@ com.datastax.stargate.sdk.StargateClient       [0;39m : Closing CqlSession.
 ```
 
 Notice that now all Apis are enabled. Let us create small methods to illustrate each of those.
+
+> [🏠 Back to Table of Contents](#clipboard-table-of-content)
 
 ## 6. Test All Apis
 
@@ -373,13 +382,6 @@ public static void main(String[] args) {
 
 > **Reminder:** You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-astra)
 
-
 **Congratulations:** , you are ready to explore each Api leveraging the fluent api.
 
-- [API Cql](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)
-- [API Rest](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)
-- [API Document](https://github.com/datastax/astra-sdk-java/wiki/Document-API)
-- [API GraphQL](https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API)
-- [API Grpc API](https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api)
-
-
+> [🏠 Back to Table of Contents](#clipboard-table-of-content)
