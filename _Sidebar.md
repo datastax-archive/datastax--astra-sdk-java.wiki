@@ -107,13 +107,13 @@
 <summary><b>Api Devops Streaming</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Overview</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Tenants</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Clusters</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Pulsar client</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Pulsar admin</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Producers</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Consumers</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Subscriptions</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming#working-with-tenants">Tenants</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming#working-with-clusters">Clusters</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming#working-with-pulsar-client">Pulsar client</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming#working-with-pulsar-admin">Pulsar admin</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming#working-with-producers">Producers</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming#working-with-consumers">Consumers</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming#working-with-subscriptions">Subscriptions</a>
 </ol>
 </details>
 
