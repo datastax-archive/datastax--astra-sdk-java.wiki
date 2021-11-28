@@ -5,7 +5,6 @@
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Quickstart">QuickStart Stargate</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Quickstart">QuickStart Astra</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Quickstart">QuickStart Spring Boot</a>
 </ol>
 </details>
 
@@ -14,11 +13,11 @@
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Reference-Configuration">Stargate SDK</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Reference-Configuration">Astra SDK</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Reference-Configuration">Spring Boot Starter</a>
+
 </ol>
 </details>
 
-<b><u><a href="#">Apis Stargate</a></u></b><span>
+<b><u>[Apis Stargate]</u></b><span>
 
 <details>
 <summary><b>Api CQL</b></summary>
@@ -73,8 +72,7 @@
 </ol>
 </details>
 
-
-<b><u><a href="https://github.com/datastax/astra-sdk-java/wiki/">Apis Astra</a></u></b><span>
+<b><u>[Apis Astra]</a></u></b><span>
 
 <details>
 <summary><b>Api Devops Databases</b></summary>
@@ -109,5 +107,16 @@
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Producers</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Consumers</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Subscriptions</a>
+</ol>
+</details>
+
+<b><u>[Integrations]</a></u></b><span>
+<details>
+<summary><b>Spring Framework</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Quickstart">Spring Boot</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Spring Boot Actuator</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Reference-Configuration">Spring Data</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Spring Security</a>
 </ol>
 </details>
