@@ -64,9 +64,9 @@
 <summary><b>Api Grpc</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">Overview</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">BlockingStub</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">FutureStub</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">ReactiveStub</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api#blockingstub">BlockingStub</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api#futurestub">FutureStub</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api#reactivestub">ReactiveStub</a>
 </ol>
 </details>
 
