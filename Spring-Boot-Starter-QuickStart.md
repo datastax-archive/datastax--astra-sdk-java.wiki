@@ -10,8 +10,10 @@ This tutorial will guide through the steps to start coding with the java Astra S
 2. [Create your project with Initializr](#2-create-your-project-with-spring-initializr)
 3. [Setup your project](Starter#3-setup-your-project)
 4. [Configuration](#4-configuration)
-5. [Spring Data Integration](#5-spring-data-cassandra)
-6. [Spring Actuator Integration](#6-spring-actuator-integration)
+5. [Working with Spring Data Cassandra](#5-spring-data-cassandra)
+6. [Working with Spring Actuator](#6-spring-actuator-integration)
+7. [Working with Spring Security](#7-spring-seucrity-integration)
+
 
 ## 1. Prerequisites
 
