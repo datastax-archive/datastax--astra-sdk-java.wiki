@@ -122,9 +122,10 @@
 <details>
 <summary><b>Spring Framework</b></summary>
 <ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Quickstart">Spring Boot</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Spring Boot Actuator</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Reference-Configuration">Spring Data</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Streaming">Spring Security</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Quickstart">Spring Boot Starter QuickStart</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Quickstart#5-spring-data-cassandra">Work with Spring Data Cassandra</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Quickstart#6-spring-actuator-integration">Work with Spring Boot Actuator/a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Quickstart#7-spring-security-integration">Work with Spring Security</a>
+
 </ol>
 </details>
