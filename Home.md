@@ -21,8 +21,6 @@ This SDK *(Software Development Kit)* makes it easy to call Stargate and/or Astr
 1. [QuickStart for Stargate](https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Quickstart)
 2. [QuickStart for Astra](https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Quickstart)
 3. [QuickStart for Astra Spring Boot Starter](https://github.com/datastax/astra-sdk-java/wiki/Spring-Boot-Starter-Quickstart)
-4. [Reference Configuration for Stargate](https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Reference-Configuration)
-5. [Reference Configuration for Astra](https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Reference-Configuration)
 
 
 
