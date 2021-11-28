@@ -117,7 +117,7 @@
 </ol>
 </details>
 
-**IV - Integrations**
+[**IV - Integrations**](https://github.com/datastax/astra-sdk-java/wiki/External-Integrations)
 
 <details>
 <summary><b>Spring Framework</b></summary>
