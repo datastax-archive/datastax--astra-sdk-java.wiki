@@ -28,15 +28,6 @@
 [**II - Stargate Apis**](https://github.com/datastax/astra-sdk-java/wiki/Stargate-Apis)
 
 <details>
-<summary><b>Api CQL</b></summary>
-<ol>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers">Overview</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#initialization-and-closing">Cql Session</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers#working-with-cqlsession">Object Mapper</a>
-</ol>
-</details>
-
-<details>
 <summary><b>Api Rest </b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Rest-API">Overview</a>
@@ -77,6 +68,15 @@
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">BlockingStub</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">FutureStub</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api">ReactiveStub</a>
+</ol>
+</details>
+
+<details>
+<summary><b>Native Drivers</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Using-Native-Drivers">Overview</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Using-Native-Drivers#initialization-and-closing">Cql Session</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Using-Native-Drivers#working-with-cqlsession">Object Mapper</a>
 </ol>
 </details>
 
