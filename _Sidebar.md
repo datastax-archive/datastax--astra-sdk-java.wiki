@@ -25,7 +25,7 @@
 </ol>
 </details>
 
-**II - Stargate Apis**
+[**II - Stargate Apis**](https://github.com/datastax/astra-sdk-java/wiki/Stargate-Apis)
 
 <details>
 <summary><b>Api CQL</b></summary>
