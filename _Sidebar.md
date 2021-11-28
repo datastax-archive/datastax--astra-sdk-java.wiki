@@ -85,21 +85,21 @@
 <summary><b>Api Devops Databases</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">Overview</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">Databases</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">Regions</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">Operations</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">AccessList</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases">Private Link</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases#working-with-databases">Databases</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases#working-with-regions">Regions</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases#working-with-accesslist">AccessList</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Databases#working-with-private-links">Private Link</a>
 </ol>
 </details>
+
 
 <details>
 <summary><b>Api Devops Organizations</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations">Overview</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations">Roles</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations">Users</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations">Tokens</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations#working-with-roles">Roles</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations#working-with-users">Users</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Devops-Api-Organizations#working-with-tokens">Tokens</a>
 </ol>
 </details>
 
