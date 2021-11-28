@@ -37,7 +37,8 @@ java --version
 ```bash
 mvn -version
 ```
-[🏠 Back to Table of Contents](#-table-of-content)
+
+> [🏠 Back to Table of Contents](#clipboard-table-of-content)
 
 ## 2. Start Stargate
 
@@ -78,9 +79,11 @@ All apis are enabled, here is the port list:
 - `8090` is the grpc port
 
 After 30 seconds you should be able to following URLs:
-- [URL for health: http://localhost:8082/health](http://localhost:8082/health)
-- [URL for Open Api specification: http://localhost:8082/swagger-ui/#/](http://localhost:8082/swagger-ui/#/)
-- [URL for graphql Playground: http://localhost:8080/playground](http://localhost:8080/playground)
+- [Health: http://localhost:8082/health](http://localhost:8082/health)
+- [Open Api specification: http://localhost:8082/swagger-ui/#/](http://localhost:8082/swagger-ui/#/)
+- [GraphQL Playground: http://localhost:8080/playground](http://localhost:8080/playground)
+
+> [🏠 Back to Table of Contents](#clipboard-table-of-content)
 
 ## 3. Setup your project
 
@@ -137,6 +140,8 @@ mvn archetype:generate \
 </dependency>
 ```
 #### ✅ Step 3c: Delete folder `src/test/java`, we will experiment with a main class.
+
+> [🏠 Back to Table of Contents](#clipboard-table-of-content)
 
 ## 4. Configuration
 
@@ -260,10 +265,4 @@ INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
 
 **Congratulations:** you are ready to explore each Api leveraging the fluent api.
 
-- [API Cql](https://github.com/datastax/astra-sdk-java/wiki/Cql-Api-Drivers)
-- [API Rest](https://github.com/datastax/astra-sdk-java/wiki/Rest-API)
-- [API Document](https://github.com/datastax/astra-sdk-java/wiki/Document-API)
-- [API GraphQL](https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API)
-- [API Grpc API](https://github.com/datastax/astra-sdk-java/wiki/Grpc-Api)
-
-
+> [🏠 Back to Table of Contents](#clipboard-table-of-content)
