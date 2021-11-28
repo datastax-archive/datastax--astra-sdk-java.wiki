@@ -1,7 +1,15 @@
-<b><u><a href="https://github.com/datastax/astra-sdk-java/wiki/">Home</a></u></b><span>
+[**I - Getting Started**](https://github.com/datastax/astra-sdk-java)
 
 <details>
-<summary><b>Getting Started</b></summary>
+<summary><b>Home</b></summary>
+<ol>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki#overview">Overview</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki#whats-next-">What's next</a>
+</ol>
+</details>
+
+<details>
+<summary><b>QuickStarts</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Quickstart">QuickStart Stargate</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Quickstart">QuickStart Astra</a>
@@ -17,7 +25,7 @@
 </ol>
 </details>
 
-<b><u>[Apis Stargate]</u></b><span>
+**II - Stargate Apis**
 
 <details>
 <summary><b>Api CQL</b></summary>
@@ -72,7 +80,7 @@
 </ol>
 </details>
 
-<b><u>[Apis Astra]</a></u></b><span>
+**III - Astra Apis**
 
 <details>
 <summary><b>Api Devops Databases</b></summary>
@@ -110,7 +118,8 @@
 </ol>
 </details>
 
-<b><u>[Integrations]</a></u></b><span>
+**IV - Integrations**
+
 <details>
 <summary><b>Spring Framework</b></summary>
 <ol>
