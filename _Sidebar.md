@@ -55,10 +55,9 @@
 <summary><b>Api GraphQL</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API">Overview</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API">Cql First Schema</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API">Cql First Data</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API">Schema First</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API">Federation</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API#cql-first">Cql First</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API#schema-first">Schema First</a>
+<li><a href="https://github.com/datastax/astra-sdk-java/wiki/GraphQL-API#federation">Federation</a>
 </details>
 
 <details>
