@@ -37,6 +37,7 @@ java --version
 ```bash
 mvn -version
 ```
+[🏠 Back to Table of Contents](#-table-of-content)
 
 ## 2. Start Stargate
 
