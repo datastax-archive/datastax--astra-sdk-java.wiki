@@ -204,15 +204,15 @@ Optional<Database> db = astraClient.apiDevopsDatabases().databaseByName("quickst
 
 Please find below the core attributes to use to initialize the client (there are more describe in [Configuring AstraClient](https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Astra) but for now let us keep it straight forward.
 
-| Param Name  | DevOps API | REST and Docs API | GraphQL API | Cql and gRpc API | Pulsar Client
-|---|---|---|---|---|---|
-| `withToken` (part of token) | `required` | `required` | `required` | `optional` | `required` |
-| `withClientId` (part of token) | `optional` |  -- |  -- |`optional` | -- | 
-| `withClientSecret` (part of token) | `optional` | -- |  -- |`optional` | -- | 
-| `withDatabaseId` | -- | `required` |  `required` | `required` | -- | 
-| `withDatabaseRegion` | -- | `required` |  `required` |`required` | -- | 
-| `withKeyspace` | -- |  -- |  -- |`optional` | -- | 
-| `withSecureConnectBundleFolder` | -- | -- |  -- | `optional` | -- | 
+| Param Name  | DevOps | Rest, GraphQL, gRPC | Native Drivers | Pulsar Client
+|---|---|---|---|---|
+| `withToken` (part of token) | `required` | `required` | `optional` | `required` |
+| `withClientId` (part of token) | `optional` |  -- |`optional` | -- | 
+| `withClientSecret` (part of token) | `optional` | -- |`optional` | -- | 
+| `withDatabaseId` | -- | `required` |  `required` | -- | 
+| `withDatabaseRegion` | -- | `required` |  `required` | -- | 
+| `withKeyspace` | -- |  -- |`optional` | -- | 
+| `withSecureConnectBundleFolder` | -- | -- | `optional` | -- | 
 
 All the 3 parameters `databaseId`, `databaseRegion` and `keyspace` in your configuration. They have been displayed in **Step 5b**. 
 *(change the code below with your values).* The 3 values can all be picked from the dashboard screens on Astra UI.
