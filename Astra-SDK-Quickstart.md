@@ -132,7 +132,7 @@ mvn archetype:generate \
     <dependency>
 	  <groupId>com.datastax.astra</groupId>
 	  <artifactId>astra-sdk</artifactId>
-	  <version>0.2.1</version>
+	  <version>0.2.2</version>
     </dependency>
   </dependencies>
 </project>
@@ -158,8 +158,8 @@ public static void main(String[] args) {
   try (AstraClient astraClient = configureAstraClient()) {
     Optional<Database> db = astraClient.apiDevopsDatabases().databaseByName("quickstart").find();
     System.out.println("databaseId=" + db.get().getId());
-    System.out.println("databaseRegion=" +db.get().getInfo().getRegion());
-    System.out.println("keyspace=" +db.get().getInfo().getKeyspace());
+    System.out.println("databaseRegion=" + db.get().getInfo().getRegion());
+    System.out.println("keyspace=" + db.get().getInfo().getKeyspace());
   }
 }
 public static AstraClient configureAstraClient() {
@@ -176,7 +176,7 @@ public static AstraClient configureAstraClient() {
 
 ```bash
 09:31:33.124 com.datastax.astra.sdk.config.AstraClientConfig : Initializing [AstraClient]
-09:31:33.521 com.datastax.astra.sdk.AstraClient               : + API(s) Devops     [ENABLED]
+09:31:33.521 com.datastax.astra.sdk.AstraClient              : + API(s) Devops     [ENABLED]
 09:31:33.524 com.datastax.astra.sdk.AstraClient              : + API(s) CqlSession [DISABLED]
 09:31:33.524 com.datastax.astra.sdk.AstraClient              : + API(s) Document   [DISABLED]
 09:31:33.524 com.datastax.astra.sdk.AstraClient              : + API(s) Rest       [DISABLED]
@@ -188,7 +188,7 @@ databaseRegion=eu-central-1
 keyspace=quickstart
 ```
 
-ℹ️**Informations:**
+ℹ️ **Informations:**
 
 * Look at the output above. As we provided *ONLY* the token not all apis are available. `[DISABLED]` vs `[ENABLED]` We have used the devops databases API to retrieve some meta data of the database we created just before and want to use.
 
@@ -226,7 +226,7 @@ All the 3 parameters `databaseId`, `databaseRegion` and `keyspace` in your confi
 ```java
 public static AstraClient configureAtraClient() {
   return AstraClient.builder()
-    .withToken("AstraCS:BWuM...")
+    .withToken("AstraCS:......")
     .withDatabaseId("d7d49808-9f08-403b-84e5-19ae47d1da69")
     .withDatabaseRegion("eu-central-1")
     .withKeyspace("quickstart")
@@ -255,7 +255,7 @@ com.datastax.astra.sdk.AstraClient             : [AstraClient] has been initial
 databaseId=d7d49808-9f08-403b-84e5-19ae47d1da69
 databaseRegion=eu-central-1
 keyspace=quickstart
-com.datastax.stargate.sdk.StargateClient       [0;39m : Closing CqlSession.
+com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
 ```
 
 Notice that now all Apis are enabled. Let us create small methods to illustrate each of those.
