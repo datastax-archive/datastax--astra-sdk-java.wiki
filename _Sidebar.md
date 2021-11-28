@@ -1,4 +1,4 @@
-[**I - Getting Started**](https://github.com/datastax/astra-sdk-java)
+[**I - Getting Started**](https://github.com/datastax/astra-sdk-java/wiki)
 
 <details>
 <summary><b>Home</b></summary>
