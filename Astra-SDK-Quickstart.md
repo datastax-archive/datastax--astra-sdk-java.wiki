@@ -204,9 +204,9 @@ Optional<Database> db = astraClient.apiDevopsDatabases().databaseByName("quickst
 
 Please find below the core attributes to use to initialize the client (there are more describe in [Configuring AstraClient](https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Astra) but for now let us keep it straight forward.
 
-| Param Name  | DevOps API | REST and Docs API | GraphQL API | CqlSession API | Pulsar Client
+| Param Name  | DevOps API | REST and Docs API | GraphQL API | Cql and gRpc API | Pulsar Client
 |---|---|---|---|---|---|
-| `withToken` (part of token) | `required` | `required` | `required` | -- | `required` |
+| `withToken` (part of token) | `required` | `required` | `required` | `optional` | `required` |
 | `withClientId` (part of token) | `optional` |  -- |  -- |`optional` | -- | 
 | `withClientSecret` (part of token) | `optional` | -- |  -- |`optional` | -- | 
 | `withDatabaseId` | -- | `required` |  `required` | `required` | -- | 
