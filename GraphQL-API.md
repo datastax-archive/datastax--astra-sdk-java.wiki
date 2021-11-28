@@ -1,19 +1,36 @@
-## Initialisation
+## Overview
 
-### Using `Astra Client`
-asas
+- Does not make sense to marshall to objects as dynamic
+- Execute a query as a String get result as a String
+- Some queries are always the same, sugar syntax provided
 
-### Using `DocumentApiClient`
-aasa
+## Cql First
 
-## Schema management
+### DDL
 
-**List Collections**
+- Overview
+- Create Keyspace
+- Create Table
 
-**Find a collections from its id**
+### DML
+- INSERT
+- READ
+- UPDATE
+- DELETE
 
-## CRUD Operations
-## Search
-## Paging
-## Partial update
+## Schema First
 
+- Overview
+- Deploy Schema
+- Redeploy Schema
+- Delete Schema
+- CREATE
+- READ
+- UPDATE
+- DELETE
+
+## Federation
+
+- Overview
+- Create the resolver
+- Sample Code
