@@ -80,7 +80,7 @@
 </ol>
 </details>
 
-**III - Astra Apis**
+[**III - Astra Apis**](https://github.com/datastax/astra-sdk-java/wiki/Astra-Apis)
 
 <details>
 <summary><b>Api Devops Databases</b></summary>
