@@ -1,6 +1,6 @@
 This page will cover the different options and configurations available to work with Astra SDK. To get more information regarding one API in particular please refer to the proper chapter in the menu on the left.
 
-In the following tutorial we expect you to already have **a database running** and **a token**. If you need to create them have a look to the [quickstart](https://github.com/datastax/astra-sdk-java/wiki/Quickstart-Astra)
+In the following tutorial we expect you to already have **a database running** and **a token**. If you need to create them have a look to the [quickstart](https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Quickstart)
 
 ## :clipboard: Table of content
 
