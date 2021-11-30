@@ -83,7 +83,6 @@ com.datastax.astra.sdk.AstraClient              : [AstraClient has been initia
 
 - Simplify user journey. To use the `CqlSession` with Astra you need to provide a zip file with the security certificates. This is file is called the `Secure Cloud Bundle` or `SCB`. The SDK will use the devops Api to download them for the user and save them by default in `~/.astra/scb_dbid_dbregion.zip`.
 
-
 ## 3. Configuration `AstraClient`
 
 In the following chapter we will describe the different parameters available for the Builder.
@@ -96,14 +95,12 @@ AstraClientConfig config = AstraClient.builder();
 
 In the builder there are 4 ways to retrieve configuration values and they will be loaded in the following order:
 
-1. **ENVIRONMENT VARIABLES**
-
-2. **JAVA PROPERTIES**
-
-3. **ASTRARC**
-
-4. **Explicit Configuration**
- 
+```bash
+1. ENVIRONMENT VARIABLES
+2. JAVA PROPERTIES (-DXX=YY)
+3. ASTRARC (XX=YY in ~/.astrarc)
+4. Explicit Configuration (builder)
+```
 
 ### 📑 Parameters List
 
@@ -117,7 +114,64 @@ config.withApplicationName("appp")
 
 ## 4. Sample Code `AstraClient`
 
+```java
+public AstraClient setupAstra() {
+ return AstraClient.builder()
+ 
+ // Astra Credentials Settings
+ .withClientId("my_client_id")
+ .withClientSecret("my_client_secret")
+ .withToken("my_token")
+                
+ // Astra DB instance Settings
+ .withDatabaseId("my_db_id")
+ .withDatabaseRegion("my_db_region")
+                
+ // Cql Settings
+ //.withoutCqlSession()
+ .withApplicationName("SampleAPP")
+ .withCqlDriverOption(TypedDriverOption.CONNECTION_CONNECT_TIMEOUT, Duration.ofSeconds(10))
+ .withCqlDriverOption(TypedDriverOption.CONNECTION_INIT_QUERY_TIMEOUT, Duration.ofSeconds(10))
+ .withCqlDriverOption(TypedDriverOption.CONNECTION_SET_KEYSPACE_TIMEOUT, Duration.ofSeconds(10))
+ .withCqlDriverOption(TypedDriverOption.CONTROL_CONNECTION_TIMEOUT, Duration.ofSeconds(10))
+ .withCqlKeyspace("quickstart")
+ .withCqlSessionBuilderCustomizer(new CqlSessionBuilderCustomizer() {
+   /** {@inheritDoc} */
+   @Override
+   public void customize(CqlSessionBuilder cqlSessionBuilder) {
+     cqlSessionBuilder.withClassLoader(null);
+   }})
+ .withCqlMetricsRegistry(myMeterMetricsRegistry)
+ //.withCqlRequestTracker(null)
+ .withSecureConnectBundleFolder("~/.astra")
+                
+ // Http Client Settings
+ .withHttpRequestConfig(RequestConfig.custom()
+   .setCookieSpec(StandardCookieSpec.STRICT)
+   .setExpectContinueEnabled(true)
+   .setConnectionRequestTimeout(Timeout.ofSeconds(5))
+   .setConnectTimeout(Timeout.ofSeconds(5))
+   .setTargetPreferredAuthSchemes(Arrays.asList(StandardAuthScheme.NTLM, StandardAuthScheme.DIGEST))
+   .build())
+  .withHttpRetryConfig(new RetryConfigBuilder()
+   .retryOnAnyException()
+   .withDelayBetweenTries( Duration.ofMillis(100))
+   .withExponentialBackoff()
+   .withMaxNumberOfTries(10)
+   .build())
+  .addHttpObserver("logger_light", new AnsiLoggerObserver())
+  .addHttpObserver("logger_full", new AnsiLoggerObserverLight())
+  .build();
+}
+```
+
 ## 5. Load-Balancing and Failover
+
+#### 📘 Recommended Architectures
+
+- AstraDB load-balancing is done for your through Kubernetes Services (ingress), you have nothing to setup. The load balancing is done **INSIDE A SINGLE REGION** to keep the latencies low. Considering another 
+
+It is recommended to perform failover across regions/datacenters at application level with DNS based routing. Indeed if the failover is implemented at data layer we can see some spikes in the latencies (from 25ms to 150 ms in our tests on Astra).
 
 ## 6. Working with `AstraRc`
 
