@@ -1,4 +1,4 @@
-This tutorial will guide through the steps to start coding with the java Stargate SDK. Stargate will be started in Docker.
+This tutorial will guide through the steps to start coding with the Stargate SDK. Stargate nodes will be started in Docker.
 
 > ℹ️ **You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-stargate)**
 
@@ -42,10 +42,10 @@ mvn -version
 
 ## 2. Start Stargate
 
-> The element below have been extracted from [Stargate documentation](https://stargate.io/docs/stargate/1.0/quickstart/quick_start-rest.html
+> Elements below have been extracted from [Stargate documentation](https://stargate.io/docs/stargate/1.0/quickstart/quick_start-rest.html
 )
 
-#### ✅ Step 2a: Pull the docker image
+#### ✅ Step 2a: Pull Stargate docker image `stargateio`
 
 Download [Stargate docker image](https://hub.docker.com/r/stargateio/stargate-3_11/tags) : 
 ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/stargateio/stargate-3_11/v1.0.41)
@@ -54,7 +54,7 @@ Download [Stargate docker image](https://hub.docker.com/r/stargateio/stargate-3_
 docker pull stargateio/stargate-3_11:v1.0.41
 ```
 
-#### ✅ Step 2b: Start stargate container in *development* mode.
+#### ✅ Step 2b: Start Stargate container in *development* mode. (notice the environment variable `DEVELOPER_MODE=true`)
 
 ```bash
 docker run --name stargate \
@@ -70,18 +70,14 @@ docker run --name stargate \
   stargateio/stargate-3_11:v1.0.41
 ```
 
-With Development mode Stargate also the role of a data node, you do not need an extra Cassandra container.
+With development mode enabled, Stargate also plays the role of a data node, as such you do not need any extra Cassandra container.
 
-All apis are enabled, here is the port list:
-- `8080` is the graphql port
-- `8081` is the authentication port
-- `8082` is the rest port
-- `8090` is the grpc port
-
-After 30 seconds you should be able to following URLs:
-- [Health: http://localhost:8082/health](http://localhost:8082/health)
-- [Open Api specification: http://localhost:8082/swagger-ui/#/](http://localhost:8082/swagger-ui/#/)
-- [GraphQL Playground: http://localhost:8080/playground](http://localhost:8080/playground)
+Multiple ports have been declared are here what they are used for. The tools listed here (playground, swagger-ui( will be available about 40s after the docker run commmand.
+- `8080` is the **Graphql** port you can access the playground on [http://localhost:8080/playground](http://localhost:8080/playground)
+- `8081` is the Authentication port to retrieve a your token based on user/password
+- `8082` is the Rest API port. You can access Swagger documentation on [http://localhost:8082/swagger-ui/#/](http://localhost:8082/swagger-ui/#/) also the health check is done through [http://localhost:8082/health](http://localhost:8082/health)
+- `8090` is the Grpc port. A socket is open listening from Grpc calls.
+- `9042` is the default CQL port. A socker is open listening CQL calls coming from the native drivers.
 
 > [🏠 Back to Table of Contents](#clipboard-table-of-content)
 
@@ -121,25 +117,18 @@ mvn archetype:generate \
     <dependency>
 	  <groupId>com.datastax.stargate</groupId>
 	  <artifactId>stargate-sdk</artifactId>
-	  <version>0.2.1</version>
+	  <version>0.2.3</version>
     </dependency>
   </dependencies>
 </project>
 ```
 
-ℹ️**Informations:**
-
-- We removed the Junit as we will work a main class.
-- We added the latest version [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/) of dependency to the `stargate-sdk`.
-
-```xml
-<dependency>
-  <groupId>com.datastax.stargate</groupId>
-  <artifactId>stargate-sdk</artifactId>
-  <version>${latest-version}</version>
-</dependency>
-```
 #### ✅ Step 3c: Delete folder `src/test/java`, we will experiment with a main class.
+
+ℹ️ **Informations:**
+
+- We removed the Junit classes generated as we will work a main class.
+- We added the latest version [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.datastax.astra/astra-sdk/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.datastax.stargate/stargate-sdk/) of `stargate-sdk` dependency. The xml below may no be up-to-date.
 
 > [🏠 Back to Table of Contents](#clipboard-table-of-content)
 
@@ -147,7 +136,7 @@ mvn archetype:generate \
 
 #### ✅ Step 4a: Initialize Stargate client
 
-`StargateClient` is the only class you will have to work with, you should then leverage on the fluent api. 
+`StargateClient` is the class you will have to work with, from there you leverage on a fluent api. 
 
 Rename `App.java` to `QuickstartStargate.java` and update the class accordingly.
 
@@ -178,6 +167,12 @@ public static StargateClient configureStargateClient() {
 * **Https Api** need the `hostname`, `port numbers` and `credentials`. But if you are using the default ports no need to specified them.
 
 #### ✅ Step 4b: Execute the main class `QuickstartStargate.java`
+
+To run the application you can either use your IDE or maven
+
+```
+maven exec:java -Dexec.main=com.datastax.tutorial.QuickstartStargate
+```
 
 **👁️ Expected output**
 ```bash
