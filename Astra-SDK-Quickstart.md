@@ -175,7 +175,7 @@ public static AstraClient configureAstraClient() {
 To run the application you can either use your IDE or maven
 
 ```
-mvn exec:java -Dexec.main=com.datastax.tutorial.QuickstartAstra
+mvn exec:java -Dexec.mainClass=com.datastax.tutorial.QuickStartAstra
 ```
 
 
