@@ -172,6 +172,13 @@ public static AstraClient configureAstraClient() {
 
 #### ✅ Step 5b: Execute the main class `QuickstartAstra.java`
 
+To run the application you can either use your IDE or maven
+
+```
+mvn exec:java -Dexec.main=com.datastax.tutorial.QuickstartAstra
+```
+
+
 **👁️ Expected output**
 
 ```bash
