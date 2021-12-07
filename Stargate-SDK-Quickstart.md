@@ -171,7 +171,7 @@ public static StargateClient configureStargateClient() {
 To run the application you can either use your IDE or maven
 
 ```
-maven exec:java -Dexec.main=com.datastax.tutorial.QuickstartStargate
+mven exec:java -Dexec.main=com.datastax.tutorial.QuickstartStargate
 ```
 
 **👁️ Expected output**
