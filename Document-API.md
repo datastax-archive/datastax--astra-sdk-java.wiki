@@ -155,7 +155,6 @@ In Stargate Document API, documents are retrieved with a Json payload and unique
 
 ```json
 {
-  [...]
   "data": {
     "9e14db1c-0a05-47d2-9f27-df881f7f37ab": { "p1": "v1", "p2": "v2"},
     "9e14db1c-0a05-47d2-9f27-df881f7f37ac": { "p1": "v11", "p2": "v21"},
@@ -173,6 +172,11 @@ public class Document<T> {
   // Constructor, Getters, Setters
 }
 ```
+
+#### 📘. Paging
+
+Due the verbose nature of the document API the number of items one could retrieve is 20 at maximum. As such, every request is paged. If the number of records is greater than the page size you got a field called `pagingState` in the response. You need to provide this value in order to request the next page.
+
 
 #### 📘. Object Mapping
 
