@@ -145,121 +145,164 @@ colClient.exist();
 //...
 ```
 
+> In the following we consider than `CollectionClient`, *colClient*, has been initialized.
+
 ## Working with Documents
 
 #### 📘. About `Document`
 
-In Stargate document Api, documents are retrieved with a Json payload and an unique identifier (UUID).
+In Stargate Document API, documents are retrieved with a Json payload and unique identifier (UUID).
 
 ```json
 {
-  "pageState": "JGQzYWIxZDZjLTA5YTYtNGY2YS05NTQ5LTk0YjQzOWE0NjY4MADwf_____B_____",
+  [...]
   "data": {
     "9e14db1c-0a05-47d2-9f27-df881f7f37ab": { "p1": "v1", "p2": "v2"},
     "9e14db1c-0a05-47d2-9f27-df881f7f37ac": { "p1": "v11", "p2": "v21"},
-    "9e14db1c-0a05-47d2-9f27-df881f7f37ad": { "p1": "v12", "p2": "v22"},
-   }
+    "9e14db1c-0a05-47d2-9f27-df881f7f37ad": { "p1": "v12", "p2": "v22"}
+  }
+}
 ```
 
-The SDK provides class [`Document`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/Document.java) as a wrapper to give you both the id and the payload.
+This SDK provides the class [`Document`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/Document.java) as a wrapper to give you both `documentId` *(unique identifier)* and `document` *(payload)*.
 
 ```java
 public class Document<T> {
-    private final String documentId;
-    private final T document;
+  private String documentId;
+  private T document;
+  // Constructor, Getters, Setters
 }
 ```
 
-#### 📘. About Object Mapping
+#### 📘. Object Mapping
 
-The payload the `Document` can be marshalled/deserialized as beans you want or let unchanged Json for you to implement the parsing strategy. We will illustrate this in the sample codes. In the following we consider than the `CollectionClient`, *colClient*, has been initialized as shown above.
-          
-#### ✅. Search Documents in a collection (without Paging)
+Documents Payload can be deserialized as beans or let unchanged as Json. To build the expected beans you can either leverage on Jackson or implement your customer `DocumentMapper`. We will illustrate this in the sample codes.
 
-The document Api allows to search on any fields in the document. A where clause is expected. In the rest API the parameter looks like: `{"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}}` in the SDK dedicated queries and builders are provided for full scan or paged searches [`Query`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/Query.java) and [`PageableQuery`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/PageableQuery.java) respectively.
+```java
+// Retrieve data as JSON
+Page<Document<String>> pageOfJsonRecords = cp.findPage();
+
+// Retrieve data with default Jackson Mapper
+Page<Document<Person>> pageOfPersonRecords1 = cp.findPage(Person.class);
+
+// Retrieve data with a custom Mapper
+Page<Document<Person>> pageOfPersonRecords2 = cp.findPage(new DocumentMapper<Person>() {
+  public Person map(String record) {
+     return new Person();
+  }
+});
+```       
+
+#### ✅. Search Documents in a collection (paged = recommended)
+
+The document Api allows to search on **any fields** in the document. A where clause is expected. In the rest API the parameter looks like: `{"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}}` in the SDK dedicated queries and builders are provided for full scan or paged searches [`Query`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/Query.java) and [`PageableQuery`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/PageableQuery.java) respectively.
+
+- Build your query with `PageableQuery`
+
+```java
+PageableQuery query = PageableQuery.builder()
+  .selectAll()
+  .where("firstName").isEqualsTo("John")
+  .and("lastName").isEqualsTo("Connor")
+  .pageSize(3)
+  //.pageState() used to get the next pages
+  .build();
+```
+
+- Retrieve your `Page<T>` with `findPage(PageableQuery query)`, if you do provide any marshaller you get a Json String.
+
+```java
+Page<Document<String>> page1 = cp.findPage(query);
+
+// Use pagingState in page1 to retrieve page2
+if (page1.getPageState().isPresent()) {
+  query.setPageState(page1.getPageState().get());
+  Page<Document<String>> page2 = cp.findPage(query);
+}
+```
+
+- Retrieve your `Page<T>` with `findPage(PageableQuery query, Class<T> class)` using default Jackson Mapper
+
+```java
+Page<Document<Person>> page1 = cp.findPage(query, Person.class);
+
+// Use pagingState in page1 to retrieve page2
+if (page1.getPageState().isPresent()) {
+  query.setPageState(page1.getPageState().get());
+  Page<Document<Person>> page2 = cp.findPage(query, Person.class);
+}
+```
+
+- Retrieve your `Page<T>` with `findPage(PageableQuery query, DocumentMapper<T>)` using your custom mapping
+
+```java
+public static class PersonMapper implements DocumentMapper<Person> {
+  @Override
+  public Person map(String record) {
+    Person p = new Person();
+    // custom logic
+    return p;
+  }    
+}
+
+Page<Document<Person>> page1 = cp.findPage(query, new PersonMapper());
+```
+
+#### ✅. Search Documents in a collection (not paged = can be slow)
 
 > 🚨 Those operations can be slow. Every query to the Document API is paged. All methods `findAll` will exhaust the pages one after this other under the hood.
 
+- Build your query with `Query`
+
 ```java
+Query query = Query.builder()
+  .selectAll()
+  .where("firstName").isEqualsTo("John")
+  .and("lastName").isEqualsTo("Connor")
+  .build();
+```
 
-// Building query {"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}} 
-SearchDocumentQuery query = SearchDocumentQuery.builder()
-                    .where("age").isGreaterOrEqualsThan(30)      // First filter to use where() 
-                    .and("lastname").isEqualsTo("PersonAstra2")  // Any extra filter to use and()
-                    .withPageSize(10)                            // Default and max pageSize are 20
-                    .build();
+- Retrieve your `Stream<T>` with `findAll(Query query)`, if you do provide any marshaller you get a Json String.
 
-// Retrieve PAGE 1
-DocumentResultPage<Person> currentPage = colPersonClient.findPage(query,  Person.class);
+```java
+Stream<Document<String>> result = cp.findAll(query);
+```
 
-// Retrieve PAGE 2 (if any)
-if (currentPage.getPageState().isPresent()) {
-  query.setPageState(currentPage.getPageState().get());
+- Retrieve all documents of a collection is possible, it is the default query
+
+```java
+// Get all documents
+Stream<Document<String>> allDocs1 = cp.findAll();
+
+// Equivalent to 
+Stream<Document<String>> allDocs2 = cp.findAll(Query.builder().build());
+```
+
+- Retrieve your `Stream<T>` with `findAll(Query query, Class<T> class)` using default Jackson Mapper
+
+```java
+Stream<Document<Person>> res1 = cp.findAll(query, Person.class);
+```
+
+- Retrieve your `Page<T>` with `findAll(PageableQuery query, DocumentMapper<T>)` using your custom mapping
+
+```java
+public static class PersonMapper implements DocumentMapper<Person> {
+  @Override
+  public Person map(String record) {
+    Person p = new Person();
+    // custom logic
+    return p;
+  }    
 }
-DocumentResultPage<Person> nextPage = colPersonClient.findPage(query,  Person.class);
 
-// Retrieve all documents in one call (with warning in RED ABOVE)
-Stream<Person> allPersons = colPersonClient.findAll(query, Person.class)
+Stream<Document<Person>> page1 = cp.findAll(query, new PersonMapper());
 ```
 
 
 
 Here the class definitions for beans used in the samples.
 
-```java
-public class Person {
-  private String firstname;
-  private String lastname;
-  private int age;
-  private List<String> countries;
-  private Address address;
-  //constructor..getters..setters
-}
-public class Address {
-  private String city;
-  private int zipCode;
-}
-```
-
- PageableQuery query = PageableQuery.builder()
-                    .selectAll()
-                    .where("firstName").isEqualsTo("John")
-                    .and("lastName").isEqualsTo("Connor")
-                    .pageSize(3)
-                    .build();
-            
-            Page<Document<String>> pageOfRecords = cp.findPage(query);
-
-```java
-Stream<ApiDocument<Person>> colPersonClient.findAll(Person.class);
-```
-
-#### ✅. Retrieve all Documents
-
-
-#### ✅.  Retrieve Documents with Paging
-
-Classes [`ResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/core/ResultPage.java) and its specialization [`DocumentResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/DocumentResultPage.java) will be used to hold the paged results.
-
-```java
-public class ResultPage<R> {
-  private final int pageSize;
-  private final String pageState;
-  private final List< R > results;
-}
-
-public class DocumentResultPage< DOC > extends ResultPage<ApiDocument<DOC>> {}
-```
-
-**Retrieving pages with no search criteria**
-
-```java
-// Retrieve the first 10 items (page 1 as no pagingState provided)
-DocumentResultPage<Person> page1 = colPersonClient.findPage(Person.class, 10);
-
-// Retrieve the next 10 items (page 2 using pageState returned for page1)
-DocumentResultPage<Person> page2 = colPersonClient.findPage(Person.class, 10, page1.getPageState());
-```
 
 
 
