@@ -147,26 +147,62 @@ colClient.exist();
 
 ## Working with Documents
 
-#### 📘. About `ApiDocument`
+#### 📘. About `Document`
 
-Class [`ApiDocument`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/ApiDocument.java) is a wrapper to get your objects back but also their identifier. They are used for searches.
+In Stargate document Api, documents are retrieved with a Json payload and an unique identifier (UUID).
+
+```json
+{
+  "pageState": "JGQzYWIxZDZjLTA5YTYtNGY2YS05NTQ5LTk0YjQzOWE0NjY4MADwf_____B_____",
+  "data": {
+    "9e14db1c-0a05-47d2-9f27-df881f7f37ab": { "p1": "v1", "p2": "v2"},
+    "9e14db1c-0a05-47d2-9f27-df881f7f37ac": { "p1": "v11", "p2": "v21"},
+    "9e14db1c-0a05-47d2-9f27-df881f7f37ad": { "p1": "v12", "p2": "v22"},
+   }
+```
+
+The SDK provides class [`Document`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/Document.java) as a wrapper to give you both the id and the payload.
 
 ```java
-public class ApiDocument<BEAN> {
+public class Document<T> {
     private final String documentId;
-    private final BEAN document;
+    private final T document;
 }
 ```
 
-To simplify the code in the following samples we declared a `CollectionClient` variable as follow:
+#### 📘. About Object Mapping
+
+The payload the `Document` can be marshalled/deserialized as beans you want or let unchanged Json for you to implement the parsing strategy. We will illustrate this in the sample codes. In the following we consider than the `CollectionClient`, *colClient*, has been initialized as shown above.
+          
+#### ✅. Search Documents in a collection (without Paging)
+
+The document Api allows to search on any fields in the document. A where clause is expected. In the rest API the parameter looks like: `{"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}}` in the SDK dedicated queries and builders are provided for full scan or paged searches [`Query`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/Query.java) and [`PageableQuery`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/PageableQuery.java) respectively.
+
+> 🚨 Those operations can be slow. Every query to the Document API is paged. All methods `findAll` will exhaust the pages one after this other under the hood.
 
 ```java
-CollectionClient colPersonClient = apiDocClient.namespace("ns1").collection("col1");
+
+// Building query {"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}} 
+SearchDocumentQuery query = SearchDocumentQuery.builder()
+                    .where("age").isGreaterOrEqualsThan(30)      // First filter to use where() 
+                    .and("lastname").isEqualsTo("PersonAstra2")  // Any extra filter to use and()
+                    .withPageSize(10)                            // Default and max pageSize are 20
+                    .build();
+
+// Retrieve PAGE 1
+DocumentResultPage<Person> currentPage = colPersonClient.findPage(query,  Person.class);
+
+// Retrieve PAGE 2 (if any)
+if (currentPage.getPageState().isPresent()) {
+  query.setPageState(currentPage.getPageState().get());
+}
+DocumentResultPage<Person> nextPage = colPersonClient.findPage(query,  Person.class);
+
+// Retrieve all documents in one call (with warning in RED ABOVE)
+Stream<Person> allPersons = colPersonClient.findAll(query, Person.class)
 ```
 
-#### 📘.   About Object Mapping
 
-Over the next samples you will notice that the SDK will marshall and unmarshall Beans to make you work with Java Objects. There is no annotation to provide whatsoever. The serialization is based on JACKON and will be done automatically.
 
 Here the class definitions for beans used in the samples.
 
@@ -185,7 +221,49 @@ public class Address {
 }
 ```
 
-#### ✅.   Get a document by id
+ PageableQuery query = PageableQuery.builder()
+                    .selectAll()
+                    .where("firstName").isEqualsTo("John")
+                    .and("lastName").isEqualsTo("Connor")
+                    .pageSize(3)
+                    .build();
+            
+            Page<Document<String>> pageOfRecords = cp.findPage(query);
+
+```java
+Stream<ApiDocument<Person>> colPersonClient.findAll(Person.class);
+```
+
+#### ✅. Retrieve all Documents
+
+
+#### ✅.  Retrieve Documents with Paging
+
+Classes [`ResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/core/ResultPage.java) and its specialization [`DocumentResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/DocumentResultPage.java) will be used to hold the paged results.
+
+```java
+public class ResultPage<R> {
+  private final int pageSize;
+  private final String pageState;
+  private final List< R > results;
+}
+
+public class DocumentResultPage< DOC > extends ResultPage<ApiDocument<DOC>> {}
+```
+
+**Retrieving pages with no search criteria**
+
+```java
+// Retrieve the first 10 items (page 1 as no pagingState provided)
+DocumentResultPage<Person> page1 = colPersonClient.findPage(Person.class, 10);
+
+// Retrieve the next 10 items (page 2 using pageState returned for page1)
+DocumentResultPage<Person> page2 = colPersonClient.findPage(Person.class, 10, page1.getPageState());
+```
+
+
+
+#### ✅. Get a document by id
 
 ```java
 // doc1 is the document Id in the collection
@@ -220,7 +298,6 @@ String docId = colPersonClient.document("myId").upsert(john2, Person.class);
 ```java
 colPersonClient.document("myId").delete();
 ```
-
 #### ✅.  Count Documents
 
 > 🚨 This operation can be slow. Every query to the API os paged. The method will fetch pages (limited the payloads size as much as possible) as long as they are and finally count the results.
@@ -229,70 +306,6 @@ colPersonClient.document("myId").delete();
 int docNum = colPersonClient.count();
 ```
 
-#### ✅.  Retrieve all Documents
-
-> 🚨 This operation can be slow. Every query to the API os paged. The method will fetch all pages
-
-```java
-Stream<ApiDocument<Person>> colPersonClient.findAll(Person.class);
-```
-
-#### ✅.  Retrieve Documents with Paging
-
-Classes [`ResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/core/ResultPage.java) and its specialization [`DocumentResultPage`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/DocumentResultPage.java) will be used to hold the paged results.
-
-```java
-public class ResultPage<R> {
-  private final int pageSize;
-  private final String pageState;
-  private final List< R > results;
-}
-
-public class DocumentResultPage< DOC > extends ResultPage<ApiDocument<DOC>> {}
-```
-
-**Retrieving pages with no search criteria**
-
-```java
-// Retrieve the first 10 items (page 1 as no pagingState provided)
-DocumentResultPage<Person> page1 = colPersonClient.findPage(Person.class, 10);
-
-// Retrieve the next 10 items (page 2 using pageState returned for page1)
-DocumentResultPage<Person> page2 = colPersonClient.findPage(Person.class, 10, page1.getPageState());
-```
-
-#### ✅.  Search for Documents
-
-The document Api allows to search on any fields in the documents (!). A where clause is expected. In the rest API the parameter looks like: `{"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}}` in the SDK a dedicated query and builder is provided: [`SearchDocumentQuery`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/SearchDocumentQuery.java)
-
-```diff
-- IMPORTANT: 
-- All queries are paged by default. It is possible to list all documents and all documents matching 
-- a filter with a single call but note that under the hood we are still exhausting all pages 
-- so it can be slow.
-```
-
-```java
-
-// Building query {"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}} 
-SearchDocumentQuery query = SearchDocumentQuery.builder()
-                    .where("age").isGreaterOrEqualsThan(30)      // First filter to use where() 
-                    .and("lastname").isEqualsTo("PersonAstra2")  // Any extra filter to use and()
-                    .withPageSize(10)                            // Default and max pageSize are 20
-                    .build();
-
-// Retrieve PAGE 1
-DocumentResultPage<Person> currentPage = colPersonClient.findPage(query,  Person.class);
-
-// Retrieve PAGE 2 (if any)
-if (currentPage.getPageState().isPresent()) {
-  query.setPageState(currentPage.getPageState().get());
-}
-DocumentResultPage<Person> nextPage = colPersonClient.findPage(query,  Person.class);
-
-// Retrieve all documents in one call (with warning in RED ABOVE)
-Stream<Person> allPersons = colPersonClient.findAll(query, Person.class)
-```
 
 #### ✅.  Find part of a documents
 
