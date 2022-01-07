@@ -263,23 +263,24 @@ In the API where clause looks like:
 This SDK provides dedicated queries and builders to help create the queries. They are of 2 kinds  [`Query`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/Query.java) and [`PageableQuery`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/PageableQuery.java).
 
 Using the fluent API, the client collection is defined as `col1Client`
+
 ```java
 CollectionClient col1Client = astraClient.apiStargateDocument().namespace("ns1").collection("col1");
 ```
 
+Build a `Query` and find page with no mapper
 
 ```java
 // Build pageable query
 PageableQuery query = PageableQuery.builder()
-  .selectAll()
-  // alternatively select("field1", "field2", ...)
+  .selectAll()   // can be select("field1", "field2", ...)
   .where("firstName").isEqualsTo("John")
   .and("lastName").isEqualsTo("Connor")
   .pageSize(3)
-  //.pageState() used to get next pages
+  //.pageState() if not page 1
   .build();
 
-// Retrieve `Page<T>` if no marshaller,  Json String are retrieved
+// Retrieve `Page<Document<String>>` if no marshaller,  Json String are retrieved
 Page<Document<String>> page1 = col1Client.findPage(query);
 
 // Use pagingState in page1 to retrieve page2
@@ -289,7 +290,7 @@ if (page1.getPageState().isPresent()) {
 }
 ```
 
-- Retrieve `Page<T>` using default Jackson Mapper
+- Retrieve `Page<Document<T>>` using default Jackson Mapper
 
 ```java
 Page<Document<Person>> page1 = col1Client.findPage(query, Person.class);
@@ -301,7 +302,7 @@ if (page1.getPageState().isPresent()) {
 }
 ```
 
-- Retrieve your `Page<T>` using a custom mapper
+- Retrieve your `Page<Document<T>>` using a custom mapper
 
 ```java
 public static class PersonMapper implements DocumentMapper<Person> {
@@ -316,32 +317,31 @@ public static class PersonMapper implements DocumentMapper<Person> {
 Page<Document<Person>> page1 = col1Client.findPage(query, new PersonMapper());
 ```
 
-#### ✅. Search Documents in a collection without Paging
+#### ✅. Search Documents in a collection (without Paging)
 
-- Build the `Query`
+- Build `Query`
 
 ```java
 Query query = Query.builder()
-  .select("field1", "field2", ...)
-  .selectAll() // to get all fields
+  .select("field1", "field2", ...) // to get .selectAll()
   .where("firstName").isEqualsTo("John")
   .and("lastName").isEqualsTo("Connor")
   .build();
 ```
 
-- Retrieve `Stream<T>`, if you do not provide any marshaller you get a Json String.
+- Retrieve `Stream<Document<String>>`, if you do not provide any marshaller you get a Json String.
 
 ```java
 Stream<Document<String>> result = col1Client.findAll(query);
 ```
 
-- Retrieve your `Stream<T>`  using default Jackson Mapper
+- Retrieve your `Stream<Document<T>>`  using default Jackson Mapper
 
 ```java
 Stream<Document<Person>> res1 = col1Client.findAll(query, Person.class);
 ```
 
-- Retrieve your `Stream<T>` using your custom mapping
+- Retrieve your `Stream<Document<T>>` using your custom mapping
 
 ```java
 public static class PersonMapper implements DocumentMapper<Person> {
@@ -372,15 +372,19 @@ Stream<Document<Person>> allDocs4 = col1Client.findAll(new DocumentMapper());
 
 #### ✅. Get a `Document` by its identifier
 
+> As of version `0.2.4` the only way to retrieve a single document is to provide a bean. `0.2.5` will be released soon including the no mapper and custom mapper methods
+
 ```java
 // doc1 is the document Id in the collection
 boolean docExist = col1Client.document("doc1").exist();
 
-// Find returns an optional
+// Find if it exists
 Optional<Person> p = col1Client.document("doc1").find(Person.class);
 ```
 
-#### ✅.   Create a new document with no id
+#### ✅. Create a new document without providing identifier
+
+The method `createNewDocument` in `CollectionClient` will create a document generating the unique identifier as a UUID. (this is how the underlying api works).
 
 ```java
 // Define an object
@@ -390,7 +394,7 @@ Person john = new Person("John", "Doe", 20, new Address("Paris", 75000));
 String docId = col1Client.createNewDocument(john);
 ```
 
-#### ✅.   Upsert a document enforcing the id
+#### ✅. Upsert document providing identifiers
 
 ```java
 // Define an object
@@ -400,23 +404,22 @@ Person john2 = new Person("John", "Doe", 20, new Address("Paris", 75000));
 String docId = col1Client.document("myId").upsert(john2, Person.class);
 ```
 
-#### ✅.  Delete a Document from its id
+#### ✅.  Delete a document from its identifier
 
 ```java
 col1Client.document("myId").delete();
 ```
-#### ✅.  Count Documents
+#### ✅.  Count documents in a collection
 
-> 🚨 This operation can be slow. Every query to the API os paged. The method will fetch pages (limited the payloads size as much as possible) as long as they are and finally count the results.
+> 🚨 This operation can be slow as it leverage on `findAll` minimizing the payloads
 
 ```java
 int docNum = col1Client.count();
 ```
 
-
 #### ✅.  Find part of a documents
 
-The document API allows to work with nested structure in document. You are asked to provide the path in the URL
+The document API allows to work with nested structure in a document. subpath is required at the URL level
 
 ```
 http://{doc-api-endpoint}/namespaces/{namespace-id}/collections/{collection-id}/{document-id}/{document-path}
@@ -439,7 +442,7 @@ Given a Json DOCUMENT with UUID `e8c5021b-2c91-4015-aec6-14a16e449818` :
 You can retrieve the zipCode with:
 `http://{doc-api-endpoint}/namespaces/ns1/collections/person/e8c5021b-2c91-4015-aec6-14a16e449818/address/zipCode`
 
-The SDK provide some utility methods to work with this as well:
+The SDK provides some utility methods to work with :
 
 ```java
 // Retrieve an object and marshall
