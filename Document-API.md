@@ -1,64 +1,75 @@
-Astra and Stargate bring great innovation by allowing Apache Cassandra to store Documents like a document-oriented noSQL database. To cope with Cassandra data model constraints the [document shredding](https://stargate.io/2020/10/19/the-stargate-cassandra-documents-api.html) function has been used.
-
-As a Java developer you want to work with objects (entities) and let the SDK interact with the API performing operations you need *Create, Read, Update, Delete and search*.
+Stargate and Astra bring great innovation by allowing Apache Cassandra™ to store JSON documents like a document-oriented noSQL database. The same data model is in use for each document collection leveraging a [document shredding](https://stargate.io/2020/10/19/the-stargate-cassandra-documents-api.html) stratefy.
 
 ## ApiDocumentClient Initialization
 
-> `AstraClient` and `Stargate` initializations have been detailed on the [Home](https://github.com/datastax/astra-sdk-java/wiki) page. Moving forward the sample code will reuse those classes but do not initialized them.
+> Main client object initializations (`AstraClient` and `StargateClient`) have been detailed on the [Home](https://github.com/datastax/astra-sdk-java/wiki) page. Moving forward the sample code will reuse those classes but do not initialize them.
 
-Class [`ApiDocumentClient`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/ApiDocumentClient.java) is the core class to work with document. There are multiple ways to retrieve or initialize it.
+[`ApiDocumentClient`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/ApiDocumentClient.java) is the core class when it comes to work with documents.
 
 ```java
-// Option1. Given an astraClient
-ApiDocumentClient client1 = astraClient.apiStargateDocument();
-ApiDocumentClient client2 = client.getStargateClient().apiDocument()
+// Option1. Retrieved from astraClient
+ApiDocumentClient apiDocClient1 = astraClient.apiStargateDocument();
+ApiDocumentClient apiDocClient2 = astraClient.getStargateClient().apiDocument()
 
-// Option 2. Given a StargateClient
-ApiDocumentClient client3 = stargateClient.apiDocument();
+// Option 2. Retrieved from StargateClient
+ApiDocumentClient astraClient3 = stargateClient.apiDocument();
 
-// Option 3. Constructors
-ApiDocumentClient client4_Astra    = new ApiDocumentClient("http://api_endpoint", "apiToken");
-ApiDocumentClient client5_Stargate = new ApiDocumentClient("http://api_endpoint", 
+// Option 3. Built from the endpoint and credentials
+ApiDocumentClient astraClient4    = new ApiDocumentClient("http://api_endpoint", "apiToken");
+ApiDocumentClient astraClient5 = new ApiDocumentClient("http://api_endpoint", 
   new TokenProviderDefault("username", "password", "http://auth_endpoint");
 ```
 
-From now, in another samples, we will use the variable name `apiDocClient` as our working instance of `ApiDocumentClient`
+For the rest of the document `apiDocClient`  will refer to `ApiDocumentClient` but the initialization code will not be duplicated.
 
-## Working with namespaces
+## Working with Namespaces
 
-> [This class](https://github.com/datastax/astra-sdk-java/blob/main/astra-sdk/src/test/java/com/datastax/astra/sdk/stargate/DocumentApiIntegrationTest.java) is the main unit test for this API and could be use as reference code
+Namespace if the term used to talk about keyspaces when dealing with the document API.
 
-#### ✅.   Lists available Namespaces Names
+> [DocumentApiIntegrationTest](https://github.com/datastax/astra-sdk-java/blob/main/astra-sdk/src/test/java/com/datastax/astra/sdk/stargate/DocumentApiIntegrationTest.java) is the unit test class for this API where you can find more sample usage of the SDK.
+
+#### ✅.   List `Namespaces` Names
 
 ```java
 Stream<String> namespaces = apiDocClient.namespaceNames();
 ```
 
-#### ✅. Lists available Namespaces
+#### ✅. List `Namespaces` objects
 
-> Related endpoint documentation can be found [here](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#operation/getAllNamespaces)
+>[Reference Api documentation](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#operation/getAllNamespaces)
 
 ```java
 Stream<Namespace> namespaces = apiDocClient.namespaces();
 ```
 
-#### ✅. Find namespace by its id
+The Namespace class provides the replication factor and or the datacenter list for a namespace.
 
-> Related endpoint documentation can be found [here](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#operation/getNamespace)
+```java
+public class Keyspace {
+    protected String name;
+    protected Integer replicas;
+    protected List<DataCenter> datacenters;
+```
+
+#### ✅. Find `Namespace` by its name
+
+>[Reference Api documentation](https://docs.datastax.com/en/astra/docs/_attachments/docv2.html#operation/getNamespace)
+
+The parameter *ns1* is here the unique identifier for the namespace
 
 ```java
 Optional<Namespace> ns1 = apiDocClient.namespace("ns1").find();
 ```
 
-#### ✅. Test if namespace exists
+#### ✅. Test if  `Namespace` exists
 
 ```java
 apiDocClient.namespace("ns1").exist();
 ```
 
-#### ✅. Create a new namespace
+#### ✅. Create `Namespace`
 
-> 🚨 *As of Today, the Namespace and Keyspace creations in ASTRA are available only at the DevOps API level.*
+> 🚨 *As of Today, in Astra, Namespaces and Keyspaces creations are only available at the DevOps API level or through the user interface.*
 
 ```java
 // Create a namespace with a single DC dc-1
@@ -175,8 +186,29 @@ public class Document<T> {
 
 #### 📘. Paging
 
-Due the verbose nature of the document API the number of items one could retrieve is 20 at maximum. As such, every request is paged. If the number of records is greater than the page size you got a field called `pagingState` in the response. You need to provide this value in order to request the next page.
+Due the verbose nature of the document API the number of items one could retrieve is 20 at maximum. As such, every request is paged. If the number of records is greater than the page size you got a field called `pagingState` in the response. 
 
+```json
+{
+  "pagingState": "jhfekwfkwejefejwhkjewhehwrjhewjkrhewjrhewklrhewklrhewj"
+  "data": {
+    "9e14db1c-0a05-47d2-9f27-df881f7f37ab": { "p1": "v1", "p2": "v2"},
+    "9e14db1c-0a05-47d2-9f27-df881f7f37ac": { "p1": "v11", "p2": "v21"},
+    "9e14db1c-0a05-47d2-9f27-df881f7f37ad": { "p1": "v12", "p2": "v22"}
+  }
+}
+```
+
+You need to provide the value `pagingState` in order to request the next page with the same query
+
+```
+Page<Document<String>> page1 = cp.findPage(query);
+
+query.setPageState(page1.getPageState().get());
+Page<Document<String>> page2 = cp.findPage(query);
+```
+
+> 🚨 You will see in the following chapters `findAll` methods but under the hood its does the same things as above : fetching one page after another until the dataset is exhausted. This meant it could be slow - use it with cautious.
 
 #### 📘. Object Mapping
 
@@ -197,7 +229,7 @@ Page<Document<Person>> pageOfPersonRecords2 = cp.findPage(new DocumentMapper<Per
 });
 ```       
 
-#### ✅. Search Documents in a collection (paged = recommended)
+#### ✅. Search Documents in a collection with Paging
 
 The document Api allows to search on **any fields** in the document. A where clause is expected. In the rest API the parameter looks like: `{"age": {"$gte":30},"lastname": {"$eq":"PersonAstra2"}}` in the SDK dedicated queries and builders are provided for full scan or paged searches [`Query`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/Query.java) and [`PageableQuery`](https://github.com/datastax/astra-sdk-java/blob/main/stargate-sdk/src/main/java/com/datastax/stargate/sdk/doc/domain/PageableQuery.java) respectively.
 
@@ -206,10 +238,11 @@ The document Api allows to search on **any fields** in the document. A where cla
 ```java
 PageableQuery query = PageableQuery.builder()
   .selectAll()
+  // alternatively select("field1", "field2", ...)
   .where("firstName").isEqualsTo("John")
   .and("lastName").isEqualsTo("Connor")
   .pageSize(3)
-  //.pageState() used to get the next pages
+  //.pageState() used to get next pages
   .build();
 ```
 
@@ -252,21 +285,20 @@ public static class PersonMapper implements DocumentMapper<Person> {
 Page<Document<Person>> page1 = cp.findPage(query, new PersonMapper());
 ```
 
-#### ✅. Search Documents in a collection (not paged = can be slow)
-
-> 🚨 Those operations can be slow. Every query to the Document API is paged. All methods `findAll` will exhaust the pages one after this other under the hood.
+#### ✅. Search Documents in a collection without Paging
 
 - Build your query with `Query`
 
 ```java
 Query query = Query.builder()
-  .selectAll()
+  .select("field1", "field2", ...)
+  .selectAll() // to get all fields
   .where("firstName").isEqualsTo("John")
   .and("lastName").isEqualsTo("Connor")
   .build();
 ```
 
-- Retrieve your `Stream<T>` with `findAll(Query query)`, if you do provide any marshaller you get a Json String.
+- Retrieve `Stream<T>` with `findAll(Query query)`, if you do not provide any marshaller you get a Json String.
 
 ```java
 Stream<Document<String>> result = cp.findAll(query);
@@ -482,4 +514,5 @@ personRepository.findAll()                     // Stream<ApiDocument<Person>>
                 .map(PersonRepo::getFirstname) // Stream<String>
                 .forEach(System.out::println);
 ```
+
 
