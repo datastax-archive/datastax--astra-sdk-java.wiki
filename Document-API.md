@@ -372,17 +372,19 @@ Stream<Document<Person>> allDocs4 = col1Client.findAll(new DocumentMapper());
 
 #### ✅. Get a `Document` by its identifier
 
-> As of version `0.2.4` the only way to retrieve a single document is to provide a bean. `0.2.5` will be released soon including the no mapper and custom mapper methods
-
 ```java
 // doc1 is the document Id in the collection
 boolean docExist = col1Client.document("doc1").exist();
 
-// Find if it exists
+// Find if it exists (no mapper)
+Optional<String> p = col1Client.document("doc1").find();
+// Find if it exists (default mapper)
 Optional<Person> p = col1Client.document("doc1").find(Person.class);
+// Find if it exists (custom mapper)
+Optional<Person> p = col1Client.document("doc1").find(new DocumentMapper<Person>() { ...});
 ```
 
-#### ✅. Create a new document without providing identifier
+#### ✅. Create a new document (without providing identifier)
 
 The method `createNewDocument` in `CollectionClient` will create a document generating the unique identifier as a UUID. (this is how the underlying api works).
 
@@ -394,7 +396,7 @@ Person john = new Person("John", "Doe", 20, new Address("Paris", 75000));
 String docId = col1Client.createNewDocument(john);
 ```
 
-#### ✅. Upsert document providing identifiers
+#### ✅. Create/update document by providing identifier
 
 ```java
 // Define an object
@@ -417,9 +419,9 @@ col1Client.document("myId").delete();
 int docNum = col1Client.count();
 ```
 
-#### ✅.  Find part of a documents
+#### ✅. Find part of a document
 
-The document API allows to work with nested structure in a document. subpath is required at the URL level
+The document API allows to work with nested structure in a document. `{document-path}` (subpath) is required at the URL level
 
 ```
 http://{doc-api-endpoint}/namespaces/{namespace-id}/collections/{collection-id}/{document-id}/{document-path}
@@ -468,7 +470,7 @@ col1Client.document("e8c5021b-2c91-4015-aec6-14a16e449818")
                .updateSubDocument("secondAddress", new Address("city2", 8000));
 ```
 
-#### ✅.  Delete part of a documents
+#### ✅. Delete part of a documents
 
 ```java
 col1Client.document("e8c5021b-2c91-4015-aec6-14a16e449818")
