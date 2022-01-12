@@ -269,7 +269,7 @@ astraClientConfig.withToken("AstraCS:....")
 
 ## 4. Sample Code `AstraClient`
 
-Here is 
+Here is a full fledge initialization of the `AstraClient`.
 
 ```java
 public AstraClient setupAstra() {
@@ -324,14 +324,19 @@ public AstraClient setupAstra() {
 
 ## 5. Load-Balancing and Failover
 
-<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-lb.png?raw=true" />
-
-
 #### 📘 Recommended Architectures
+
+With AstraDB you can create multiple datacenters or regions for your instance. Each region will host 3 nodes of Cassandra and 3 nodes of Stargate. In this chapter will we cover design choices regarding Load Balancing and FailOver and how to use them with the SDK.
+
 
 - AstraDB load-balancing is done for your through Kubernetes Services (ingress), you have nothing to setup. The load balancing is done **INSIDE A SINGLE REGION** to keep the latencies low. Considering another 
 
 It is recommended to perform failover across regions/datacenters at application level with DNS based routing. Indeed if the failover is implemented at data layer we can see some spikes in the latencies (from 25ms to 150 ms in our tests on Astra).
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-lb.png?raw=true" />
+
+#### 📘 Failover
+
 
 ℹ️  *Code of this demonstration is available for download :inbox_tray: [here](https://github.com/DataStax-Examples/astra-samples-java-sdk/tree/main/sdk-failover-astra).*
 
