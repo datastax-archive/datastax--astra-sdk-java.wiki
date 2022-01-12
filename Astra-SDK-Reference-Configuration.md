@@ -85,10 +85,10 @@ com.datastax.astra.sdk.AstraClient              : [AstraClient has been initia
 
 ## 3. Configuration `AstraClient`
 
-In the following chapter we will describe the different parameters available for the Builder.
+In the following chapter we will describe the different parameters available for you to build the client class `AstraClient` through its builder. 
 
 ```java
-AstraClientConfig config = AstraClient.builder();
+AstraClientConfig astraClientConfig = AstraClient.builder();
 ```
 
 ### 🔽 Loading Parameters
@@ -96,23 +96,180 @@ AstraClientConfig config = AstraClient.builder();
 In the builder there are 4 ways to retrieve configuration values and they will be loaded in the following order:
 
 ```bash
-1. ENVIRONMENT VARIABLES
-2. JAVA PROPERTIES (-DXX=YY)
-3. ASTRARC (XX=YY in ~/.astrarc)
-4. Explicit Configuration (builder)
+1. System Environment variables
+2. Override by (if provided) read Java Arguments (-Dxx=yy)
+3. Override by (if provided) file `~/.astrarc` with default section
+4. Override by (if provided) explicit configuration in the builder (java code)
 ```
+Not all parameters can be with environment variables (too many) here is the list:
+
+| Environment Variable  | Definition| 
+|---|---|
+| **ASTRA_DB_ID** | Unique identifier for your database |
+| **ASTRA_DB_REGION** | Default region used to connect to your database |
+| **ASTRA_DB_CLIENT_ID** | Part of the generated tokens, it acts as your username |
+| **ASTRA_DB_CLIENT_SECRET** |  Part of the generated tokens, it acts as your password |
+| **ASTRA_DB_APPLICATION_TOKEN** | Part of the generated tokens, technical token used in Api Headers |
+| **ASTRA_DB_KEYSPACE** | Default selected keyspace in Astra |
+| **ASTRA_DB_SCB_FOLDER** | Folder where to download the secure connect bundles (one per region) |
 
 ### 📑 Parameters List
 
 #### 📘 `ApplicationName`
 *Populate application name field in CqlSession.*
 ```java
-config.withApplicationName("appp")
+astraClientConfig.withApplicationName("app_name")
 ```
 
-<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-lb.png?raw=true" />
+#### 📘 `ClientId`
+*This is your username when interacting with CQL API, it is part of the token generated.*
+```java
+astraClientConfig.withClientId("client_id")
+```
+
+#### 📘 `ClientSecret`
+*This is your password when interacting with CQL API, it is part of the token generated.*
+```java
+astraClientConfig.withClientSecret("client_secret")
+```
+
+#### 📘 `CqlDriverOption`: Driver Cql Option
+*Each property in `application.conf` is identified by a key. Sometimes you want those keys to be set programmatically. Here the `OptionsMap` will be updated with this property.
+
+```java
+//astraClientConfig.withCqlDriverOption(TypedDriverOption<T>, T);
+astraClientConfig.withCqlDriverOption(
+  TypedDriverOption.CONNECTION_CONNECT_TIMEOUT, 
+  Duration.ofSeconds(10))
+```
+
+#### 📘 `CqlKeyspace`: working Keyspace
+*Set current keyspace in the cqlSession.*
+```java
+astraClientConfig.withCqlKeyspace("keyspace")
+```
+
+#### 📘 `CqlMetricsRegistry`: Cql Metrics Registry
+*Setup metrics (Dropwizard) at Cql driver level.*
+```java
+astraClientConfig.withCqlMetricsRegistry(myMeterMetricsRegistry)
+```
+
+#### 📘 `CqlRequestTracker`: Cql drivers request tracker 
+*Setup request tracker at Cql driver level.*            
+```java
+astraClientConfig.withCqlRequestTracker(RequestTracker)
+```
+
+#### 📘 `CqlSessionBuilderCustomizer` Cql Session builder customizer
+*Allow programmatic external configuration before creating `CqlSession`*
+```java
+astraClientConfig.withCqlSessionBuilderCustomizer(CqlSessionBuilderCustomizer)
+```
+
+#### 📘 `DatabaseId` unique identifier for your database
+*Required for anything except devops apis, it will identify the database you want to work with*
+```java
+astraClientConfig.withDatabaseId("db_id")
+```
+
+#### 📘 `DatabaseRegion` current region (datacenter) used to work with your db
+*Required for anything except devops apis, it will identify the database you want to work with*
+```java
+astraClientConfig.withDatabaseRegion("db_region")
+```
+
+#### 📘 `HttpRequestConfig`: Http request configurations
+*Fine tuning HTTP requests with [ClientConfiguration](https://github.com/apache/httpcomponents-client/blob/5.1.x/httpclient5/src/test/java/org/apache/hc/client5/http/examples/ClientConfiguration.java) (timeouts, keepalive, pooling...). Default are `20` seconds for timeouts.
+```java
+astraClientConfig.withHttpRequestConfig(RequestConfig.custom()
+   .setCookieSpec(StandardCookieSpec.STRICT)
+   .setExpectContinueEnabled(true)
+   .setConnectionRequestTimeout(Timeout.ofSeconds(5))
+   .setConnectTimeout(Timeout.ofSeconds(5))
+   .setTargetPreferredAuthSchemes(Arrays.asList(StandardAuthScheme.NTLM, StandardAuthScheme.DIGEST))
+   .build())
+```
+
+#### 📘 `HttpRetryConfig`: Http retry configurations
+*Fine tuning for Http retries. But default a call is retried 3 times before the resources is considered unavailable by the internal load balancer. The retries are done in exponential backoff, after 100 millis, 200 millis and 400 millis.
+```java
+astraClientConfig.withHttpRetryConfig(new RetryConfigBuilder()
+   .retryOnAnyException()
+   .withDelayBetweenTries(Duration.ofMillis(100))
+   .withExponentialBackoff()
+   .withMaxNumberOfTries(3)
+   .build();)
+```
+  
+#### 📘 `HttpObservers`: Monitoring Observers
+
+*Define your observer and get notified for each request and retry. The class should implement `ApiInvocationObserver`.*
+
+```java
+public class SampleHttpObserver implements ApiInvocationObserver {
+
+    /** {@inheritDoc} */
+    @Override
+    public void onCall(ApiInvocationEvent event) {
+        System.out.println(event.getHost());
+    }
+    /** {@inheritDoc} */
+    @Override
+    public void onHttpSuccess(Status<String> s) {}
+
+    /** {@inheritDoc} */
+    @Override
+    public void onHttpCompletion(Status<String> s) {}
+
+    /** {@inheritDoc} */
+    @Override
+    public void onHttpFailure(Status<String> s) {}
+
+    /** {@inheritDoc} */
+    @Override
+    public void onHttpFailedTry(Status<String> s) {}
+}
+```
+*You can register an observer by its name*
+```java
+astraClientConfig.addHttpObserver("sample", new SampleHttpObserver());
+```
+
+*You can register all observer by providing a Map*
+```java
+Map<String, ApiInvocationObserver> observers = new HashMap<>();
+observers.put("sample", new SampleHttpObserver());
+observers.put("log", new AnsiLoggerObserver());
+astraClientConfig.withHttpObservers(observers)
+```
+
+2 observers are provided out of the box `AnsiLoggerObserver` and `AnsiLoggerObserverLight`.
+ 
+#### 📘 `withoutCqlSession`: Disable Cql Session
+*To enforce a stateless client with no usage of the cqlSession you can disable CQL with this flag*
+           
+```java
+astraClientConfig.withoutCqlSession()
+```
+
+#### 📘 `withSecureConnectBundleFolder`: Set the folder to download secure bundle files
+*Location of the ZIP files required to initialize a connection to Astra.*
+
+```java           
+astraClientConfig.withSecureConnectBundleFolder("/tmp")
+```
+
+#### 📘 `withToken`: Set the authentication token
+*Mandatory for any api call except the cql session.*
+
+```java           
+astraClientConfig.withToken("AstraCS:....")
+```
 
 ## 4. Sample Code `AstraClient`
+
+Here is 
 
 ```java
 public AstraClient setupAstra() {
@@ -167,11 +324,16 @@ public AstraClient setupAstra() {
 
 ## 5. Load-Balancing and Failover
 
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-lb.png?raw=true" />
+
+
 #### 📘 Recommended Architectures
 
 - AstraDB load-balancing is done for your through Kubernetes Services (ingress), you have nothing to setup. The load balancing is done **INSIDE A SINGLE REGION** to keep the latencies low. Considering another 
 
 It is recommended to perform failover across regions/datacenters at application level with DNS based routing. Indeed if the failover is implemented at data layer we can see some spikes in the latencies (from 25ms to 150 ms in our tests on Astra).
+
+ℹ️  *Code of this demonstration is available for download :inbox_tray: [here](https://github.com/DataStax-Examples/astra-samples-java-sdk/tree/main/sdk-failover-astra).*
 
 ## 6. Working with `AstraRc`
 
