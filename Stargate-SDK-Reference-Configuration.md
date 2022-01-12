@@ -729,4 +729,4 @@ Http (200) on http://localhost:6062/v2/schemas/keyspaces
 Http (200) on http://localhost:7072/v2/schemas/namespaces
 ```
 
-ℹ️  *Code of this demonstration is available for download :inbox_tray: [here](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-stargate-full).*
+ℹ️  *Code of this demonstration is available for download :inbox_tray: [here](https://github.com/DataStax-Examples/astra-samples-java-sdk/tree/main/sdk-failover-stargate).*
