@@ -366,7 +366,11 @@ public StargateClient setupStargate() {
 
 #### 📘 Client-Side Fail over and load balancing
 
-Still, the failover and load balancing can be implemented at client side within the SDK and this section describe how to do it. We will use the following architecture 
+Still, the failover and load balancing can be implemented at client side within the SDK and this section describe how to do it. 
+
+<img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/loadbalancing-fallback.png?raw/true" />
+
+We will use the following architecture 
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/architecture-stargate-lb.png?raw/true" />
 
