@@ -1,6 +1,6 @@
 This tutorial will guide through the steps to start coding with the Stargate SDK. Stargate nodes will be started in Docker.
 
-> ℹ️ **You can download the code here 📥 [Download](https://github.com/DataStax-Examples/astra-samples-java-sdk/tree/main/docs/samples/sdk-quickstart-stargate)**
+> ℹ️ **You can download the code here 📥 [Download](https://github.com/DataStax-Examples/astra-samples-java-sdk/tree/main/sdk-failover-stargate)**
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/quickstart-stargate.png?raw/true" />
 
@@ -48,10 +48,10 @@ mvn -version
 #### ✅ Step 2a: Pull Stargate docker image `stargateio`
 
 Download [Stargate docker image](https://hub.docker.com/r/stargateio/stargate-3_11/tags) : 
-![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/stargateio/stargate-3_11/v1.0.41)
+![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/stargateio/stargate-3_11/v1.0.45)
 
 ```bash
-docker pull stargateio/stargate-3_11:v1.0.41
+docker pull stargateio/stargate-3_11:v1.0.45
 ```
 
 #### ✅ Step 2b: Start Stargate container in *development* mode. (notice the environment variable `DEVELOPER_MODE=true`)
@@ -67,7 +67,7 @@ docker run --name stargate \
   -e CLUSTER_NAME=stargate \
   -e CLUSTER_VERSION=3.11 \
   -e DEVELOPER_MODE=true \
-  stargateio/stargate-3_11:v1.0.41
+  stargateio/stargate-3_11:v1.0.45
 ```
 
 With development mode enabled, Stargate also plays the role of a data node, as such you do not need any extra Cassandra container.
@@ -117,7 +117,7 @@ mvn archetype:generate \
     <dependency>
 	  <groupId>com.datastax.stargate</groupId>
 	  <artifactId>stargate-sdk</artifactId>
-	  <version>0.2.3</version>
+	  <version>0.2.5</version>
     </dependency>
   </dependencies>
 </project>
@@ -186,7 +186,7 @@ INFO com.datastax.stargate.sdk.grpc.ApiGrpcClient . : + API Grpc     :[ENABLED
 INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
 ```
 
-#### ✅ Step 4c: Check you can invoke each Api. Add the following utilities methods in `QuickStartStargate.java`
+#### ✅ Step 4c: Check you can invoke each Api. Add the following utilities methods in `QuickstartStargate.java`
 
 ```java
 public static void testCqlApi(StargateClient stargateClient) {
@@ -256,7 +256,7 @@ Cql Version (grpc)  : 3.4.4
 INFO com.datastax.stargate.sdk.StargateClient       : Closing CqlSession.
 ```
 
-> ℹ️ **Reminder:** You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-stargate)
+> ℹ️ **Reminder:** You can download the code here 📥 [Download](https://github.com/DataStax-Examples/astra-samples-java-sdk/tree/main/sdk-failover-stargate)
 
 **Congratulations:** you are ready to explore each Api leveraging the fluent api.
 
