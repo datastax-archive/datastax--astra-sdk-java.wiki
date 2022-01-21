@@ -21,9 +21,17 @@
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Reference-Configuration">Stargate SDK</a>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Reference-Configuration">Astra SDK</a>
-
 </ol>
 </details>
+
+<details>
+<summary><b>Reference JavaDoc</b></summary>
+<ol>
+<li><a href="https://astra-sdk.github.io/0.2.6/">latest</a>
+<li><a href="https://astra-sdk.github.io/0.2.6/">0.2.6</a>
+</ol>
+</details>
+
 
 [**II - Stargate Apis**](https://github.com/datastax/astra-sdk-java/wiki/Stargate-Apis)
 
