@@ -319,7 +319,7 @@ Micrometer needs to be in the classpath (provided by `spring-boot-starter-actuat
 </dependency>
 ```
 
-Enabled metrics flag in `application.yaml` fir `astra` and set up actuator in `management`.
+Enabled metrics flag in `application.yaml` for `astra` and set up actuator in `management`.
 
 ```yaml
 management:
