@@ -128,7 +128,7 @@ You should have a sample `OK` in your webpage.
 <dependency>
   <groupId>com.datastax.astra</groupId>
   <artifactId>astra-spring-boot-starter</artifactId>
-  <version>0.2.1-SNAPSHOT</version>
+  <version>0.2.6</version>
 </dependency>
 ```
 
