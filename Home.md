@@ -1,7 +1,7 @@
 
 <img src="https://github.com/datastax/astra-sdk-java/blob/main/docs/img/astra-sdk-logo.png?raw/true" height="70"  align="left"/>
 
-## Overview
+## Astra Java SDK Overview
 ####
 
 This SDK *(Software Development Kit)* makes it easy to call Stargate and/or Astra services using idiomatic Java APIs. 
