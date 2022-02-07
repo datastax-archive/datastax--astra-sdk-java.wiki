@@ -30,7 +30,7 @@ As such, with Astra, there is **no need to perform any load balancing at client 
 #### 📘 Astra Communication and Network
 
 |Interface   | host   | protocol  | ports  | I/O  | Paths |
-|---|---|---|---|---|
+|---|---|---|---|---|---|
 | CqlSession  | `${dbid}-${dbregion}.db.astra.datastax.com`  | `tcp`  | `29042,29080`  | `in/out`  | `--` |
 | Rest Api  | `${dbid}-${dbregion}.apps.astra.datastax.com`  | `http`  | `443`  | `in/out`  | ` api/rest*` |
 | Doc Api  | `${dbid}-${dbregion}.apps.astra.datastax.com`  | `http`  | `443`  | `in/out`  | ` api/rest*` |
