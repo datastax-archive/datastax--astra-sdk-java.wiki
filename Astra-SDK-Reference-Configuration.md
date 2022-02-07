@@ -27,6 +27,20 @@ Datastax ASTRA is a the cloud platform of Datastax. It provides AstraDB and Astr
 
 As such, with Astra, there is **no need to perform any load balancing at client side**. You can eventually perform a failover across astra regions.
 
+#### 📘 Astra Communication and Network
+
+|Interface   | host   | protocol  | ports  | I/O  | Paths |
+|---|---|---|---|---|
+| CqlSession  | `${dbid}-${dbregion}.db.astra.datastax.com`  | `tcp`  | `29042,29080`  | `in/out`  | `--` |
+| Rest Api  | `${dbid}-${dbregion}.apps.astra.datastax.com`  | `http`  | `443`  | `in/out`  | ` api/rest*` |
+| Doc Api  | `${dbid}-${dbregion}.apps.astra.datastax.com`  | `http`  | `443`  | `in/out`  | ` api/rest*` |
+| Graph Api  | `${dbid}-${dbregion}.apps.astra.datastax.com`  | `http`  | `443`  | `in/out`  | ` api/graphql*` |
+| Grpc Api  | `${dbid}-${dbregion}.apps.astra.datastax.com`  | `tcp`  | `443`  | `in/out`  | `--` |
+| Devops Api  | `https://api.astra.datastax.com`  | `http`  | `443`  | `in/out`  | `/v2*` |
+| Pulsar Client  | `<clustername>.streaming.datastax.com`  | `tcp`  | `6651,8001`  | `in/out`  | `--` |
+| Pulsar Admin  | `<clustername>.api.streaming.datastax.com`  | `http`  | `443`  | `in/out`  | `/*` |
+
+
 ## 2. SDK Design Principles
 
 The `Astra SDK` library leverage on the Stargate SDK. As such it will reuse the same technologies for Cql, Http, gRPC, and graphQL, those are detailed [here](https://github.com/datastax/astra-sdk-java/wiki/Reference-Configuration-Stargate#2-stargate-client-design-principles). 
