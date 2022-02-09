@@ -132,7 +132,7 @@ mvn archetype:generate \
     <dependency>
 	  <groupId>com.datastax.astra</groupId>
 	  <artifactId>astra-sdk</artifactId>
-	  <version>0.2.5</version>
+	  <version>0.3.0</version>
     </dependency>
   </dependencies>
 </project>
