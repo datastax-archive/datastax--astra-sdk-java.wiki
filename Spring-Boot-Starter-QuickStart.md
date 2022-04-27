@@ -340,7 +340,7 @@ astra:
     enabled: true
 ```
 
-The Cassandra metrics will now be available at `http://localhost:9001/actuactor/metrics` and http://localhost:9001/actuactor/metrics/{metricsName}.
+The Cassandra metrics will now be available at `http://localhost:9001/actuator/metrics` and http://localhost:9001/actuator/metrics/{metricsName}.
 
 #### ✅ Step 6b. Prometheus Integration
 
@@ -370,7 +370,7 @@ management:
         include: "*"
 ```
 
-The Cassandra metrics will now be available at `http://localhost:9001/actuactor/prometheus`
+The Cassandra metrics will now be available at `http://localhost:9001/actuator/prometheus`
 
 > ℹ️ You can download the code here 📥 [Download](https://github.com/datastax/astra-sdk-java/tree/main/docs/samples/sdk-quickstart-spring)
 
