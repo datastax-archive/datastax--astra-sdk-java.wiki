@@ -128,7 +128,7 @@ You should have a sample `OK` in your webpage.
 <dependency>
   <groupId>com.datastax.astra</groupId>
   <artifactId>astra-spring-boot-starter</artifactId>
-  <version>0.2.6</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 
@@ -142,10 +142,17 @@ The purpose of a starter is to initialize the expected beans based on values in 
 
 ```yaml
 astra:
-  application-token: <token>
-  database-id: <your_db_id>
-  database-region: <your_db_region>
-  keyspace: <your_keyspace>
+  api:
+    application-token: <your_token>
+    database-id: <your_db_id>
+    database-region: <your_db_region>
+  cql:
+    enabled: true
+    download-scb: 
+      enabled: true
+    driver-config:
+      basic:
+        session-keyspace: <your_keyspace>
 ```
 
 #### ✅ Step 4c. Change the controller
