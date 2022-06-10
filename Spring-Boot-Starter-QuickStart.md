@@ -146,6 +146,8 @@ astra:
     application-token: <your_token>
     database-id: <your_db_id>
     database-region: <your_db_region>
+    grpc:
+      enabled: true
   cql:
     enabled: true
     download-scb: 
