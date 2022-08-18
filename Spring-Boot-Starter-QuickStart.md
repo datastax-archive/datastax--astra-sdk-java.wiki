@@ -128,7 +128,7 @@ You should have a sample `OK` in your webpage.
 <dependency>
   <groupId>com.datastax.astra</groupId>
   <artifactId>astra-spring-boot-starter</artifactId>
-  <version>0.3.0</version>
+  <version>0.3.3</version>
 </dependency>
 ```
 
@@ -151,7 +151,10 @@ astra:
   cql:
     enabled: true
     download-scb: 
+      # if disabled zip files must be in folder (path)
       enabled: true
+      # Looking for files scb_dbid-dbregion.zip in folder (default is ~/.astra/scb)
+      # path: /tmp
     driver-config:
       basic:
         session-keyspace: <your_keyspace>
