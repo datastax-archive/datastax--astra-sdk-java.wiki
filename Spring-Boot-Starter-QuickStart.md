@@ -128,7 +128,7 @@ You should have a sample `OK` in your webpage.
 <dependency>
   <groupId>com.datastax.astra</groupId>
   <artifactId>astra-spring-boot-starter</artifactId>
-  <version>0.3.3</version>
+  <version>0.3.4</version>
 </dependency>
 ```
 
@@ -146,6 +146,7 @@ astra:
     application-token: <your_token>
     database-id: <your_db_id>
     database-region: <your_db_region>
+    cross-region-failback: false
     grpc:
       enabled: true
   cql:
