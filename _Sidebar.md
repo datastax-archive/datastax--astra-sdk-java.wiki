@@ -27,8 +27,8 @@
 <details>
 <summary><b>Reference JavaDoc</b></summary>
 <ol>
-<li><a href="https://astra-sdk.github.io/0.3.0/">latest</a>
-<li><a href="https://astra-sdk.github.io/0.3.0/">0.3.0</a>
+<li><a href="https://astra-sdk.github.io/0.3.4/">latest</a>
+<li><a href="https://astra-sdk.github.io/0.3.4/">0.3.4</a>
 <li><a href="https://astra-sdk.github.io/0.2.6/">0.2.6</a>
 </ol>
 </details>
