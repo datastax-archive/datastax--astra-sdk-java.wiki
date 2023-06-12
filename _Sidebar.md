@@ -12,7 +12,7 @@
 <summary><b>QuickStarts</b></summary>
 <ol>
 <li><a href="https://github.com/datastax/astra-sdk-java/wiki/Stargate-SDK-Quickstart">QuickStart Stargate</a>
-<li><a href="https://github.com/datastax/astra-sdk-java/wiki/Astra-SDK-Quickstart">QuickStart Astra</a>
+<li><a href="https://awesome-astra.github.io/docs/pages/develop/sdk/astra-sdk-java/#1-pre-requisites">QuickStart Astra</a>
 </ol>
 </details>
 
